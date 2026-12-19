@@ -69,7 +69,8 @@ class DatabaseSeeder extends Seeder
 
         // Known N2K listings. Published building pins take precedence. Other units
         // use a documented neighborhood pin as a starting point for the admin.
-        // All incomplete listings remain draft and location_verified remains false.
+        // Demo listings are active with sample pricing and illustrated media.
+        // Location accuracy remains unverified until the actual pin is checked.
         $villas = [
             ['Villa Valley A1 by N2K','villa-valley-a1-by-n2k','Perumahan Imam Bonjol Valley, Batu','Batu',null,-7.879333,112.529938,'https://www.traveloka.com/en-en/hotel/indonesia/villa-valley-a1-with-private-pool-by-n2k-3000020013873'],
             ['Villa J Two by N2K','villa-j-two-by-n2k','4H52+7WJ, Beji, Junrejo, Kota Batu','Junrejo','Beji',-7.8917875,112.5522656,'https://www.traveloka.com/id-id/hotel/indonesia/villa-j---two-with-private-pool-by-n2k-9000007715168'],
@@ -121,39 +122,71 @@ class DatabaseSeeder extends Seeder
             'villa-emerald-f3-by-n2k'=>[0,0,['Wi-Fi']],
             'villa-emerald-a9-by-n2k'=>[0,0,['Private Pool']],
         ];
-        foreach ($villas as [$name,$slug,$address,$district,$village,$latitude,$longitude,$ota]) {
+        $demoAdmins = DB::table('users')->whereIn('email',['owner@n2k.test','rina@n2k.test','budi@n2k.test'])
+            ->whereIn('role',['owner','admin'])->where('is_active',1)->whereNull('deleted_at')->orderBy('id')->pluck('id')->all();
+        foreach ($villas as $index => [$name,$slug,$address,$district,$village,$latitude,$longitude,$ota]) {
             [$capacity,$bedrooms,$facilities] = $details[$slug] ?? [0,0,[]];
-            $approximate = $latitude === null || $longitude === null;
-            if ($approximate) {
+            if ($latitude === null || $longitude === null) {
                 [$latitude,$longitude] = $specificArea[$slug] ?? $areas[$village] ?? [null,null];
             }
             $existing = DB::table('villas')->where('slug',$slug)->orWhere('name',$name)->first();
-            if ($existing) {
-                if ($existing->status === 'draft' && $ota && !DB::table('ota_links')->where('villa_id',$existing->id)->where('platform_name','Traveloka')->exists()) {
-                    DB::table('ota_links')->insert(['villa_id'=>$existing->id,'platform_name'=>'Traveloka','url'=>$ota,'sort_order'=>0,'is_active'=>1,'created_at'=>now(),'updated_at'=>now()]);
-                }
-                if ($existing->status === 'draft' && $existing->short_description === 'Data katalog awal. Kelengkapan unit menunggu verifikasi admin.') {
-                    $id = $existing->id;
-                    if (!$existing->location_verified && $existing->latitude === null && $existing->longitude === null && $latitude !== null) {
-                        DB::table('villas')->where('id',$id)->update(['latitude'=>$latitude,'longitude'=>$longitude,'updated_at'=>now()]);
-                    }
-                    if ((int)$existing->capacity === 1 && (int)$existing->bedrooms === 0) {
-                        DB::table('villas')->where('id',$id)->update(['capacity'=>$capacity,'bedrooms'=>$bedrooms,'updated_at'=>now()]);
-                    }
-                    $this->seedFacilities($id,$facilities);
-                }
+            if ($existing && ($existing->status !== 'draft' || $existing->deleted_at !== null ||
+                $existing->short_description !== 'Data katalog awal. Kelengkapan unit menunggu verifikasi admin.')) {
                 continue;
             }
-            $id = DB::table('villas')->insertGetId([
-                'name'=>$name,'slug'=>$slug,'address'=>$address,'province'=>'Jawa Timur','city'=>'Kota Batu','district'=>$district,'capacity'=>$capacity,'bedrooms'=>$bedrooms,
-                'village'=>$village,'latitude'=>$latitude,'longitude'=>$longitude,'ownership_type'=>'n2k','status'=>'draft',
-                'short_description'=>'Data katalog awal. Kelengkapan unit menunggu verifikasi admin.',
-                'created_at'=>now(),'updated_at'=>now(),
-            ]);
-            DB::table('villa_media')->insert(['villa_id'=>$id,'media_type'=>'primary','path'=>'villas/placeholder-1.svg','alt_text'=>$name,'sort_order'=>0,'is_active'=>1,'created_at'=>now()]);
-            DB::table('pricing_rules')->insert(['villa_id'=>$id,'weekday_price'=>null,'weekend_price'=>null,'weekend_days_json'=>'[6]','updated_at'=>now()]);
-            $this->seedFacilities($id,$facilities);
-            if ($ota) DB::table('ota_links')->insert(['villa_id'=>$id,'platform_name'=>'Traveloka','url'=>$ota,'sort_order'=>0,'is_active'=>1,'created_at'=>now(),'updated_at'=>now()]);
+
+            // Stable example values ensure filters, quotes and availability can be exercised.
+            $capacity = max($capacity,(int)($existing->capacity ?? 0));
+            if ($capacity < 2) $capacity = [6,8,10,12,15,20][$index % 6];
+            $bedrooms = max($bedrooms,(int)($existing->bedrooms ?? 0),1);
+            if ($bedrooms === 1) $bedrooms = max(2,(int)ceil($capacity/4));
+            $bathrooms = max((int)($existing->bathrooms ?? 0),(int)ceil($bedrooms/2));
+            $weekdayPrice = 350000 + $capacity * 75000 + (in_array('Private Pool',$facilities,true) ? 200000 : 0);
+            $weekendPrice = (int)(ceil($weekdayPrice * 1.25 / 50000) * 50000);
+            $data = [
+                'capacity'=>$capacity,'bedrooms'=>$bedrooms,'bathrooms'=>$bathrooms,
+                'latitude'=>$existing->latitude ?? $latitude,'longitude'=>$existing->longitude ?? $longitude,
+                'status'=>'active',
+                'short_description'=>'Villa di '.$address.'. Foto dan harga simulasi.',
+                'description'=>'Data villa untuk demonstrasi portal N2K. Foto ilustrasi, harga, dan rincian menginap menggunakan data simulasi.',
+                'updated_at'=>now(),
+            ];
+
+            if ($existing) {
+                $id = $existing->id;
+                DB::table('villas')->where('id',$id)->update($data);
+            } else {
+                $id = DB::table('villas')->insertGetId(array_merge($data,[
+                    'name'=>$name,'slug'=>$slug,'address'=>$address,'province'=>'Jawa Timur','city'=>'Kota Batu',
+                    'district'=>$district,'village'=>$village,'ownership_type'=>'n2k','created_at'=>now(),
+                ]));
+            }
+
+            $imageNumber = $index % 6 + 1;
+            $primaryPath = 'villas/villa-'.$imageNumber.'.svg';
+            DB::table('villa_media')->where('villa_id',$id)->where('media_type','primary')
+                ->where('path','villas/placeholder-1.svg')->where('is_active',1)->update(['path'=>$primaryPath,'alt_text'=>'Ilustrasi '.$name]);
+            foreach (['primary'=>$primaryPath,'banner'=>'villas/villa-'.$imageNumber.'-wide.svg'] as $type=>$path) {
+                if (!DB::table('villa_media')->where('villa_id',$id)->where('media_type',$type)->where('is_active',1)->exists()) {
+                    DB::table('villa_media')->insert(['villa_id'=>$id,'media_type'=>$type,'path'=>$path,'alt_text'=>'Ilustrasi '.$name,'sort_order'=>0,'is_active'=>1,'created_at'=>now()]);
+                }
+            }
+            DB::table('pricing_rules')->insertOrIgnore(['villa_id'=>$id,'weekday_price'=>$weekdayPrice,'weekend_price'=>$weekendPrice,'weekend_days_json'=>'[6]','updated_at'=>now()]);
+            DB::table('pricing_rules')->where('villa_id',$id)->whereNull('weekday_price')->update(['weekday_price'=>$weekdayPrice,'updated_at'=>now()]);
+            DB::table('pricing_rules')->where('villa_id',$id)->whereNull('weekend_price')->update(['weekend_price'=>$weekendPrice,'updated_at'=>now()]);
+
+            $this->seedFacilities($id,array_unique(array_merge($facilities,['Wi-Fi','Dapur Lengkap','Water Heater'])));
+            $categories = [$capacity >= 10 ? 'vila-rombongan' : 'vila-keluarga'];
+            if (in_array('Private Pool',$facilities,true)) $categories[] = 'private-pool';
+            foreach (DB::table('categories')->whereIn('slug',$categories)->pluck('id') as $category) {
+                DB::table('villa_categories')->insertOrIgnore(['villa_id'=>$id,'category_id'=>$category]);
+            }
+            if ($demoAdmins && !DB::table('villa_admins')->where('villa_id',$id)->exists()) {
+                DB::table('villa_admins')->insertOrIgnore(['villa_id'=>$id,'user_id'=>$demoAdmins[$index % count($demoAdmins)],'sort_order'=>0,'created_at'=>now()]);
+            }
+            if ($ota && !DB::table('ota_links')->where('villa_id',$id)->where('platform_name','Traveloka')->exists()) {
+                DB::table('ota_links')->insert(['villa_id'=>$id,'platform_name'=>'Traveloka','url'=>$ota,'sort_order'=>0,'is_active'=>1,'created_at'=>now(),'updated_at'=>now()]);
+            }
         }
         foreach (DB::table('villas')->whereNull('deleted_at')->whereNotNull('latitude')->whereNotNull('longitude')->pluck('id') as $id) {
             MapService::syncDistances((int)$id);

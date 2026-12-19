@@ -1,6 +1,6 @@
 # Sumber data tambahan N2K
 
-Seeder memperbarui data berdasarkan nama/slug dan menjaga data operasional serta kredensial lama. Unit tambahan yang belum memiliki detail operasional tervalidasi berstatus draft. Koordinat dari alamat saja memakai titik kawasan sebagai acuan awal dan tetap berlabel belum terverifikasi. Jangan menganggap alamat dari OTA sebagai koordinat persis bangunan.
+Seeder memperbarui data berdasarkan nama/slug dan menjaga data operasional serta kredensial lama. Unit tambahan diaktifkan sebagai data demonstrasi, dengan foto ilustrasi, harga dan rincian kapasitas simulasi. Koordinat dari alamat saja memakai titik kawasan sebagai acuan awal dan tetap berlabel belum terverifikasi. Jangan menganggap alamat dari OTA sebagai koordinat persis bangunan.
 
 ## Referensi villa
 
@@ -40,7 +40,7 @@ Tambahan listing berdasarkan alamat sumber Traveloka (lokasi pin bangunan masih 
 
 Data lama: Villa Panorama D34 dipublikasikan beralamat di Jl. Panglima Sudirman No. 112, Pesanggrahan (https://www.tiket.com/id-id/homes/indonesia/villa-batu-panorama-d34-by-n2k-509001662991464289). Titik komplek diperkirakan dari dua pemetaan properti lain di blok D, https://menukuliner.net/penginapan/22471/kantor-walikota-batu dan https://www.hotelsekitar.com/hotel/37783161. D34 dan D35 menggunakan titik lingkungan yang sama dengan label perkiraan sampai admin memverifikasi masing-masing bangunan. Empat villa contoh lainnya tetap memiliki koordinat demo lama yang memerlukan pemeriksaan pemilik.
 
-Kapasitas Valley A1 dan tipe kamar didasarkan pada https://www.agoda.com/en-nz/villa-valley-a1-by-n2k-h24087558/hotel/malang-id.html. Jumlah tamu atau kamar yang belum tersedia ditandai 0 di draft; foto placeholder dan harga kosong harus diganti dengan data resmi sebelum publikasi.
+Kapasitas Valley A1 dan tipe kamar didasarkan pada https://www.agoda.com/en-nz/villa-valley-a1-by-n2k-h24087558/hotel/malang-id.html. Jumlah tamu atau kamar yang belum tersedia diisi dengan nilai simulasi. Foto ilustrasi dan harga contoh digunakan untuk pengujian katalog.
 
 
 ## Titik awal kawasan (perkiraan, bukan posisi bangunan)

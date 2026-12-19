@@ -7,7 +7,7 @@
 - API kalender menggunakan kueri rentang, katalog memiliki pagination dan alasan rekomendasi, sitemap serta metadata lokasi.
 - Chatbot menggunakan jawaban terstruktur dengan penolakan di luar konteks dan ID villa dari data publik.
 - Marker berbentuk pin dengan simbol villa, wisata, dan lokasi penting; perkiraan koordinat diberi label.
-- Seeder idempoten dengan 23 unit (17 draft tambahan) dan 15 destinasi; backup dan tes regresi tersedia.
+- Seeder idempoten dengan 23 unit aktif (17 unit simulasi tambahan) dan 15 destinasi; backup dan tes regresi tersedia.
 
 
 ## v1.2.0 — 2 Oktober 2026

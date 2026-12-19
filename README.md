@@ -150,7 +150,7 @@ Lihat `CHANGELOG.md` untuk perubahan versi.
 
 ## Backup dan pengujian
 
-- Jalankan `php artisan db:seed` untuk menambah data awal secara idempoten. Listing tambahan berstatus draft sampai koordinat, kapasitas, admin, dan harga dikonfirmasi. Di form unit tersedia konfirmasi koordinat bangunan; peta publik memberi keterangan jika titik masih berupa perkiraan.
+- Jalankan `php artisan db:seed` untuk menambah data awal secara idempoten. Seluruh listing contoh aktif dengan gambar ilustrasi, harga dan kapasitas simulasi. Di form unit tersedia konfirmasi koordinat bangunan; peta publik memberi keterangan jika titik masih berupa perkiraan.
 - Jalankan `php artisan test` untuk regresi. Pengujian integrasi memerlukan database MySQL dengan seeder; perubahan reservasi dan akun di-rollback.
 - Jalankan `php artisan n2k:backup` untuk backup database dan folder uploads. Arsip disimpan di storage/app/backups.
 - Backup dijadwalkan pukul 02.00 melalui Laravel Scheduler. Pada laptop Windows ini terdapat task lokal "N2K Villa Portal - Daily Backup" di Task Scheduler yang memakai akun pengguna saat login. Pada server lain, jalankan `php artisan schedule:work` sebagai proses terkelola atau jadwalkan `php artisan schedule:run` setiap menit. Pilih satu mekanisme jadwal per server.
