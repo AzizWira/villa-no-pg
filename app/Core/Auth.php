@@ -1,0 +1,4 @@
+<?php
+namespace App\Core;
+use Illuminate\Support\Facades\Auth as FacadeAuth;
+final class Auth { public static function user(): ?array { return FacadeAuth::user()?->toArray(); } public static function id(): ?int { return FacadeAuth::id(); } public static function check(): bool { return FacadeAuth::check(); } public static function attempt(string $email,string $password): bool { return FacadeAuth::attempt(['email'=>strtolower(trim($email)),'password'=>$password,'is_active'=>1]); } public static function logout(): void { FacadeAuth::logout(); request()->session()->invalidate(); request()->session()->regenerateToken(); } public static function requireLogin(): void { abort_unless(self::check(),401); } public static function requireRole(array|string $roles): void { self::requireLogin(); abort_unless(in_array(FacadeAuth::user()->role,(array)$roles,true),403); } public static function is(string $role): bool { return FacadeAuth::user()?->role===$role; } }

@@ -1,0 +1,2 @@
+<?php
+namespace App\Http\Middleware; use Illuminate\Auth\Middleware\Authenticate as Middleware; use Illuminate\Http\Request; class Authenticate extends Middleware { public function handle($request, \Closure $next, ...$guards) { return parent::handle($request, function ($request) use ($next) { if (!$request->user()->is_active) { \App\Core\Auth::logout(); abort(403); } return $next($request); }, ...$guards); } protected function redirectTo(Request $request): ?string { return $request->expectsJson()?null:route('login'); } }

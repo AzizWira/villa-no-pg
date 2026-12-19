@@ -1,0 +1,292 @@
+(() => {
+  const $ = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+  window.N2KMapPin = (color,kind) => {
+    const symbols={villa:'<path d="M9 14l7-6 7 6v9h-5v-6h-4v6H9z"/>',tourism:'<path d="M8 21l6-10 4 6 3-4 5 8z"/><circle cx="22" cy="10" r="2"/>',landmark:'<path d="M16 9a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm-1 4h2v2h-2zm0 3h2v5h-2z" fill-rule="evenodd"/>'};
+    return L.divIcon({className:'n2k-map-pin',html:`<svg width="34" height="44" viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg"><path d="M16 40C12 33 2 23 2 16a14 14 0 1 1 28 0c0 7-10 17-14 24z" fill="${color}" stroke="white" stroke-width="2"/><g fill="white">${symbols[kind]}</g></svg>`,iconSize:[34,44],iconAnchor:[17,42],popupAnchor:[0,-40]});
+  };
+  const base = window.N2K?.baseUrl || '';
+  const csrf = window.N2K?.csrf || '';
+  const read = (key, fallback=[]) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
+  const write = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
+  const uniqueNumbers = arr => [...new Set(arr.map(Number).filter(Boolean))];
+
+  window.N2KStore = {
+    favorites: () => uniqueNumbers(read('n2k_favorites')),
+    compare: () => uniqueNumbers(read('n2k_compare')),
+    plan: () => read('n2k_plan'),
+    setFavorites: ids => { write('n2k_favorites', uniqueNumbers(ids)); refreshCounts(); },
+    setCompare: ids => { write('n2k_compare', uniqueNumbers(ids).slice(0,4)); refreshCounts(); },
+    setPlan: rows => { write('n2k_plan', rows); refreshCounts(); },
+  };
+
+  function refreshCounts() {
+    $$('[data-favorite-count]').forEach(el => el.textContent = N2KStore.favorites().length);
+    $$('[data-compare-count]').forEach(el => el.textContent = N2KStore.compare().length);
+    $$('[data-plan-count]').forEach(el => el.textContent = N2KStore.plan().length);
+    $$('[data-favorite-id]').forEach(btn => {
+      const active = N2KStore.favorites().includes(Number(btn.dataset.favoriteId));
+      btn.classList.toggle('active', active); btn.textContent = active ? '♥' : '♡';
+    });
+    const compareUrl = `${base}/bandingkan?ids=${N2KStore.compare().join(',')}`;
+    $$('[data-compare-link]').forEach(a => a.href = compareUrl);
+  }
+
+  async function track(event, villaId=null, metadata={}) {
+    const body = new URLSearchParams({_token:csrf,event,metadata:JSON.stringify(metadata)});
+    if (villaId) body.set('villa_id', villaId);
+    try { await fetch(`${base}/api/analytics`, {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body, keepalive:true}); } catch {}
+  }
+  window.N2KTrack = track;
+
+  function toggleModal(name, open=true) {
+    const modal = $(`[data-modal="${name}"]`); if (!modal) return;
+    modal.classList.toggle('open', open); modal.setAttribute('aria-hidden', open?'false':'true');
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+  $$('[data-close-modal]').forEach(el => el.addEventListener('click', () => { const modal=el.closest('.modal'); if(modal){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');} document.body.style.overflow=''; }));
+
+  function normalizePhone(phone) {
+    let p = String(phone||'').replace(/\D/g,'');
+    if (p.startsWith('0')) p = '62' + p.slice(1);
+    return p;
+  }
+  function waLink(phone, message='') { return `https://wa.me/${normalizePhone(phone)}?text=${encodeURIComponent(message)}`; }
+  window.N2KWaLink = waLink;
+
+  window.openAdminPicker = function(admins, message='', context={}) {
+    admins = (admins||[]).filter(a=>a.whatsapp);
+    if (!admins.length) { alert('Belum ada admin aktif untuk unit ini. Gunakan tombol WhatsApp umum.'); return; }
+    const go = admin => {
+      track('whatsapp_click', context.villaId||null, {source:context.source||'unit',admin_id:admin.id,unit_ids:context.unitIds||[]});
+      window.open(waLink(admin.whatsapp, message),'_blank','noopener');
+    };
+    if (admins.length === 1) { go(admins[0]); return; }
+    let modal = $('[data-modal="admin-picker"]');
+    if (!modal) {
+      modal = document.createElement('div'); modal.className='modal'; modal.dataset.modal='admin-picker'; modal.innerHTML='<div class="modal-backdrop" data-dynamic-close></div><div class="modal-panel compact"><div class="modal-head"><div><small>Admin Penanggung Jawab</small><h3>Pilih Admin</h3></div><button class="icon-btn" data-dynamic-close>×</button></div><div class="admin-list" data-picker-list></div></div>';
+      document.body.appendChild(modal);
+      modal.addEventListener('click',e=>{if(e.target.closest('[data-dynamic-close]')){modal.classList.remove('open');document.body.style.overflow='';}});
+    }
+    const list=$('[data-picker-list]',modal); list.innerHTML='';
+    admins.forEach(admin=>{
+      const row=document.createElement('div');row.className='admin-row';
+      row.innerHTML=`<div><strong>${escapeHtml(admin.name)}</strong><small class="muted" style="display:block">${escapeHtml(admin.whatsapp)}${admin.unit_names?` · ${escapeHtml(admin.unit_names)}`:''}</small></div><button class="btn btn-primary btn-sm">Pilih</button>`;
+      $('button',row).onclick=()=>{modal.classList.remove('open');document.body.style.overflow='';go(admin)};list.appendChild(row);
+    });
+    modal.classList.add('open'); document.body.style.overflow='hidden';
+  };
+
+  function escapeHtml(v='') { const d=document.createElement('div');d.textContent=v;return d.innerHTML.replaceAll('\"','&quot;').replaceAll("'", '&#39;'); }
+  window.N2KEscape = escapeHtml;
+
+  window.N2KInitDatePickers = function(root=document) {
+    if (!window.flatpickr) return;
+    $$('input[type="date"]:not([data-native-date])', root).forEach(input => {
+      if (input._flatpickr) return;
+      flatpickr(input, {
+        locale: 'id', dateFormat: 'Y-m-d', altInput: true, altFormat: 'j F Y', allowInput: false,
+        minDate: input.min || null, maxDate: input.max || null,
+      });
+    });
+  };
+  window.N2KInitDatePickers();
+
+  const mobileMenuButton = $('[data-mobile-menu]');
+  mobileMenuButton?.addEventListener('click', () => {
+    const nav = $('[data-main-nav]');
+    if (!nav) return;
+    const open = nav.classList.toggle('open');
+    mobileMenuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+    mobileMenuButton.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
+  });
+  $('[data-sidebar-toggle]')?.addEventListener('click', () => $('[data-sidebar]')?.classList.toggle('open'));
+
+  const themeIcons = {
+    light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path></svg>',
+    dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>'
+  };
+
+  function syncThemeToggle() {
+    const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+    $$('[data-theme-toggle]').forEach(btn => {
+      const icon = $('[data-theme-icon]', btn);
+      if (icon) icon.innerHTML = themeIcons[theme];
+      const target = theme === 'dark' ? 'terang' : 'gelap';
+      btn.setAttribute('aria-label', `Ganti ke mode ${target}`);
+      btn.setAttribute('title', `Ganti ke mode ${target}`);
+    });
+  }
+
+  syncThemeToggle();
+  $$('[data-theme-toggle]').forEach(btn => btn.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try{localStorage.setItem('n2k_theme', next);}catch{}
+    syncThemeToggle();
+  }));
+
+  const passwordIcons = {
+    show: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>',
+    hide: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a18 18 0 0 1-3.1 3.9M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7c1.4 0 2.6-.3 3.7-.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+  $$('[data-password-toggle]').forEach(btn => {
+    const field = btn.closest('.password-field');
+    const input = field?.querySelector('input');
+    const icon = $('[data-password-icon]', btn);
+    if (!input) return;
+    if (icon) icon.innerHTML = passwordIcons.show;
+    btn.addEventListener('click', () => {
+      const visible = input.type === 'text';
+      input.type = visible ? 'password' : 'text';
+      if (icon) icon.innerHTML = visible ? passwordIcons.show : passwordIcons.hide;
+      btn.setAttribute('aria-label', visible ? 'Tampilkan kata sandi' : 'Sembunyikan kata sandi');
+      btn.setAttribute('title', visible ? 'Tampilkan kata sandi' : 'Sembunyikan kata sandi');
+    });
+  });
+
+  document.addEventListener('click', e => {
+    const fav=e.target.closest('[data-favorite-id]');
+    if (fav) {
+      const id=Number(fav.dataset.favoriteId); let ids=N2KStore.favorites();
+      const exists=ids.includes(id); ids=exists?ids.filter(x=>x!==id):[...ids,id]; N2KStore.setFavorites(ids); track(exists?'favorite_remove':'favorite_add',id); return;
+    }
+    const cmp=e.target.closest('[data-compare-id]');
+    if (cmp) {
+      const id=Number(cmp.dataset.compareId); let ids=N2KStore.compare();
+      const exists=ids.includes(id); if(!exists&&ids.length>=4){alert('Maksimal 4 unit dapat dibandingkan.');return;}
+      ids=exists?ids.filter(x=>x!==id):[...ids,id];N2KStore.setCompare(ids);track(exists?'compare_remove':'compare_add',id);cmp.classList.toggle('active',!exists);return;
+    }
+    const openWa=e.target.closest('[data-open-general-wa]');
+    if(openWa){loadGeneralAdmins();return;}
+    const openChat=e.target.closest('[data-open-chat]');
+    if(openChat){const panel=$('[data-chat-panel]');panel?.classList.add('open');panel?.setAttribute('aria-hidden','false');setTimeout(()=>chatForm?.elements.question?.focus(),50);return;}
+    if(e.target.closest('[data-close-chat]')){const panel=$('[data-chat-panel]');panel?.classList.remove('open');panel?.setAttribute('aria-hidden','true');return;}
+    const external=e.target.closest('[data-track-external]');
+    if(external){track(external.dataset.event,external.dataset.villaId||null,{platform:external.dataset.platform||'',url:external.href});}
+  });
+
+  async function loadGeneralAdmins(){
+    const list=$('[data-general-admin-list]');toggleModal('general-wa',true);list.innerHTML='<div class="skeleton-line"></div>';
+    try{
+      const res=await fetch(`${base}/api/admins/general`);const json=await res.json();const admins=json.data||[];
+      if(!admins.length){list.innerHTML='<p class="muted">Belum ada admin aktif.</p>';return;}
+      if(admins.length===1){toggleModal('general-wa',false);track('whatsapp_click',null,{source:'floating_general',admin_id:admins[0].id});window.open(waLink(admins[0].whatsapp,'Halo Admin N2K, saya ingin bertanya mengenai villa N2K.'),'_blank','noopener');return;}
+      list.innerHTML='';admins.forEach(a=>{const row=document.createElement('div');row.className='admin-row';row.innerHTML=`<div><strong>${escapeHtml(a.name)}</strong><small class="muted" style="display:block">${escapeHtml(a.whatsapp)}</small></div><a class="btn btn-primary btn-sm" target="_blank" rel="noopener">Hubungi</a>`;const link=$('a',row);link.href=waLink(a.whatsapp,'Halo Admin N2K, saya ingin bertanya mengenai villa N2K.');link.onclick=()=>track('whatsapp_click',null,{source:'floating_general',admin_id:a.id});list.appendChild(row);});
+    }catch{list.innerHTML='<p class="text-danger">Kontak gagal dimuat. Coba kembali.</p>'}
+  }
+
+  const CHAT_HISTORY_KEY = 'n2k_chat_history_v1';
+  const CHAT_HISTORY_ENABLED_KEY = 'n2k_chat_history_enabled';
+  const chatMessages = $('[data-chat-messages]');
+  const chatForm = $('[data-chat-form]');
+  const chatHistoryToggle = $('[data-chat-history-toggle]');
+  const chatMode = $('[data-chat-mode]');
+  let chatSession = [];
+
+  function chatHistoryEnabled() {
+    try { return localStorage.getItem(CHAT_HISTORY_ENABLED_KEY) === '1'; } catch { return false; }
+  }
+  function storedChatHistory() {
+    const rows = read(CHAT_HISTORY_KEY, []);
+    return Array.isArray(rows) ? rows.filter(x => x && ['user','assistant'].includes(x.role) && typeof x.content === 'string').slice(-40) : [];
+  }
+  function persistChatSession() {
+    if (!chatHistoryEnabled()) return;
+    write(CHAT_HISTORY_KEY, chatSession.slice(-40));
+  }
+  function defaultChatGreeting() {
+    return {role:'assistant',content:'Halo, saya dapat membantu mencari vila berdasarkan jumlah tamu, fasilitas, budget, tanggal, atau destinasi di Kota Batu.',system:true};
+  }
+  function addVillaLinks(container, villas=[]) {
+    if (!Array.isArray(villas) || !villas.length) return;
+    const links=document.createElement('div');links.className='chat-links';
+    villas.forEach(v=>{
+      const row=document.createElement('div');row.className='chat-link-row';
+      const a=document.createElement('a');a.href=v.url;a.textContent=`Lihat ${v.name}`;
+      const add=document.createElement('button');add.type='button';add.className='btn btn-soft btn-sm';add.textContent='Tambah ke Rencana';
+      const already=N2KStore.plan().some(x=>Number(x.villa_id)===Number(v.id));
+      if(already){add.textContent='Sudah ditambahkan';add.disabled=true;}
+      add.onclick=()=>{const plan=N2KStore.plan();if(!plan.some(x=>Number(x.villa_id)===Number(v.id))){plan.push({villa_id:Number(v.id),check_in:'',check_out:'',guests:1,notes:''});N2KStore.setPlan(plan);track('plan_add',v.id);add.textContent='Sudah ditambahkan';add.disabled=true;}};
+      row.append(a,add);links.appendChild(row);
+    });
+    container.appendChild(links);
+  }
+  function renderChatMessage(row) {
+    if (!chatMessages) return null;
+    const bubble=document.createElement('div');bubble.className=`chat-bubble ${row.role==='user'?'user':'bot'}`;bubble.textContent=row.content;
+    if(row.role==='assistant') addVillaLinks(bubble,row.villas||[]);
+    chatMessages.appendChild(bubble);
+    return bubble;
+  }
+  function renderChatSession() {
+    if (!chatMessages) return;
+    chatMessages.innerHTML='';
+    if (!chatSession.length) renderChatMessage(defaultChatGreeting());
+    else chatSession.forEach(renderChatMessage);
+    chatMessages.scrollTop=chatMessages.scrollHeight;
+  }
+  function setChatMode(mode, model='') {
+    if (!chatMode) return;
+    if (mode === 'openai') {
+      chatMode.textContent = model ? `OpenAI · ${model}` : 'OpenAI aktif';
+      chatMode.classList.add('ai-live');
+    } else if (mode === 'database') {
+      chatMode.textContent = 'Mode pencarian database';
+      chatMode.classList.remove('ai-live');
+    } else {
+      chatMode.textContent = 'AI N2K';
+      chatMode.classList.remove('ai-live');
+    }
+  }
+
+  if (chatMessages) {
+    chatSession = chatHistoryEnabled() ? storedChatHistory() : [];
+    if (chatHistoryToggle) chatHistoryToggle.checked = chatHistoryEnabled();
+    renderChatSession();
+  }
+
+  chatHistoryToggle?.addEventListener('change', () => {
+    try { localStorage.setItem(CHAT_HISTORY_ENABLED_KEY, chatHistoryToggle.checked ? '1' : '0'); } catch {}
+    if (chatHistoryToggle.checked) persistChatSession();
+    else { try { localStorage.removeItem(CHAT_HISTORY_KEY); } catch {} }
+  });
+
+  $('[data-clear-chat]')?.addEventListener('click', () => {
+    chatSession=[];
+    try { localStorage.removeItem(CHAT_HISTORY_KEY); } catch {}
+    setChatMode('', '');
+    renderChatSession();
+  });
+
+  chatForm?.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const input=chatForm.elements.question;
+    const q=input.value.trim();
+    if(!q)return;
+
+    const priorHistory=chatSession.slice(-12).map(({role,content})=>({role,content}));
+    const userRow={role:'user',content:q,ts:Date.now()};
+    chatSession.push(userRow);persistChatSession();renderChatMessage(userRow);input.value='';
+
+    const loading=document.createElement('div');loading.className='chat-bubble bot';loading.innerHTML='<span class="spinner"></span> Memproses pertanyaan...';chatMessages.appendChild(loading);chatMessages.scrollTop=chatMessages.scrollHeight;
+    const body=new URLSearchParams({_token:csrf,question:q,history:JSON.stringify(priorHistory)});
+
+    try{
+      const res=await fetch(`${base}/api/chat`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','Accept':'application/json'},body});
+      const json=await res.json().catch(()=>({}));
+      loading.remove();
+      if(!res.ok||!json.ok){throw new Error(json.message||'Asisten sedang tidak dapat dihubungi.');}
+      const botRow={role:'assistant',content:json.answer||'Jawaban belum tersedia.',villas:json.villas||[],ts:Date.now()};
+      chatSession.push(botRow);persistChatSession();renderChatMessage(botRow);setChatMode(json.mode,json.model);chatMessages.scrollTop=chatMessages.scrollHeight;
+    }catch(err){
+      loading.remove();
+      const message={role:'assistant',content:err?.message||'Asisten sedang tidak dapat dihubungi. Coba kembali.'};
+      renderChatMessage(message);chatMessages.scrollTop=chatMessages.scrollHeight;
+    }
+  });
+
+  $$('form').forEach(form=>form.addEventListener('submit',()=>{const btn=form.querySelector('button[type="submit"]');if(btn&&!form.dataset.noLoading){setTimeout(()=>{btn.disabled=true;btn.classList.add('loading');if(!btn.dataset.original)btn.dataset.original=btn.innerHTML;btn.innerHTML='<span class="spinner"></span> Memproses';},10);}}));
+
+  refreshCounts();
+})();

@@ -1,0 +1,2 @@
+<?php
+namespace App\Models; use Illuminate\Database\Eloquent\Model; class Reservation extends Model { protected $fillable=['villa_id','check_in','check_out','source','status','guest_name','guest_phone','notes','created_by']; protected $casts=['check_in'=>'date','check_out'=>'date']; public function villa(){return $this->belongsTo(Villa::class);} public function creator(){return $this->belongsTo(User::class,'created_by');} }

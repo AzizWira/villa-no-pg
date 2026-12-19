@@ -1,0 +1,12 @@
+N2K Villa Portal v1.2.0
+Patch source baseline: N2K_Villa_latest.zip (baseline sebelumnya belum memiliki nomor versi formal)
+Target release: v1.2.0
+
+Patch ini berisi hanya file yang berubah/baru dibanding baseline tersebut.
+
+PENTING:
+- composer.lock dari baseline lama harus dihapus sebelum composer install/update, karena lock lama dibuat dengan dependency PHP 8.4.x dan tidak kompatibel dengan PHP 8.3.27.
+- Jangan menimpa .env lokal.
+- Setelah replace file patch, jalankan APPLY_PATCH_v1.2.0.ps1 dari root project atau jalankan command manual pada PATCH-NOTES-v1.2.0.md.
+
+Mulai setelah release ini, v1.2.0-full-source menjadi baseline resmi berikutnya.

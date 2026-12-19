@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin
+Disallow: /mitra
+Disallow: /login
+Disallow: /ulasan/
+Disallow: /api/
