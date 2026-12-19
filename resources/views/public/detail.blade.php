@@ -20,7 +20,7 @@ $isAvailable=$villa['status']==='active';
     @if($similar)
       <div>
         <div class="section-head"><div><h2>Unit serupa</h2></div></div>
-        <div class="villa-grid">
+        <div class="villa-grid villa-responsive-list">
           @foreach($similar as $villaCard)
             @include('public._villa-card', ['villa' => $villaCard])
           @endforeach

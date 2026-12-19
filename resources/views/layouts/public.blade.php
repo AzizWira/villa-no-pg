@@ -44,7 +44,7 @@ $isPlan = request()->is('rencana-menginap');
       <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Ganti ke mode gelap" title="Ganti tema">
         <span data-theme-icon aria-hidden="true"></span>
       </button>
-      <button class="icon-btn mobile-menu-toggle" type="button" data-mobile-menu aria-label="Buka menu" aria-expanded="false">☰</button>
+      <button class="icon-btn mobile-menu-toggle" type="button" data-mobile-menu aria-label="Buka menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     </div>
   </div>
 </header>
@@ -75,14 +75,14 @@ $isPlan = request()->is('rencana-menginap');
     <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16.03 4.8a10.9 10.9 0 0 0-9.36 16.5L5.1 27.2l6.04-1.58A10.9 10.9 0 1 0 16.03 4.8Zm0 19.95c-1.7 0-3.35-.46-4.79-1.34l-.34-.2-3.58.94.96-3.49-.22-.36a9.04 9.04 0 1 1 7.97 4.45Zm4.96-6.77c-.27-.14-1.61-.8-1.86-.89-.25-.09-.43-.14-.61.14-.18.27-.7.89-.86 1.07-.16.18-.32.2-.59.07-.27-.14-1.15-.42-2.19-1.35-.81-.72-1.36-1.62-1.52-1.89-.16-.27-.02-.42.12-.55.12-.12.27-.32.41-.48.14-.16.18-.27.27-.46.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.01-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.96.94-.96 2.29s.98 2.65 1.12 2.83c.14.18 1.93 2.95 4.68 4.14.65.28 1.16.45 1.56.58.66.21 1.25.18 1.72.11.52-.08 1.61-.66 1.84-1.3.23-.64.23-1.19.16-1.3-.07-.12-.25-.18-.52-.32Z"/></svg>
   </button>
   <button type="button" class="floating-btn ai" data-open-chat aria-label="Buka asisten N2K" title="Asisten N2K">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 10h.01M12 10h.01M16 10h.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v6a4 4 0 0 1-4 4h-2"/><rect x="3" y="11" width="4" height="7" rx="1.5"/><rect x="17" y="11" width="4" height="7" rx="1.5"/><rect x="11" y="19.5" width="4" height="2.5" rx="1.25" fill="currentColor" stroke="none"/></svg>
   </button>
 </div>
 
 <div class="modal" data-modal="general-wa" aria-hidden="true">
   <div class="modal-backdrop" data-close-modal></div>
   <div class="modal-panel compact">
-    <div class="modal-head"><div><small>Kontak Resmi</small><h3>Pilih Admin N2K</h3></div><button class="icon-btn" data-close-modal>×</button></div>
+    <div class="modal-head"><div><small>Kontak Resmi</small><h3>Pilih Admin N2K</h3></div><button class="icon-btn" type="button" data-close-modal aria-label="Tutup dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div data-general-admin-list class="admin-list"><div class="skeleton-line"></div></div>
   </div>
 </div>
@@ -94,7 +94,7 @@ $isPlan = request()->is('rencana-menginap');
       <button class="chat-icon-btn" type="button" data-clear-chat title="Hapus riwayat percakapan" aria-label="Hapus riwayat percakapan">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 10v6M14 10v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <button class="chat-icon-btn" type="button" data-close-chat aria-label="Tutup asisten">×</button>
+      <button class="chat-icon-btn" type="button" data-close-chat aria-label="Tutup asisten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
   </div>
   <div class="chat-messages" data-chat-messages></div>

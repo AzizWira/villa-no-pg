@@ -2,7 +2,7 @@
 @section('content')
 <?php $pageTitle='Villa Favorit N2K'; ?>
 <section class="page-head"><div class="container"><span class="eyebrow">Tersimpan di perangkat ini</span><h1>Villa Favorit</h1><p>Simpan unit yang menarik tanpa login. Data favorit hanya tersimpan pada browser dan perangkat yang sedang digunakan.</p></div></section>
-<section class="section-sm"><div class="container"><div class="empty-state hidden" data-favorite-empty><h3>Belum ada villa favorit</h3><p>Gunakan tombol hati pada card atau detail villa untuk menyimpan pilihan.</p><a class="btn btn-primary" href="<?= url('/villa') ?>">Cari Villa</a></div><div class="villa-grid" data-favorite-list></div></div></section>
+<section class="section-sm"><div class="container"><div class="empty-state hidden" data-favorite-empty><h3>Belum ada villa favorit</h3><p>Gunakan tombol hati pada card atau detail villa untuk menyimpan pilihan.</p><a class="btn btn-primary" href="<?= url('/villa') ?>">Cari Villa</a></div><div class="villa-grid villa-responsive-list" data-favorite-list></div></div></section>
 <script>
 document.addEventListener('DOMContentLoaded',async()=>{
  const list=document.querySelector('[data-favorite-list]'),empty=document.querySelector('[data-favorite-empty]');

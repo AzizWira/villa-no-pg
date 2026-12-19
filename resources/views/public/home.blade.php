@@ -36,7 +36,7 @@
 
 <section class="section"><div class="container">
   <div class="section-head"><div><span class="eyebrow">Pilihan populer</span><h2>Villa unggulan N2K</h2><p>Mulai dari unit keluarga hingga vila berkapasitas besar untuk rombongan.</p></div><a class="btn btn-outline" href="<?= url('/villa') ?>">Lihat Semua</a></div>
-  <div class="villa-grid">
+  <div class="villa-grid villa-responsive-list">
     @foreach($featured as $villa)
       @include('public._villa-card', ['villa' => $villa])
     @endforeach

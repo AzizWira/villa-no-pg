@@ -17,7 +17,9 @@ $isPartner=$user['role']==='partner';
 <link rel="stylesheet" href="<?= asset('css/app.css') ?>">
 </head>
 <body class="dashboard-body">
-<aside class="sidebar" data-sidebar>
+<button class="sidebar-overlay" type="button" data-sidebar-close aria-label="Tutup menu dashboard"></button>
+<aside class="sidebar" id="dashboard-sidebar" data-sidebar>
+  <button class="icon-btn sidebar-close" type="button" data-sidebar-close aria-label="Tutup menu dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <a class="brand sidebar-brand" href="<?= url('/dashboard') ?>"><img src="<?= asset('n2k-logo.jpg') ?>" alt="N2K"><span><strong>N2K</strong><small><?= $isPartner?'Dashboard Mitra':'Control Center' ?></small></span></a>
   <nav class="sidebar-nav">
   <?php if ($isPartner): ?>
@@ -43,7 +45,7 @@ $isPartner=$user['role']==='partner';
 </aside>
 <div class="dashboard-shell">
 <header class="dashboard-topbar">
-  <button class="icon-btn" data-sidebar-toggle aria-label="Buka sidebar">☰</button>
+  <button class="icon-btn" type="button" data-sidebar-toggle aria-label="Buka sidebar" aria-controls="dashboard-sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   <div class="topbar-title"><strong><?= e($pageTitle) ?></strong><small><?= e(human_status($user['role'])) ?> · <?= e($user['name']) ?></small></div>
   <div class="header-actions">
     <button class="icon-btn theme-toggle" data-theme-toggle aria-label="Ganti tema"><span data-theme-icon aria-hidden="true"></span></button>

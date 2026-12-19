@@ -26,7 +26,18 @@
     $$('[data-plan-count]').forEach(el => el.textContent = N2KStore.plan().length);
     $$('[data-favorite-id]').forEach(btn => {
       const active = N2KStore.favorites().includes(Number(btn.dataset.favoriteId));
-      btn.classList.toggle('active', active); btn.textContent = active ? '♥' : '♡';
+      btn.classList.toggle('active', active);
+      if (!$('[data-favorite-icon]',btn)) btn.textContent = active ? '♥' : '♡';
+      btn.setAttribute('aria-pressed',String(active));
+      btn.setAttribute('aria-label',active?'Hapus dari favorit':'Simpan favorit');
+      btn.title=active?'Hapus dari favorit':'Simpan favorit';
+    });
+    $$('[data-compare-id]').forEach(btn => {
+      const active = N2KStore.compare().includes(Number(btn.dataset.compareId));
+      btn.classList.toggle('active',active);
+      btn.setAttribute('aria-pressed',String(active));
+      btn.title=active?'Hapus dari perbandingan':'Bandingkan';
+      btn.setAttribute('aria-label',btn.title);
     });
     const compareUrl = `${base}/bandingkan?ids=${N2KStore.compare().join(',')}`;
     $$('[data-compare-link]').forEach(a => a.href = compareUrl);
@@ -64,7 +75,7 @@
     if (admins.length === 1) { go(admins[0]); return; }
     let modal = $('[data-modal="admin-picker"]');
     if (!modal) {
-      modal = document.createElement('div'); modal.className='modal'; modal.dataset.modal='admin-picker'; modal.innerHTML='<div class="modal-backdrop" data-dynamic-close></div><div class="modal-panel compact"><div class="modal-head"><div><small>Admin Penanggung Jawab</small><h3>Pilih Admin</h3></div><button class="icon-btn" data-dynamic-close>×</button></div><div class="admin-list" data-picker-list></div></div>';
+      modal = document.createElement('div'); modal.className='modal'; modal.dataset.modal='admin-picker'; modal.innerHTML='<div class="modal-backdrop" data-dynamic-close></div><div class="modal-panel compact"><div class="modal-head"><div><small>Admin Penanggung Jawab</small><h3>Pilih Admin</h3></div><button class="icon-btn" type="button" data-dynamic-close aria-label="Tutup dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div class="admin-list" data-picker-list></div></div>';
       document.body.appendChild(modal);
       modal.addEventListener('click',e=>{if(e.target.closest('[data-dynamic-close]')){modal.classList.remove('open');document.body.style.overflow='';}});
     }
@@ -100,7 +111,47 @@
     mobileMenuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
     mobileMenuButton.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
   });
-  $('[data-sidebar-toggle]')?.addEventListener('click', () => $('[data-sidebar]')?.classList.toggle('open'));
+  const sidebar = $('[data-sidebar]');
+  const sidebarToggle = $('[data-sidebar-toggle]');
+  if(sidebar && sidebarToggle){
+    const sidebarMedia=window.matchMedia('(max-width: 760px)');
+    const sidebarOverlay=$('.sidebar-overlay');
+    function toggleSidebar(open,restoreFocus=true){
+      sidebar.classList.toggle('open',open);
+      sidebarOverlay?.classList.toggle('open',open);
+      sidebarToggle.setAttribute('aria-expanded',String(open));
+      sidebar.inert=sidebarMedia.matches&&!open;
+      document.body.classList.toggle('sidebar-open',open&&sidebarMedia.matches);
+      if(open) $('[data-sidebar-close]',sidebar)?.focus();
+      else if(restoreFocus&&sidebarMedia.matches) sidebarToggle.focus();
+    }
+    toggleSidebar(false,false);
+    sidebarToggle.addEventListener('click',()=>toggleSidebar(!sidebar.classList.contains('open')));
+    $$('[data-sidebar-close]').forEach(btn=>btn.addEventListener('click',()=>toggleSidebar(false)));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sidebar.classList.contains('open'))toggleSidebar(false);});
+    sidebarMedia.addEventListener('change',()=>toggleSidebar(false,false));
+  }
+
+  const filterPanel = $('[data-filter-panel]');
+  const filterToggle = $('[data-filter-open]');
+  const filterOverlay = $('.filter-overlay');
+  if(filterPanel && filterToggle){
+    const filterMedia=window.matchMedia('(max-width: 1050px)');
+    function toggleFilter(open,restoreFocus=true){
+      filterPanel.classList.toggle('open',open);
+      filterOverlay?.classList.toggle('open',open);
+      filterToggle.setAttribute('aria-expanded',String(open));
+      document.body.classList.toggle('filter-open',open);
+      filterPanel.inert=filterMedia.matches&&!open;
+      if(open) $('[data-filter-close]',filterPanel)?.focus();
+      else if(restoreFocus&&filterMedia.matches) filterToggle.focus();
+    }
+    toggleFilter(false,false);
+    filterToggle.addEventListener('click',()=>toggleFilter(true));
+    $$('[data-filter-close]').forEach(btn=>btn.addEventListener('click',()=>toggleFilter(false)));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&filterPanel.classList.contains('open'))toggleFilter(false);});
+    filterMedia.addEventListener('change',()=>toggleFilter(false,false));
+  }
 
   const themeIcons = {
     light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path></svg>',
@@ -155,7 +206,7 @@
     if (cmp) {
       const id=Number(cmp.dataset.compareId); let ids=N2KStore.compare();
       const exists=ids.includes(id); if(!exists&&ids.length>=4){alert('Maksimal 4 unit dapat dibandingkan.');return;}
-      ids=exists?ids.filter(x=>x!==id):[...ids,id];N2KStore.setCompare(ids);track(exists?'compare_remove':'compare_add',id);cmp.classList.toggle('active',!exists);return;
+      ids=exists?ids.filter(x=>x!==id):[...ids,id];N2KStore.setCompare(ids);track(exists?'compare_remove':'compare_add',id);return;
     }
     const openWa=e.target.closest('[data-open-general-wa]');
     if(openWa){loadGeneralAdmins();return;}

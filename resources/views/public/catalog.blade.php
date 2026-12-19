@@ -1,10 +1,10 @@
 @extends('layouts.public')
 @section('content')
 <?php $pageTitle='Cari Villa N2K'; ?>
-<section class="page-head"><div class="container"><span class="eyebrow">Katalog terpusat</span><h1>Temukan Villa N2K</h1><p>Gunakan filter agar pilihan yang tampil sesuai kapasitas, fasilitas, tanggal, dan budget Anda.</p></div></section>
-<section class="section-sm"><div class="container catalog-layout">
-  <form class="filter-panel" data-filter-panel method="get" action="<?= url('/villa') ?>">
-    <div style="display:flex;justify-content:space-between"><h3>Filter Villa</h3><button type="button" class="icon-btn mobile-filter-btn" onclick="this.closest('.filter-panel').classList.remove('open')">×</button></div>
+<section class="page-head catalog-page-head"><div class="container"><span class="eyebrow">Katalog terpusat</span><h1>Temukan Villa N2K</h1><p>Gunakan filter agar pilihan yang tampil sesuai kapasitas, fasilitas, tanggal, dan budget Anda.</p></div></section>
+<section class="section-sm catalog-section"><div class="container catalog-layout">
+  <form class="filter-panel" id="catalog-filter" data-filter-panel method="get" action="<?= url('/villa') ?>">
+    <div class="filter-panel-heading"><h3>Filter Villa</h3><button type="button" class="icon-btn filter-close" data-filter-close aria-label="Tutup filter" title="Tutup filter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
     <div class="form-stack">
       <div class="form-group"><label>Kata kunci</label><input class="form-control" name="q" value="<?= e($filters['q']) ?>" placeholder="Nama unit atau lokasi"></div>
       <div class="form-grid"><div class="form-group"><label>Check-in</label><input class="form-control" type="date" name="check_in" value="<?= e($filters['check_in']) ?>"></div><div class="form-group"><label>Check-out</label><input class="form-control" type="date" name="check_out" value="<?= e($filters['check_out']) ?>"></div></div>
@@ -19,10 +19,11 @@
       <button class="btn btn-primary" type="submit">Terapkan Filter</button><a class="btn btn-outline" href="<?= url('/villa') ?>">Reset</a>
     </div>
   </form>
-  <div>
-    <div class="catalog-toolbar"><div><button class="btn btn-outline mobile-filter-btn" type="button" onclick="document.querySelector('[data-filter-panel]').classList.add('open')">Buka Filter</button> <strong><?=  $villas->total() ?> unit ditemukan</strong></div><form method="get"><?php foreach($filters as $key=>$value): if($key==='sort'||$value==='')continue; ?><input type="hidden" name="<?= e($key) ?>" value="<?= e($value) ?>"><?php endforeach; ?><select class="form-control" name="sort" onchange="this.form.submit()"><option value="relevance" <?= selected($filters['sort'],'relevance') ?>>Paling relevan</option><option value="rating" <?= selected($filters['sort'],'rating') ?>>Rating tertinggi</option><option value="price_asc" <?= selected($filters['sort'],'price_asc') ?>>Harga terendah</option><option value="price_desc" <?= selected($filters['sort'],'price_desc') ?>>Harga tertinggi</option><option value="views" <?= selected($filters['sort'],'views') ?>>Paling sering dilihat</option><option value="whatsapp" <?= selected($filters['sort'],'whatsapp') ?>>Paling sering ditanyakan</option></select></form></div>
+  <button type="button" class="filter-overlay" data-filter-close aria-label="Tutup filter"></button>
+  <div class="catalog-results">
+    <div class="catalog-toolbar"><button class="btn btn-outline mobile-filter-btn" type="button" data-filter-open aria-controls="catalog-filter" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16M8 5v4M16 10v4M10 15v4"/></svg>Buka Filter</button><strong class="catalog-count"><?= $villas->total() ?> unit ditemukan</strong><form class="catalog-sort" method="get"><?php foreach($filters as $key=>$value): if($key==='sort'||$value==='')continue; ?><input type="hidden" name="<?= e($key) ?>" value="<?= e($value) ?>"><?php endforeach; ?><select class="form-control" name="sort" aria-label="Urutkan villa" onchange="this.form.submit()"><option value="relevance" <?= selected($filters['sort'],'relevance') ?>>Paling relevan</option><option value="rating" <?= selected($filters['sort'],'rating') ?>>Rating tertinggi</option><option value="price_asc" <?= selected($filters['sort'],'price_asc') ?>>Harga terendah</option><option value="price_desc" <?= selected($filters['sort'],'price_desc') ?>>Harga tertinggi</option><option value="views" <?= selected($filters['sort'],'views') ?>>Paling sering dilihat</option><option value="whatsapp" <?= selected($filters['sort'],'whatsapp') ?>>Paling sering ditanyakan</option></select></form></div>
     @if($villas->count())
-      <div class="villa-grid">
+      <div class="villa-grid villa-responsive-list">
         @foreach($villas as $villa)
           @include('public._villa-card', ['villa' => $villa])
         @endforeach

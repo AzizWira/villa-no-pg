@@ -27,18 +27,18 @@
             </div>
 
             @if($cardAvailable)
-                <button type="button" class="heart-btn" data-favorite-id="{{ (int) $villa['id'] }}" aria-label="Simpan favorit">♡</button>
+                <button type="button" class="heart-btn" data-favorite-id="{{ (int) $villa['id'] }}" aria-label="Simpan favorit" aria-pressed="false" title="Simpan favorit"><svg data-favorite-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2L12 21l7.6-7.6 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/></svg></button>
             @endif
         </div>
 
         <div class="villa-meta">
             <span>{{ (int) $villa['capacity'] }} tamu</span>
             <span>{{ (int) $villa['bedrooms'] }} kamar</span>
-            <span>★ {{ number_format((float) ($villa['rating_avg'] ?? 0), 1) }}</span>
+            <span class="villa-rating"><span aria-hidden="true" class="rating-star">★</span> {{ number_format((float) ($villa['rating_avg'] ?? 0), 1) }}</span>
         </div>
 
         @if(!empty($villa['match_reasons']))
-            <p class="muted" style="font-size:.8rem;margin:0 0 8px">{{ implode(' · ', $villa['match_reasons']) }}</p>
+            <p class="villa-match-reasons muted">{{ implode(' · ', $villa['match_reasons']) }}</p>
         @endif
         <div class="villa-footer">
             <div>
@@ -46,7 +46,7 @@
                     <small>Mulai dari</small>
                     <strong>
                         {{ !empty($villa['starting_price']) && $villa['starting_price'] < 999999999
-                            ? money($villa['starting_price']) . '/malam'
+                            ? money($villa['starting_price']) . ' / malam'
                             : 'Harga belum ditentukan' }}
                     </strong>
                 @else
@@ -57,7 +57,7 @@
 
             <div class="card-actions">
                 @if($cardAvailable)
-                    <button type="button" class="icon-btn" data-compare-id="{{ (int) $villa['id'] }}" aria-label="Bandingkan">⇄</button>
+                    <button type="button" class="icon-btn" data-compare-id="{{ (int) $villa['id'] }}" aria-label="Bandingkan" aria-pressed="false" title="Bandingkan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg></button>
                 @endif
                 <a class="btn {{ $cardAvailable ? 'btn-primary' : 'btn-outline' }} btn-sm" href="{{ url('/villa/' . $villa['slug']) }}">Lihat Detail</a>
             </div>
