@@ -67,8 +67,9 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
-        // Known N2K listings. Coordinates without published evidence are left blank;
-        // incomplete new listings remain draft until the owner confirms their details.
+        // Known N2K listings. Published building pins take precedence. Other units
+        // use a documented neighborhood pin as a starting point for the admin.
+        // All incomplete listings remain draft and location_verified remains false.
         $villas = [
             ['Villa Valley A1 by N2K','villa-valley-a1-by-n2k','Perumahan Imam Bonjol Valley, Batu','Batu',null,-7.879333,112.529938,'https://www.traveloka.com/en-en/hotel/indonesia/villa-valley-a1-with-private-pool-by-n2k-3000020013873'],
             ['Villa J Two by N2K','villa-j-two-by-n2k','4H52+7WJ, Beji, Junrejo, Kota Batu','Junrejo','Beji',-7.8917875,112.5522656,'https://www.traveloka.com/id-id/hotel/indonesia/villa-j---two-with-private-pool-by-n2k-9000007715168'],
@@ -88,6 +89,19 @@ class DatabaseSeeder extends Seeder
             ['Villa Emerald F3 by N2K','villa-emerald-f3-by-n2k','Jl. Mojorejo, Blok F3','Junrejo','Mojorejo',null,null,'https://www.traveloka.com/id-id/hotel/indonesia/villa-emerald-f3-by-n2k-9000000925708'],
             ['Villa Emerald A9 by N2K','villa-emerald-a9-by-n2k','4H36+JHP, Mojorejo, Blok A9','Junrejo','Mojorejo',-7.8959125,112.5614531,'https://www.traveloka.com/en-ph/hotel/indonesia/villa-emerald-a9-with-private-pool-by-n2k--9000007763777'],
 
+        ];
+        $areas = [
+            'Pesanggrahan'=>[-7.87286,112.51405],
+            'Songgokerto'=>[-7.8663,112.5074],
+            'Beji'=>[-7.89228,112.54821],
+            'Mojorejo'=>[-7.90036,112.55847],
+            'Pandanrejo'=>[-7.8641,112.53897],
+            'Sisir'=>[-7.8783,112.5264],
+        ];
+        $specificArea = [
+            'villa-batu-indah-c8-by-n2k'=>$areas['Beji'],
+            'villa-tiara-batu-by-n2k'=>[-7.88132,112.53043],
+            'villa-ratimaya-b4-by-n2k'=>$areas['Songgokerto'],
         ];
         $details = [
             'villa-valley-a1-by-n2k'=>[5,2,['Private Pool','Karaoke']],
@@ -109,6 +123,10 @@ class DatabaseSeeder extends Seeder
         ];
         foreach ($villas as [$name,$slug,$address,$district,$village,$latitude,$longitude,$ota]) {
             [$capacity,$bedrooms,$facilities] = $details[$slug] ?? [0,0,[]];
+            $approximate = $latitude === null || $longitude === null;
+            if ($approximate) {
+                [$latitude,$longitude] = $specificArea[$slug] ?? $areas[$village] ?? [null,null];
+            }
             $existing = DB::table('villas')->where('slug',$slug)->orWhere('name',$name)->first();
             if ($existing) {
                 if ($existing->status === 'draft' && $ota && !DB::table('ota_links')->where('villa_id',$existing->id)->where('platform_name','Traveloka')->exists()) {
@@ -116,6 +134,9 @@ class DatabaseSeeder extends Seeder
                 }
                 if ($existing->status === 'draft' && $existing->short_description === 'Data katalog awal. Kelengkapan unit menunggu verifikasi admin.') {
                     $id = $existing->id;
+                    if (!$existing->location_verified && $existing->latitude === null && $existing->longitude === null && $latitude !== null) {
+                        DB::table('villas')->where('id',$id)->update(['latitude'=>$latitude,'longitude'=>$longitude,'updated_at'=>now()]);
+                    }
                     if ((int)$existing->capacity === 1 && (int)$existing->bedrooms === 0) {
                         DB::table('villas')->where('id',$id)->update(['capacity'=>$capacity,'bedrooms'=>$bedrooms,'updated_at'=>now()]);
                     }
