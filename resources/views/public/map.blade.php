@@ -56,7 +56,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     bounds.push([lat,lng]);
     const color=units.some(v=>v.status==='active')?'#f21f2d':'#b36b00';
     const names=units.map(v=>v.name).join(', ');
-    const popup=units.map(v=>`<div class="map-popup"><img loading="lazy" decoding="async" src="${v.image_url}" alt=""><h4>${N2KEscape(v.name)}</h4>${v.image_url.includes('/villas/illustration/')?'<small>Foto ilustrasi</small>':''}<p>${v.capacity} tamu · ${N2KEscape(v.nearest_destination||'Kota Batu')}</p>${Number(v.location_verified)?'':'<p>Titik perkiraan, konfirmasi lokasi ke admin.</p>'}<a class="btn btn-primary btn-sm" href="${v.detail_url}">Lihat Detail</a></div>`).join('<hr>');
+    const popup=units.map(v=>`<div class="map-popup"><img loading="lazy" decoding="async" src="${v.image_url}" alt=""><h4>${N2KEscape(v.name)}</h4>${v.image_url.includes('/villas/illustration/')?'<small>Foto ilustrasi</small>':''}<p>${v.capacity?`${v.capacity} tamu`:"Kapasitas: konfirmasi admin"} · ${N2KEscape(v.nearest_destination||'Kota Batu')}</p>${Number(v.location_verified)?'':'<p>Titik perkiraan, konfirmasi lokasi ke admin.</p>'}<a class="btn btn-primary btn-sm" href="${v.detail_url}">Lihat Detail</a></div>`).join('<hr>');
     L.marker([lat,lng],{icon:window.N2KMapPin(color,'villa'),title:names,alt:names}).addTo(map).bindPopup(popup,{maxHeight:320});
   });
 

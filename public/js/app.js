@@ -25,12 +25,12 @@
   const uniqueNumbers = arr => [...new Set(arr.map(Number).filter(Boolean))];
 
   window.N2KStore = {
-    favorites: () => uniqueNumbers(read('n2k_favorites')),
-    compare: () => uniqueNumbers(read('n2k_compare')),
-    plan: () => read('n2k_plan'),
-    setFavorites: ids => { write('n2k_favorites', uniqueNumbers(ids)); refreshCounts(); },
-    setCompare: ids => { write('n2k_compare', uniqueNumbers(ids).slice(0,4)); refreshCounts(); },
-    setPlan: rows => { write('n2k_plan', rows); refreshCounts(); },
+    favorites: () => uniqueNumbers(read('n2k_favorites_real_catalog')),
+    compare: () => uniqueNumbers(read('n2k_compare_real_catalog')),
+    plan: () => read('n2k_plan_real_catalog'),
+    setFavorites: ids => { write('n2k_favorites_real_catalog', uniqueNumbers(ids)); refreshCounts(); },
+    setCompare: ids => { write('n2k_compare_real_catalog', uniqueNumbers(ids).slice(0,4)); refreshCounts(); },
+    setPlan: rows => { write('n2k_plan_real_catalog', rows); refreshCounts(); },
   };
 
   function refreshCounts() {
@@ -248,7 +248,7 @@
     }catch{list.innerHTML='<p class="text-danger">Kontak gagal dimuat. Coba kembali.</p>'}
   }
 
-  const CHAT_HISTORY_KEY = 'n2k_chat_history_v1';
+  const CHAT_HISTORY_KEY = 'n2k_chat_history_v2';
   const CHAT_HISTORY_ENABLED_KEY = 'n2k_chat_history_enabled';
   const chatMessages = $('[data-chat-messages]');
   const chatForm = $('[data-chat-form]');
