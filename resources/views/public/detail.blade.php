@@ -19,13 +19,25 @@ $isIllustration=fn($path)=>str_starts_with($path??'', 'villas/illustration/') ||
       <div class="panel"><h2>Galeri Villa</h2>
         <?php if(array_filter($gallery,fn($media)=>$isIllustration($media['path']))): ?><p class="muted">Foto ilustrasi merupakan gambar contoh. Foto asli unit ini belum tersedia.</p><?php endif; ?>
         <div class="gallery-grid">
-          <?php foreach($gallery as $index=>$media): ?>
-            <button type="button" class="gallery-open" data-gallery-open="<?= $index ?>" aria-label="Buka foto <?= $index+1 ?>">
-              <img loading="lazy" src="<?= upload_url($media['path']) ?>" alt="<?= e($media['alt_text'] ?: 'Galeri '.$villa['name']) ?>">
-              <?php if($isIllustration($media['path'])): ?><span class="label-photo-illustration">Foto ilustrasi</span><?php endif; ?>
-            </button>
-          <?php endforeach; ?>
+          @foreach(array_slice($gallery,0,3,true) as $index=>$media)
+            @include('public._gallery-photo')
+          @endforeach
         </div>
+        @if(count($gallery)>3)
+          <div class="gallery-extra" id="gallery-extra" aria-hidden="true" inert>
+            <div class="gallery-extra-inner">
+              <div class="gallery-grid">
+                @foreach(array_slice($gallery,3,null,true) as $index=>$media)
+                  @include('public._gallery-photo')
+                @endforeach
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline gallery-more-toggle" data-gallery-toggle aria-expanded="false" aria-controls="gallery-extra" data-more-label="Lihat {{ count($gallery)-3 }} foto lainnya">
+            <span data-gallery-toggle-label>Lihat {{ count($gallery)-3 }} foto lainnya</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        @endif
         <?php
         $gallerySources=[];
         foreach(array_filter(array_column($gallery,'source_url')) as $source){
@@ -52,7 +64,31 @@ $isIllustration=fn($path)=>str_starts_with($path??'', 'villas/illustration/') ||
         <p class="gallery-caption" data-gallery-caption></p><a class="gallery-source" data-gallery-source target="_blank" rel="noopener" hidden>Lihat sumber foto</a>
       </dialog>
     <?php endif; ?>
-    <div class="panel"><div class="detail-map-heading"><h2>Lokasi dan Destinasi Terdekat</h2><button type="button" class="btn btn-outline btn-sm map-locate-btn" id="detail-locate"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg><span>Kembali ke Saya</span></button></div><div id="detail-map" style="height:360px"></div><p id="detail-location-status" class="muted map-location-status" role="status" aria-live="polite" hidden></p><div class="map-legend compact"><span><i class="legend-dot villa"></i> Villa</span><span><i class="legend-dot tourism"></i> Destinasi wisata</span><span><i class="legend-dot landmark"></i> Lokasi penting lain</span></div><?php if(empty($villa['location_verified'])): ?><p class="muted">Titik lokasi masih berupa perkiraan. Konfirmasi alamat dan pin bangunan kepada admin.</p><?php endif; ?><p class="muted" style="margin-top:12px">Jarak merupakan perkiraan garis lurus berdasarkan koordinat.</p><div class="distance-list" style="margin-top:14px"><?php foreach($villa['destinations'] as $destination): ?><div class="distance-row"><span><?= e($destination['name']) ?></span><strong><?= number_format((float)$destination['distance_km'],1) ?> km</strong></div><?php endforeach; ?></div><div class="action-group" style="margin-top:14px"><a class="btn btn-primary" target="_blank" rel="noopener" data-track-external data-event="maps_click" data-villa-id="<?= $villa['id'] ?>" href="https://www.google.com/maps/dir/?api=1&destination=<?= e($villa['latitude'].','.$villa['longitude']) ?>">Buka di Aplikasi Maps</a><?php if($villa['video_route_url']): ?><a class="btn btn-outline" target="_blank" rel="noopener" data-track-external data-event="video_route_click" data-villa-id="<?= $villa['id'] ?>" href="<?= e($villa['video_route_url']) ?>">Video Menuju Unit</a><?php endif; ?></div></div>
+    <div class="panel">
+      <div class="detail-map-heading">
+        <h2>Lokasi dan Destinasi Terdekat</h2>
+        <div class="detail-map-actions">
+          <button type="button" class="btn btn-outline btn-sm map-locate-btn" id="detail-map-reset">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5"/><path d="M12 8v4l3 2"/></svg><span>Kembali ke Titik Awal</span>
+          </button>
+          <button type="button" class="btn btn-outline btn-sm map-locate-btn" id="detail-locate">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg><span>Titik Saya</span>
+          </button>
+          <?php if($villa['latitude']!==null&&$villa['longitude']!==null): ?>
+            <a class="btn btn-primary btn-sm map-locate-btn" target="_blank" rel="noopener" data-track-external data-event="maps_click" data-villa-id="<?= $villa['id'] ?>" href="https://www.google.com/maps/dir/?api=1&destination=<?= rawurlencode($villa['latitude'].','.$villa['longitude']) ?>">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-8-8 18-2-8z"/></svg><span>Cek di GMaps</span>
+            </a>
+          <?php endif; ?>
+        </div>
+      </div>
+      <div id="detail-map" style="height:360px"></div>
+      <p id="detail-location-status" class="muted map-location-status" role="status" aria-live="polite" hidden></p>
+      <div class="map-legend compact"><span><i class="legend-dot villa"></i> Villa</span><span><i class="legend-dot tourism"></i> Destinasi wisata</span><span><i class="legend-dot landmark"></i> Lokasi penting lain</span></div>
+      <?php if(empty($villa['location_verified'])): ?><p class="muted">Titik lokasi masih berupa perkiraan. Konfirmasi alamat dan pin bangunan kepada admin.</p><?php endif; ?>
+      <p class="muted" style="margin-top:12px">Jarak merupakan perkiraan garis lurus berdasarkan koordinat.</p>
+      <div class="distance-list" style="margin-top:14px"><?php foreach($villa['destinations'] as $destination): ?><div class="distance-row"><span><?= e($destination['name']) ?></span><strong><?= number_format((float)$destination['distance_km'],1) ?> km</strong></div><?php endforeach; ?></div>
+      <?php if($villa['video_route_url']): ?><div class="action-group" style="margin-top:14px"><a class="btn btn-outline" target="_blank" rel="noopener" data-track-external data-event="video_route_click" data-villa-id="<?= $villa['id'] ?>" href="<?= e($villa['video_route_url']) ?>">Video Menuju Unit</a></div><?php endif; ?>
+    </div>
     <?php if($villa['reviews']): ?><div class="panel"><h2>Ulasan Customer</h2><div class="review-grid" style="grid-template-columns:repeat(2,1fr)"><?php foreach($villa['reviews'] as $review): ?><article class="review-card"><?php if($review['photo']): ?><img src="<?= upload_url($review['photo'],'reviews/placeholder.svg') ?>" alt="Foto ulasan" style="width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:12px"><?php endif; ?><div class="stars"><?= str_repeat('★',(int)$review['rating']) ?></div><blockquote>“<?= e($review['review_text']) ?>”</blockquote><footer><?= $review['is_anonymous']?'Anonim':e($review['reviewer_name']) ?> · <?= date_id($review['created_at']) ?></footer></article><?php endforeach; ?></div></div><?php endif; ?>
     @if($similar)
       <div>
@@ -86,14 +122,14 @@ $isIllustration=fn($path)=>str_starts_with($path??'', 'villas/illustration/') ||
 ],JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_UNESCAPED_UNICODE) ?></script>
 <script>
 document.addEventListener('DOMContentLoaded',async()=>{
- const base=window.N2K.baseUrl,villaId=<?= (int)$villa['id'] ?>,isAvailable=<?= $isAvailable?'true':'false' ?>,admins=<?= json_encode($villa['admins'],JSON_UNESCAPED_UNICODE|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) ?>,name=<?= json_encode($villa['name'],JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) ?>,lat=<?= json_encode((float)$villa['latitude']) ?>,lng=<?= json_encode((float)$villa['longitude']) ?>,nearbyDestinations=<?= json_encode($villa['destinations'],JSON_UNESCAPED_UNICODE|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) ?>;
+ const base=window.N2K.baseUrl,villaId=<?= (int)$villa['id'] ?>,isAvailable=<?= $isAvailable?'true':'false' ?>,admins=<?= json_encode($villa['admins'],JSON_UNESCAPED_UNICODE|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) ?>,name=<?= json_encode($villa['name'],JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) ?>,lat=<?= json_encode($villa['latitude']===null?null:(float)$villa['latitude']) ?>,lng=<?= json_encode($villa['longitude']===null?null:(float)$villa['longitude']) ?>,nearbyDestinations=<?= json_encode($villa['destinations'],JSON_UNESCAPED_UNICODE|JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT) ?>;
  const dateIso=date=>`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
  const fmtDate=value=>new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric'}).format(new Date(value+'T00:00:00'));
- if(window.L&&lat&&lng){
+ if(window.L&&Number.isFinite(lat)&&Number.isFinite(lng)){
    const map=L.map('detail-map').setView([lat,lng],15);
    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
    const bounds=[[lat,lng]];
-   L.marker([lat,lng],{icon:window.N2KMapPin(isAvailable?'#f21f2d':'#b36b00','villa'),title:name,alt:name}).addTo(map).bindPopup(`<strong>${window.N2KEscape(name)}</strong><br>Villa N2K`).openPopup();
+   const villaMarker=L.marker([lat,lng],{icon:window.N2KMapPin(isAvailable?'#f21f2d':'#b36b00','villa'),title:name,alt:name}).addTo(map).bindPopup(`<strong>${window.N2KEscape(name)}</strong><br>Villa N2K`,{autoPan:false}).openPopup();
    nearbyDestinations.forEach(d=>{
      const dLat=Number(d.latitude),dLng=Number(d.longitude);if(!Number.isFinite(dLat)||!Number.isFinite(dLng))return;
      bounds.push([dLat,dLng]);
@@ -102,16 +138,29 @@ document.addEventListener('DOMContentLoaded',async()=>{
      const popup=`<strong>${window.N2KEscape(d.name)}</strong><br><small>${Number(d.distance_km).toLocaleString('id-ID',{maximumFractionDigits:1})} km dari villa</small>`;
      L.marker([dLat,dLng],{icon:window.N2KMapPin(color,tourism?'tourism':'landmark'),title:d.name,alt:d.name}).addTo(map).bindPopup(popup);
    });
-   if(bounds.length>1)map.fitBounds(bounds,{padding:[30,30],maxZoom:15});
+   if(bounds.length>1)map.fitBounds(bounds,{padding:[30,30],maxZoom:15,animate:false});
+   const initialView={center:map.getCenter(),zoom:map.getZoom()};
    const locateButton=document.querySelector('#detail-locate');
+   const resetButton=document.querySelector('#detail-map-reset');
    const locationStatus=document.querySelector('#detail-location-status');
-   let userMarker=null,userAccuracy=null;
+   let userMarker=null,userAccuracy=null,locationRequest=0;
    const showLocationStatus=message=>{locationStatus.textContent=message;locationStatus.hidden=false;};
+   resetButton.addEventListener('click',()=>{
+     locationRequest++;
+     locateButton.disabled=false;
+     map.stop();
+     map.closePopup();
+     map.setView(initialView.center,initialView.zoom,{animate:false});
+     villaMarker.openPopup();
+     locationStatus.hidden=true;
+   });
    locateButton.addEventListener('click',()=>{
      if(!navigator.geolocation){showLocationStatus('Lokasi perangkat tidak tersedia pada browser ini.');return;}
+     const request=++locationRequest;
      locateButton.disabled=true;
      showLocationStatus('Mencari lokasi Anda...');
      navigator.geolocation.getCurrentPosition(position=>{
+       if(request!==locationRequest)return;
        const {latitude,longitude,accuracy}=position.coords;
        const point=[latitude,longitude];
        if(userMarker)userMarker.setLatLng(point);
@@ -123,14 +172,16 @@ document.addEventListener('DOMContentLoaded',async()=>{
        locateButton.disabled=false;
        showLocationStatus('Peta berpusat pada lokasi Anda.');
      },error=>{
+       if(request!==locationRequest)return;
        locateButton.disabled=false;
        const messages={1:'Izin lokasi ditolak. Aktifkan izin lokasi pada browser.',2:'Lokasi Anda belum dapat ditemukan.',3:'Pencarian lokasi terlalu lama. Coba lagi.'};
        showLocationStatus(messages[error.code]||'Lokasi tidak dapat ditemukan.');
      },{enableHighAccuracy:true,timeout:12000,maximumAge:30000});
    });
  } else {
-   const locateButton=document.querySelector('#detail-locate');
-   locateButton.disabled=true;
+   document.querySelector('#detail-locate').disabled=true;
+   document.querySelector('#detail-map-reset').disabled=true;
+   document.querySelector('#detail-map').innerHTML='<div class="empty-state">Peta lokasi belum tersedia.</div>';
  }
  if(!isAvailable)return;
  const from=dateIso(new Date()),to=dateIso(new Date(Date.now()+366*86400000));let days={};

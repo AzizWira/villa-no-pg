@@ -146,6 +146,59 @@ final class PortalRegressionTest extends TestCase
         }
     }
 
+    public function test_maps_coordinates_from_full_links_and_direct_coordinates(): void
+    {
+        Http::preventStrayRequests();
+        $service = new \App\Services\GoogleMapsCoordinateService();
+        $expected = ['latitude'=>-7.8765,'longitude'=>112.5234];
+        foreach ([
+            '-7.8765, 112.5234',
+            'https://www.google.com/maps/search/?api=1&query=-7.8765%2C112.5234',
+            'https://maps.google.co.id/?q=loc:-7.8765,112.5234',
+            'https://www.google.com/maps/dir/?api=1&origin=-7.1,112.2&destination=-7.8765,112.5234',
+            'https://www.google.com/maps/dir/-7.1,112.2/-7.8765,112.5234/@-7.8,112.5,17z',
+            'https://www.google.com/maps/place/Batu/@-7.8,112.5,17z/data=!8m2!3d-7.8765!4d112.5234',
+            'https://www.google.com/maps/embed?pb=!2d112.5234!3d-7.8765',
+            'https://www.google.com/maps/@-7.8765,112.5234,17z',
+            'https://www.google.com/maps/@?api=1&map_action=map&center=-7.8765,112.5234',
+        ] as $url) {
+            $this->assertSame($expected, $service->resolve($url));
+        }
+        Http::assertNothingSent();
+    }
+
+    public function test_maps_short_links_and_reject_external_redirects(): void
+    {
+        Http::preventStrayRequests();
+        Http::fake([
+            'https://maps.app.goo.gl/good-link'=>Http::response('',302,['Location'=>'https://www.google.com/maps/place/Batu/@-7.8,112.5,17z/data=!3d-7.8765!4d112.5234']),
+            'https://goo.gl/maps/legacy-link'=>Http::response('',302,['Location'=>'https://maps.app.goo.gl/good-link']),
+            'https://maps.app.goo.gl/bad-link'=>Http::response('',302,['Location'=>'http://127.0.0.1/private']),
+        ]);
+        $service = new \App\Services\GoogleMapsCoordinateService();
+        $this->assertSame(['latitude'=>-7.8765,'longitude'=>112.5234],$service->resolve('https://goo.gl/maps/legacy-link'));
+
+        try {
+            $service->resolve('https://maps.app.goo.gl/bad-link');
+            $this->fail('An external redirect must be rejected.');
+        } catch (\InvalidArgumentException $e) {
+            $this->assertStringContainsString('Google Maps',$e->getMessage());
+        }
+
+        $this->expectException(\InvalidArgumentException::class);
+        $service->resolve('https://evil.test/maps/@-7.8765,112.5234,17z');
+    }
+
+    public function test_coordinate_converter_requires_dashboard_access(): void
+    {
+        $url = 'https://www.google.com/maps/search/?api=1&query=-7.8765,112.5234';
+        $this->postJson('/api/maps/coordinates',['url'=>$url])->assertUnauthorized();
+        $partner = User::where('role','partner')->where('is_active',1)->firstOrFail();
+        $this->actingAs($partner)->postJson('/api/maps/coordinates',['url'=>$url])
+            ->assertOk()->assertJsonPath('data.latitude',-7.8765)->assertJsonPath('data.longitude',112.5234);
+        $this->postJson('/api/maps/coordinates',['url'=>'https://example.com/'])->assertStatus(422);
+    }
+
     public function test_reseeding_preserves_existing_credentials_and_counts(): void
     {
         DB::beginTransaction();

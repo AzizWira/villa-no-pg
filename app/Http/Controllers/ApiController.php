@@ -3,11 +3,22 @@ namespace App\Http\Controllers;
 
 use App\Core\Csrf;
 use App\Services\OpenAIService;
+use App\Services\GoogleMapsCoordinateService;
 use App\Services\PricingService;
 use App\Services\VillaService;
 
 final class ApiController
 {
+    public function mapCoordinates(GoogleMapsCoordinateService $service)
+    {
+        $validated = request()->validate(['url'=>'required|string|max:4096']);
+        try {
+            return response()->json(['ok'=>true,'data'=>$service->resolve($validated['url'])]);
+        } catch (\InvalidArgumentException|\RuntimeException $e) {
+            return response()->json(['ok'=>false,'message'=>$e->getMessage()],422);
+        }
+    }
+
     public function villas()
     {
         $ids = array_filter(explode(',', $_GET['ids'] ?? ''));

@@ -48,6 +48,11 @@ final class PartnerController
     {
         $this->guard();Csrf::validate();$partnerId=Auth::id();$villa=$villaId?db()->first('SELECT * FROM villas WHERE id=? AND partner_id=? AND deleted_at IS NULL',[(int)$villaId,$partnerId]):null;
         if($villaId&&!$villa){flash('error','Unit tidak valid.');return redirect('/mitra/pengajuan');}
+        $coordinateValidator=\Illuminate\Support\Facades\Validator::make($_POST,[
+            'latitude'=>'nullable|required_with:longitude|numeric|between:-90,90',
+            'longitude'=>'nullable|required_with:latitude|numeric|between:-180,180',
+        ]);
+        if($coordinateValidator->fails()){flash('error','Koordinat lokasi tidak valid. Isi latitude dan longitude dengan angka yang sesuai.');return redirect($villa?'/mitra/unit/'.$villa['id'].'/ajukan-perubahan':'/mitra/pengajuan/tambah');}
         $payload=[
             'name'=>trim($_POST['name']??''),'short_description'=>trim($_POST['short_description']??''),'description'=>trim($_POST['description']??''),
             'capacity'=>(int)($_POST['capacity']??0),'bedrooms'=>(int)($_POST['bedrooms']??0),'bathrooms'=>(int)($_POST['bathrooms']??0),

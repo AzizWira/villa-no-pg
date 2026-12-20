@@ -1,6 +1,18 @@
 (() => {
     const dialog = document.querySelector('#villa-gallery');
     if (!dialog) return;
+    const toggle = document.querySelector('[data-gallery-toggle]');
+    const extra = document.querySelector('#gallery-extra');
+    if (toggle && extra) {
+        toggle.addEventListener('click', () => {
+            const expanded = toggle.getAttribute('aria-expanded') === 'true';
+            toggle.setAttribute('aria-expanded', String(!expanded));
+            extra.setAttribute('aria-hidden', String(expanded));
+            extra.inert = expanded;
+            extra.classList.toggle('is-expanded', !expanded);
+            toggle.querySelector('[data-gallery-toggle-label]').textContent = expanded ? toggle.dataset.moreLabel : 'Tampilkan lebih sedikit';
+        });
+    }
     const previews = [...dialog.querySelectorAll('[data-gallery-preview]')];
     const triggers = [...document.querySelectorAll('[data-gallery-open]')];
     const image = dialog.querySelector('[data-gallery-image]');

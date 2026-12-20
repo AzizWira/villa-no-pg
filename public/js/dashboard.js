@@ -19,13 +19,70 @@
 
   const mapEl=$('[data-map-picker]');
   if(mapEl&&window.L){
-    const latInput=$('[name="latitude"]'),lngInput=$('[name="longitude"]');let lat=parseFloat(latInput?.value)||-7.8724,lng=parseFloat(lngInput?.value)||112.5250;
-    const map=L.map(mapEl).setView([lat,lng],14);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors'}).addTo(map);const marker=L.marker([lat,lng],{draggable:true}).addTo(map);
-    const verification=$('[name="location_verified"]');
+    const form=mapEl.closest('form');
+    const latInput=$('[name="latitude"]',form),lngInput=$('[name="longitude"]',form);
+    const verification=$('[name="location_verified"]',form);
+    const readPoint=()=>{
+      if(!latInput.value.trim()||!lngInput.value.trim())return null;
+      const lat=Number(latInput.value),lng=Number(lngInput.value);
+      return Number.isFinite(lat)&&Number.isFinite(lng)&&Math.abs(lat)<=90&&Math.abs(lng)<=180 ? [lat,lng] : null;
+    };
+    const point=readPoint()||[-7.8724,112.5250];
+    const map=L.map(mapEl).setView(point,14);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+    const marker=L.marker(point,{draggable:true}).addTo(map);
     const clearVerification=()=>{if(verification)verification.checked=false;};
     const sync=ll=>{latInput.value=ll.lat.toFixed(7);lngInput.value=ll.lng.toFixed(7);clearVerification();};
-    latInput?.addEventListener('input',clearVerification);lngInput?.addEventListener('input',clearVerification);marker.on('dragend',()=>sync(marker.getLatLng()));map.on('click',e=>{marker.setLatLng(e.latlng);sync(e.latlng)});
+    const syncFromInputs=()=>{
+      const updated=readPoint();
+      if(updated){marker.setLatLng(updated);map.setView(updated,Math.max(map.getZoom(),15));}
+    };
+    for(const input of [latInput,lngInput]){
+      input.addEventListener('input',clearVerification);
+      input.addEventListener('change',syncFromInputs);
+    }
+    marker.on('dragend',()=>sync(marker.getLatLng()));
+    map.on('click',e=>{marker.setLatLng(e.latlng);sync(e.latlng);});
   }
+
+  $$('[data-map-link-field]').forEach(field=>{
+    const form=field.closest('form');
+    const latInput=$('[name="latitude"]',form),lngInput=$('[name="longitude"]',form);
+    const urlInput=$('[data-map-link-input]',field),button=$('[data-map-link-convert]',field);
+    const status=$('[data-map-link-status]',field);
+    const feedback=(message,error=false)=>{
+      status.textContent=message;
+      status.hidden=false;
+      status.classList.toggle('text-danger',error);
+      status.classList.toggle('muted',!error);
+    };
+    async function convert(){
+      if(!urlInput.value.trim()){feedback('Tempel tautan Google Maps terlebih dahulu.',true);urlInput.focus();return;}
+      button.disabled=true;
+      feedback('Mencari koordinat...');
+      try{
+        const response=await fetch(base+'/api/maps/coordinates',{
+          method:'POST',
+          headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-TOKEN':window.N2K.csrf},
+          body:JSON.stringify({url:urlInput.value.trim()})
+        });
+        const result=await response.json();
+        if(!response.ok||!result.ok)throw new Error(result.message||'Koordinat belum ditemukan.');
+        latInput.value=Number(result.data.latitude).toFixed(7);
+        lngInput.value=Number(result.data.longitude).toFixed(7);
+        for(const input of [latInput,lngInput]){
+          input.dispatchEvent(new Event('input',{bubbles:true}));
+          input.dispatchEvent(new Event('change',{bubbles:true}));
+        }
+        feedback('Koordinat berhasil diisi. Periksa titik lokasi sebelum menyimpan.');
+      }catch(error){
+        feedback(error.message||'Gagal membaca tautan. Coba lagi.',true);
+      }finally{button.disabled=false;}
+    }
+    button.addEventListener('click',convert);
+    urlInput.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();if(!button.disabled)convert();}});
+    urlInput.addEventListener('input',()=>{status.hidden=true;});
+  });
 
   const province=$('[data-region="province"]'),city=$('[data-region="city"]'),district=$('[data-region="district"]'),village=$('[data-region="village"]');
   async function loadRegion(type,parent,select){
@@ -108,6 +165,7 @@
     const password=userForm?.querySelector('[name="password"]');if(password)password.value='';
     syncOwnerActiveControl();
     window.N2KSelect?.refresh();
+    $$("[data-map-link-field]").forEach(field=>{const input=$("[data-map-link-input]",field),status=$("[data-map-link-status]",field);input.value="";status.hidden=true;});
     window.scrollTo({top:0,behavior:'smooth'});
   }));
 

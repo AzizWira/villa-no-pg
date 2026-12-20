@@ -57,7 +57,7 @@ final class AdminVillaController
         $requestedStatus=$_POST['status']??'inactive';
         $validator = \Illuminate\Support\Facades\Validator::make($_POST, [
             'name'=>'required|string|max:180','capacity'=>'required|integer|min:0','bedrooms'=>'nullable|integer|min:0','bathrooms'=>'nullable|integer|min:0',
-            'latitude'=>'nullable|numeric|between:-90,90','longitude'=>'nullable|numeric|between:-180,180',
+            'latitude'=>'nullable|required_with:longitude|numeric|between:-90,90','longitude'=>'nullable|required_with:latitude|numeric|between:-180,180',
             'status'=>'required|in:draft,active,inactive,review,archived','ownership_type'=>'required|in:n2k,partner',
             'facilities'=>'nullable|array','facilities.*'=>'integer|exists:facilities,id','categories'=>'nullable|array','categories.*'=>'integer|exists:categories,id',
             'admins'=>'nullable|array','admins.*'=>'integer|exists:users,id','connections'=>'nullable|array','connections.*'=>'integer|exists:villas,id',

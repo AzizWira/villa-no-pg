@@ -723,3 +723,21 @@ html[data-theme="dark"]{--bg:#070b13;--surface:#101725;--surface-2:#172033;--tex
 .label-photo-illustration{position:absolute;bottom:8px;left:8px;max-width:calc(100% - 16px);padding:4px 7px;border-radius:6px;background:#0b1220d9;color:#fff;font-size:.68rem;font-weight:700;line-height:1.3;z-index:2;text-align:left}
 .gallery-open{position:relative;overflow:hidden}
 .hero-photo-illustration{display:inline-block;align-self:flex-start;margin-top:7px;padding:4px 9px;border:1px solid #fff7;border-radius:6px;background:#111827bd;color:#fff;font-size:.75rem;font-weight:700}
+.gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gallery-extra{display:grid;grid-template-rows:0fr;opacity:0;margin-top:0;transition:grid-template-rows .32s ease,opacity .28s ease,margin-top .32s ease}
+.gallery-extra.is-expanded{grid-template-rows:1fr;opacity:1;margin-top:10px}
+.gallery-extra-inner{min-height:0;overflow:hidden}
+.gallery-more-toggle{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px}
+.gallery-more-toggle svg{transition:transform .25s ease;flex:none}
+.gallery-more-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.detail-map-heading{align-items:flex-start}
+.detail-map-heading h2{flex:1 1 100%}
+.detail-map-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;width:100%}
+.detail-map-actions .btn{justify-content:center;min-height:40px}
+.map-link-field{margin:14px 0}
+.map-link-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.map-link-controls .btn{white-space:nowrap}
+.map-link-feedback{margin:6px 0 0;font-size:.82rem}
+.map-link-feedback[hidden]{display:none}
+@media(max-width:600px){.gallery-grid{gap:6px}.gallery-extra.is-expanded{margin-top:6px}.gallery-grid img{border-radius:8px}.gallery-open .label-photo-illustration{font-size:.58rem;padding:2px 4px;bottom:4px;left:4px;max-width:calc(100% - 8px)}.detail-map-actions .btn{flex:1 1 auto;font-size:.76rem;padding:9px}.detail-map-actions .btn svg{width:16px;height:16px}.map-link-controls{grid-template-columns:1fr}.map-link-controls .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.gallery-extra,.gallery-more-toggle svg{transition:none}}
