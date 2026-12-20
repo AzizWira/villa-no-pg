@@ -5,7 +5,7 @@
 
 <article class="villa-card {{ $cardAvailable ? '' : 'is-unavailable' }}" data-villa-card="{{ (int) $villa['id'] }}">
     <a class="villa-image" href="{{ url('/villa/' . $villa['slug']) }}">
-        <img loading="lazy" src="{{ upload_url($villa['primary_image'] ?? null) }}" alt="{{ ($illustrated ? 'Foto ilustrasi - ' : '') . $villa['name'] }}">
+        <img loading="lazy" decoding="async" src="{{ upload_url($villa['primary_image'] ?? null) }}" alt="{{ ($illustrated ? 'Foto ilustrasi - ' : '') . $villa['name'] }}">
         @if($illustrated)<span class="label-photo-illustration">Foto ilustrasi</span>@endif
 
         @unless($cardAvailable)
@@ -34,8 +34,8 @@
         </div>
 
         <div class="villa-meta">
-            <span>{{ (int) $villa['capacity'] }} tamu</span>
-            <span>{{ (int) $villa['bedrooms'] }} kamar</span>
+            <span>{{ $villa['capacity'] ? $villa['capacity'].' tamu' : 'Kapasitas: konfirmasi admin' }}</span>
+            <span>{{ $villa['bedrooms'] ? $villa['bedrooms'].' kamar' : 'Kamar: konfirmasi admin' }}</span>
             <span class="villa-rating"><span aria-hidden="true" class="rating-star">★</span> {{ number_format((float) ($villa['rating_avg'] ?? 0), 1) }}</span>
         </div>
 

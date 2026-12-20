@@ -5,6 +5,19 @@
     const symbols={villa:'<path d="M9 14l7-6 7 6v9h-5v-6h-4v6H9z"/>',tourism:'<path d="M8 21l6-10 4 6 3-4 5 8z"/><circle cx="22" cy="10" r="2"/>',landmark:'<path d="M16 9a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm-1 4h2v2h-2zm0 3h2v5h-2z" fill-rule="evenodd"/>'};
     return L.divIcon({className:'n2k-map-pin',html:`<svg width="34" height="44" viewBox="0 0 32 42" xmlns="http://www.w3.org/2000/svg"><path d="M16 40C12 33 2 23 2 16a14 14 0 1 1 28 0c0 7-10 17-14 24z" fill="${color}" stroke="white" stroke-width="2"/><g fill="white">${symbols[kind]}</g></svg>`,iconSize:[34,44],iconAnchor:[17,42],popupAnchor:[0,-40]});
   };
+  window.N2KSkeletonCards = count => '<article class="villa-card skeleton-card" aria-hidden="true"><div class="skeleton-image"></div><div class="villa-body"><span class="skeleton-line"></span><span class="skeleton-line short"></span><span class="skeleton-line"></span></div></article>'.repeat(count);
+  const prepareImages = root => {
+    const images = root.matches?.('img[loading="lazy"]') ? [root] : root.querySelectorAll?.('img[loading="lazy"]') || [];
+    for (const img of images) {
+      if (img.dataset.imageState) continue;
+      img.decoding = 'async';
+      img.dataset.imageState = img.complete ? (img.naturalWidth ? 'loaded' : 'error') : 'loading';
+      img.addEventListener('load', () => img.dataset.imageState = 'loaded', {once:true});
+      img.addEventListener('error', () => img.dataset.imageState = 'error', {once:true});
+    }
+  };
+  prepareImages(document);
+  new MutationObserver(records => records.forEach(record => record.addedNodes.forEach(prepareImages))).observe(document.body,{childList:true,subtree:true});
   const base = window.N2K?.baseUrl || '';
   const csrf = window.N2K?.csrf || '';
   const read = (key, fallback=[]) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
@@ -328,7 +341,7 @@
     const userRow={role:'user',content:q,ts:Date.now()};
     chatSession.push(userRow);persistChatSession();renderChatMessage(userRow);input.value='';
 
-    const loading=document.createElement('div');loading.className='chat-bubble bot';loading.innerHTML='<span class="spinner"></span> Memproses pertanyaan...';chatMessages.appendChild(loading);chatMessages.scrollTop=chatMessages.scrollHeight;
+    const loading=document.createElement('div');loading.className='chat-bubble bot';loading.innerHTML='<span class="skeleton-line"></span><span class="skeleton-line short"></span><span class="sr-only">Memproses pertanyaan...</span>';chatMessages.appendChild(loading);chatMessages.scrollTop=chatMessages.scrollHeight;
     const body=new URLSearchParams({_token:csrf,question:q,history:JSON.stringify(priorHistory)});
 
     try{

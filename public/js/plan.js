@@ -17,19 +17,20 @@ document.addEventListener('DOMContentLoaded', () => {
     const shared=new URLSearchParams(location.search).get('data');
     if(shared&&!plan.length){try{plan=sanitizePlan(JSON.parse(decodeURIComponent(escape(atob(shared)))));save();}catch{}}
     if(!plan.length){render();return;}
-    try{const res=await fetch(`${base}/api/villas?ids=${plan.map(x=>x.villa_id).join(',')}`),json=await res.json();villas=json.data||[];}catch{villas=[];}
+    list.innerHTML=window.N2KSkeletonCards(Math.min(plan.length,6));list.setAttribute('aria-busy','true');
+    try{const res=await fetch(`${base}/api/villas?ids=${plan.map(x=>x.villa_id).join(',')}`);if(!res.ok)throw new Error('Gagal');const json=await res.json();villas=json.data||[];}catch{list.innerHTML='<div class="status-note status-unavailable">Rencana gagal dimuat. Muat ulang halaman.</div>';return;}finally{list.removeAttribute('aria-busy');}
     render();
   }
 
   function render(){
     list.innerHTML='';
-    plan=plan.filter(row=>villas.some(v=>Number(v.id)===Number(row.villa_id))||!villas.length);
+    plan=plan.filter(row=>villas.some(v=>Number(v.id)===Number(row.villa_id)));
     save();
     empty.classList.toggle('hidden',plan.length>0);summary.classList.toggle('hidden',plan.length===0);
     plan.forEach((row,index)=>{
       const villa=villas.find(v=>Number(v.id)===Number(row.villa_id));if(!villa)return;
       const item=document.createElement('article');item.className='plan-item';
-      item.innerHTML=`<img src="${villa.image_url}" alt="${window.N2KEscape(villa.name)}"><div><h3 style="margin:0 0 5px"><a href="${villa.detail_url}">${window.N2KEscape(villa.name)}</a></h3>${villa.image_url.includes('/villas/illustration/')?'<small class="muted">Foto ilustrasi</small>':''}<div class="plan-item-fields"><div class="form-group"><label>Check-in</label><input class="form-control" type="date" data-field="check_in" value="${row.check_in||''}"></div><div class="form-group"><label>Check-out</label><input class="form-control" type="date" data-field="check_out" value="${row.check_out||''}"></div><div class="form-group"><label>Alokasi tamu</label><input class="form-control" type="number" min="1" max="${villa.capacity}" data-field="guests" value="${row.guests||1}"></div></div><div class="form-group"><label>Catatan unit (opsional)</label><input class="form-control" data-field="notes" value="${window.N2KEscape(row.notes||'')}" placeholder="Contoh: butuh extra bed"></div><div class="status-note" data-quote-status>Memuat kalender unit...</div></div><button class="btn btn-outline btn-sm" type="button" data-remove>Hapus</button>`;
+      item.innerHTML=`<img loading="lazy" src="${villa.image_url}" alt="${window.N2KEscape(villa.name)}"><div><h3 style="margin:0 0 5px"><a href="${villa.detail_url}">${window.N2KEscape(villa.name)}</a></h3>${villa.image_url.includes('/villas/illustration/')?'<small class="muted">Foto ilustrasi</small>':''}<div class="plan-item-fields"><div class="form-group"><label>Check-in</label><input class="form-control" type="date" data-field="check_in" value="${row.check_in||''}"></div><div class="form-group"><label>Check-out</label><input class="form-control" type="date" data-field="check_out" value="${row.check_out||''}"></div><div class="form-group"><label>Alokasi tamu</label><input class="form-control" type="number" min="1" ${villa.capacity>0?`max="${villa.capacity}"`:""} data-field="guests" value="${row.guests||1}"></div></div><div class="form-group"><label>Catatan unit (opsional)</label><input class="form-control" data-field="notes" value="${window.N2KEscape(row.notes||'')}" placeholder="Contoh: butuh extra bed"></div><div class="status-note" data-quote-status>Memuat kalender unit...</div></div><button class="btn btn-outline btn-sm" type="button" data-remove>Hapus</button>`;
       item.querySelector('[data-remove]').onclick=()=>{plan.splice(index,1);save();window.N2KTrack('plan_remove',villa.id);render();};
       ['guests','notes'].forEach(field=>item.querySelector(`[data-field="${field}"]`).addEventListener('change',e=>{row[field]=field==='guests'?Number(e.target.value):e.target.value;save();window.N2KTrack('plan_update',villa.id);updateSummary();}));
       list.appendChild(item);
@@ -72,7 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
   async function quote(item,row,villa){
     const status=item.querySelector('[data-quote-status]');
     if(!row.check_in||!row.check_out){status.textContent='Lengkapi tanggal untuk memeriksa harga.';row.quote=null;save();updateSummary();return;}
-    status.className='status-note';status.innerHTML='<span class="spinner"></span> Memeriksa tanggal';
+    status.className='status-note';status.innerHTML='<span class="skeleton-line"></span><span class="sr-only">Memeriksa tanggal</span>';
     try{
       const res=await fetch(`${base}/api/villas/${villa.id}/quote?check_in=${encodeURIComponent(row.check_in)}&check_out=${encodeURIComponent(row.check_out)}`),json=await res.json();row.quote=json.data||null;
       if(row.quote?.valid){status.className='status-note';status.textContent=`${row.quote.duration} malam · Estimasi ${money(row.quote.total)}`;}
@@ -91,7 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   $('[data-plan-whatsapp]')?.addEventListener('click',async()=>{
     if(!plan.length)return;
-    const incomplete=plan.find(row=>!row.check_in||!row.check_out||!Number.isInteger(row.guests)||row.guests<1||row.guests>Number(villas.find(v=>Number(v.id)===row.villa_id)?.capacity||0)||!row.quote?.valid);
+    const incomplete=plan.find(row=>!row.check_in||!row.check_out||!Number.isInteger(row.guests)||row.guests<1||row.guests>Number(villas.find(v=>Number(v.id)===row.villa_id)?.capacity||Infinity)||!row.quote?.valid);
     if(incomplete){alert('Pastikan seluruh unit memiliki tanggal tersedia, harga lengkap, dan jumlah tamu yang valid.');return;}
     const ids=plan.map(row=>row.villa_id),res=await fetch(`${base}/api/admins?villa_ids=${ids.join(',')}`),json=await res.json();
     let message='Halo Admin N2K, saya ingin menanyakan Rencana Menginap berikut:\n\n';

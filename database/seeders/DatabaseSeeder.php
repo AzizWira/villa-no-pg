@@ -17,7 +17,7 @@ class DatabaseSeeder extends Seeder
             foreach (['users','villas','facilities','categories','destinations'] as $table) {
                 if (DB::table($table)->exists()) {
                     $this->seedExpandedCatalog();
-                    $this->call([ListingVillaGallerySeeder::class, DemoVillaGallerySeeder::class]);
+                    $this->call([ListingVillaGallerySeeder::class]);
                     return;
                 }
             }
@@ -29,21 +29,12 @@ class DatabaseSeeder extends Seeder
                 DB::table('users')->where('email',$email)->update(['password'=>Hash::make($password)]);
             }
             $this->seedExpandedCatalog();
-            $this->call([ListingVillaGallerySeeder::class, DemoVillaGallerySeeder::class]);
+            $this->call([ListingVillaGallerySeeder::class]);
         });
     }
 
     private function seedExpandedCatalog(): void
     {
-        // Correct the legacy Panorama fixture's neighborhood. This is a complex-level
-        // approximation from two nearby published locations, pending operator confirmation.
-        foreach (['villa-panorama-d34'=>[-7.8757,112.5235],'villa-panorama-d35'=>[-7.8759,112.5238]] as $slug=>[$oldLat,$oldLng]) {
-            DB::table('villas')->where('slug',$slug)->where('address','Kawasan Villa Panorama, Kota Batu')
-                ->where('latitude',$oldLat)->where('longitude',$oldLng)->where('location_verified',0)
-                ->update(['address'=>'Perumahan Batu Panorama, Jl. Panglima Sudirman No. 112, Pesanggrahan, Kota Batu',
-                    'village'=>'Pesanggrahan','latitude'=>-7.8656,'longitude'=>112.5157,'updated_at'=>now()]);
-        }
-
         // Coordinates from published geographic records, not live geocoding.
         $destinations = [
             ['Eco Green Park','Wisata','Jl. Oro-Oro Ombo No. 9A, Batu',-7.887733,112.526632],
@@ -71,17 +62,18 @@ class DatabaseSeeder extends Seeder
 
         // Known N2K listings. Published building pins take precedence. Other units
         // use a documented neighborhood pin as a starting point for the admin.
-        // Demo listings are active with sample pricing and illustrated media.
+        // Published listings use original listing photography and approximate area pins where documented.
         // Location accuracy remains unverified until the actual pin is checked.
         $villas = [
-            ['Villa Valley A1 by N2K','villa-valley-a1-by-n2k','Perumahan Imam Bonjol Valley, Batu','Batu',null,-7.879333,112.529938,'https://www.traveloka.com/en-en/hotel/indonesia/villa-valley-a1-with-private-pool-by-n2k-3000020013873'],
+            ['Villa Batu Panorama D34 by N2K','villa-panorama-d34','Jl. Panglima Sudirman No. 112, Batu Panorama Real Estate D34, Kota Batu','Batu','Pesanggrahan',-7.8656,112.5157,'https://www.traveloka.com/en-sg/hotel/indonesia/villa-batu-panorama-d34-by-n2k-3000020016088'],
+            ['Villa Valley A1 by N2K','villa-valley-a1-by-n2k','Perumahan Imam Bonjol Valley B4, Batu','Batu',null,-7.879333,112.529938,'https://www.traveloka.com/en-en/hotel/indonesia/villa-valley-a1-with-private-pool-by-n2k-3000020013873'],
             ['Villa J Two by N2K','villa-j-two-by-n2k','4H52+7WJ, Beji, Junrejo, Kota Batu','Junrejo','Beji',-7.8917875,112.5522656,'https://www.traveloka.com/id-id/hotel/indonesia/villa-j---two-with-private-pool-by-n2k-9000007715168'],
             ['Villa Bromo A4 by N2K','villa-bromo-a4-by-n2k','Perum Kusuma Pesanggrahan Blok Bromo A4, Jl. Suropati, Batu','Batu','Pesanggrahan',null,null,'https://www.traveloka.com/id-id/hotel/indonesia/villa-bromo-a4-with-private-pool-by-n2k-9000000967022'],
-            ['Villa Batu Indah C8 by N2K','villa-batu-indah-c8-by-n2k','Perum Batu Citra Indah Blok C8, Jl. Alternatif Batu Malang','Junrejo',null,null,null,'https://www.traveloka.com/id-id/hotel/indonesia/villa-batu-indah-c-8-with-private-mini-pool-by-n2k-9000003251539'],
+            ['Villa Batu Indah C8 by N2K','villa-batu-indah-c8-by-n2k','Perum Batu Citra Indah Blok C8, Jl. Alternatif Batu Malang, Temas','Junrejo',null,null,null,'https://www.traveloka.com/id-id/hotel/indonesia/villa-batu-indah-c-8-with-private-mini-pool-by-n2k-9000003251539'],
             ['Villa Harmony by N2K','villa-harmony-by-n2k','Jl. Kapten Ibnu No. 14, Sisir, Batu','Batu','Sisir',null,null,'https://www.traveloka.com/id-id/hotel/indonesia/villa-harmony-with-private-pool-by-n2k-9000005590489'],
             ['Villa Tiara Batu by N2K','villa-tiara-batu-by-n2k','Jl. Simpang Imam Bonjol Atas No. 53, Batu','Batu',null,null,null,'https://www.traveloka.com/id-id/hotel/indonesia/villa-tiara-batu-by-n2k-9000000745107'],
             ['Villa Ratimaya B4 by N2K','villa-ratimaya-b4-by-n2k','Jl. Sultan Hasan Halim, Batu','Batu',null,null,null,'https://www.traveloka.com/id-id/hotel/indonesia/villa-ratimaya-b4-by-n2k-9000000122477'],
-            ['Villa Alma by N2K','villa-alma-by-n2k','Songgokerto, Batu','Batu','Songgokerto',null,null,'https://www.traveloka.com/id-id/hotel/indonesia/villa-alma-with-private-mini-pool-by-n2k-9000002456178'],
+            ['Villa Alma by N2K','villa-alma-by-n2k','Jl. Perumahan Bukit, Jl. Raya Songgoriti RT 04 RW 02, Songgokerto, Batu','Batu','Songgokerto',null,null,'https://www.traveloka.com/id-id/hotel/indonesia/villa-alma-with-private-mini-pool-by-n2k-9000002456178'],
             ['N2K One','n2k-one','Jl. Sabariman RT 01 RW 08, Binangun, Bumiaji','Bumiaji','Pandanrejo',null,null,'https://www.traveloka.com/en-id/hotel/indonesia/n2k-one-with-private-pool-9000001136913'],
             ['Villa Kayana C3 by N2K','villa-kayana-c3-by-n2k','Perumahan Kayana Blok C3, Mojorejo','Junrejo','Mojorejo',null,null,'https://www.traveloka.com/id-id/hotel/indonesia/villa-kayana-c3-by-n2k-9000000309705'],
             ['Villa Emerald B11 by N2K','villa-emerald-b11-by-n2k','Emerald Blok B11, Mojorejo','Junrejo','Mojorejo',null,null,'https://www.traveloka.com/id-id/hotel/indonesia/villa-emerald-b11-by-n2k-9000000928059'],
@@ -107,6 +99,7 @@ class DatabaseSeeder extends Seeder
             'villa-ratimaya-b4-by-n2k'=>$areas['Songgokerto'],
         ];
         $details = [
+            'villa-panorama-d34'=>[0,0,[]],
             'villa-valley-a1-by-n2k'=>[5,2,['Private Pool','Karaoke']],
             'villa-j-two-by-n2k'=>[0,0,['Private Pool','Wi-Fi','Parkir Luas']],
             'villa-bromo-a4-by-n2k'=>[0,0,['Private Pool']],
@@ -137,20 +130,16 @@ class DatabaseSeeder extends Seeder
                 continue;
             }
 
-            // Stable example values ensure filters, quotes and availability can be exercised.
-            $capacity = max($capacity,(int)($existing->capacity ?? 0));
-            if ($capacity < 2) $capacity = [6,8,10,12,15,20][$index % 6];
-            $bedrooms = max($bedrooms,(int)($existing->bedrooms ?? 0),1);
-            if ($bedrooms === 1) $bedrooms = max(2,(int)ceil($capacity/4));
-            $bathrooms = max((int)($existing->bathrooms ?? 0),(int)ceil($bedrooms/2));
-            $weekdayPrice = 350000 + $capacity * 75000 + (in_array('Private Pool',$facilities,true) ? 200000 : 0);
+            // Demo rates remain estimates pending confirmation by N2K.
+            $weekdayPrice = 750000 + $index % 6 * 150000;
             $weekendPrice = (int)(ceil($weekdayPrice * 1.25 / 50000) * 50000);
+            $bathrooms = 0;
             $data = [
                 'capacity'=>$capacity,'bedrooms'=>$bedrooms,'bathrooms'=>$bathrooms,
                 'latitude'=>$existing->latitude ?? $latitude,'longitude'=>$existing->longitude ?? $longitude,
                 'status'=>'active',
-                'short_description'=>'Villa di '.$address.'. Foto dan harga simulasi.',
-                'description'=>'Data villa untuk demonstrasi portal N2K. Foto ilustrasi, harga, dan rincian menginap menggunakan data simulasi.',
+                'short_description'=>'Villa di '.$address.'.',
+                'description'=>'Foto dan alamat bersumber dari listing reservasi N2K. Tarif merupakan estimasi demo; konfirmasikan harga dan rincian menginap kepada admin.',
                 'updated_at'=>now(),
             ];
 
@@ -164,21 +153,12 @@ class DatabaseSeeder extends Seeder
                 ]));
             }
 
-            $imageNumber = $index % 6 + 1;
-            $primaryPath = 'villas/villa-'.$imageNumber.'.svg';
-            DB::table('villa_media')->where('villa_id',$id)->where('media_type','primary')
-                ->where('path','villas/placeholder-1.svg')->where('is_active',1)->update(['path'=>$primaryPath,'alt_text'=>'Ilustrasi '.$name]);
-            foreach (['primary'=>$primaryPath,'banner'=>'villas/villa-'.$imageNumber.'-wide.svg'] as $type=>$path) {
-                if (!DB::table('villa_media')->where('villa_id',$id)->where('media_type',$type)->where('is_active',1)->exists()) {
-                    DB::table('villa_media')->insert(['villa_id'=>$id,'media_type'=>$type,'path'=>$path,'alt_text'=>'Ilustrasi '.$name,'sort_order'=>0,'is_active'=>1,'created_at'=>now()]);
-                }
-            }
             DB::table('pricing_rules')->insertOrIgnore(['villa_id'=>$id,'weekday_price'=>$weekdayPrice,'weekend_price'=>$weekendPrice,'weekend_days_json'=>'[6]','updated_at'=>now()]);
             DB::table('pricing_rules')->where('villa_id',$id)->whereNull('weekday_price')->update(['weekday_price'=>$weekdayPrice,'updated_at'=>now()]);
             DB::table('pricing_rules')->where('villa_id',$id)->whereNull('weekend_price')->update(['weekend_price'=>$weekendPrice,'updated_at'=>now()]);
 
-            $this->seedFacilities($id,array_unique(array_merge($facilities,['Wi-Fi','Dapur Lengkap','Water Heater'])));
-            $categories = [$capacity >= 10 ? 'vila-rombongan' : 'vila-keluarga'];
+            $this->seedFacilities($id,$facilities);
+            $categories = $capacity > 0 ? [$capacity >= 10 ? 'vila-rombongan' : 'vila-keluarga'] : [];
             if (in_array('Private Pool',$facilities,true)) $categories[] = 'private-pool';
             foreach (DB::table('categories')->whereIn('slug',$categories)->pluck('id') as $category) {
                 DB::table('villa_categories')->insertOrIgnore(['villa_id'=>$id,'category_id'=>$category]);
