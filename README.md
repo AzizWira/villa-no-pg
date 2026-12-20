@@ -1,4 +1,4 @@
-# N2K Villa Portal — v1.2.0
+# N2K Villa Portal — v1.0
 
 N2K Villa Portal adalah website profil, pencarian, perbandingan, peta, harga/ketersediaan, dan portal direct inquiry untuk seluruh unit N2K di Kota Batu. Transaksi tidak dilakukan di website; customer dapat melanjutkan ke admin WhatsApp atau platform eksternal yang tersedia pada masing-masing unit.
 
@@ -13,7 +13,7 @@ N2K Villa Portal adalah website profil, pencarian, perbandingan, peta, harga/ket
 - OpenAI Responses API
 - BinderByte API untuk wilayah administratif Indonesia
 
-## Fitur utama v1.2.0
+## Fitur utama v1.0
 
 ### Customer
 

@@ -1,6 +1,22 @@
 (() => {
   const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],base=window.N2K?.baseUrl||'';
 
+  const logoutForm=$('[data-logout-form]'), logoutDialog=$('[data-logout-dialog]');
+  if(logoutForm && logoutDialog){
+    let confirmed=false;
+    logoutForm.addEventListener('submit', event=>{
+      if(confirmed)return;
+      event.preventDefault();
+      logoutDialog.showModal();
+    });
+    $('[data-logout-cancel]',logoutDialog).addEventListener('click',()=>logoutDialog.close());
+    $('[data-logout-confirm]',logoutDialog).addEventListener('click',()=>{
+      confirmed=true;
+      logoutDialog.close();
+      logoutForm.requestSubmit();
+    });
+  }
+
   const mapEl=$('[data-map-picker]');
   if(mapEl&&window.L){
     const latInput=$('[name="latitude"]'),lngInput=$('[name="longitude"]');let lat=parseFloat(latInput?.value)||-7.8724,lng=parseFloat(lngInput?.value)||112.5250;

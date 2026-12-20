@@ -95,12 +95,13 @@ final class PartnerController
     public function stats()
     {
         $this->guard();$days=(int)($_GET['days']??30);if(!in_array($days,[7,30,365],true))$days=30;
+        $report=(new \App\Services\AnalyticsService())->overview($days,Auth::id());
         $units=db()->all("SELECT v.id,v.name,
           SUM(a.event_name='villa_view') views_count,COUNT(DISTINCT CASE WHEN a.event_name='villa_view' THEN a.visitor_token END) unique_visitors,SUM(a.event_name='favorite_add') favorite_count,SUM(a.event_name='compare_add') compare_count,SUM(a.event_name='plan_add') plan_count,SUM(a.event_name='whatsapp_click') whatsapp_count,SUM(a.event_name='ota_click') ota_count,
           COALESCE((SELECT AVG(r.rating) FROM reviews r WHERE r.villa_id=v.id AND r.is_visible=1 AND r.deleted_at IS NULL),0) rating_avg,
           (SELECT COUNT(*) FROM reviews r WHERE r.villa_id=v.id AND r.is_visible=1 AND r.deleted_at IS NULL) review_count
-          FROM villas v LEFT JOIN analytics_events a ON a.villa_id=v.id AND a.created_at>=DATE_SUB(NOW(),INTERVAL ? DAY)
-          WHERE v.partner_id=? AND v.deleted_at IS NULL GROUP BY v.id ORDER BY whatsapp_count DESC,views_count DESC",[$days,Auth::id()]);
-        return view('dashboard/partner/stats',compact('units','days'));
+          FROM villas v LEFT JOIN analytics_events a ON a.villa_id=v.id AND a.created_at BETWEEN ? AND ?
+          WHERE v.partner_id=? AND v.deleted_at IS NULL GROUP BY v.id ORDER BY whatsapp_count DESC,views_count DESC",[$report['from'],$report['to'],Auth::id()]);
+        return view('dashboard/partner/stats',compact('units','days','report'));
     }
 }

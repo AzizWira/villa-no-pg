@@ -32,13 +32,13 @@ $isPlan = request()->is('rencana-menginap');
       <span><strong>N2K</strong><small>Villa & Interior</small></span>
     </a>
     <nav class="main-nav" data-main-nav>
-      <a class="<?= $isHome ? 'active' : '' ?>" href="<?= url('/') ?>" <?= $isHome ? 'aria-current="page"' : '' ?>>Beranda</a>
-      <a class="<?= $isVilla ? 'active' : '' ?>" href="<?= url('/villa') ?>" <?= $isVilla ? 'aria-current="page"' : '' ?>>Cari Villa</a>
-      <a class="<?= $isMap ? 'active' : '' ?>" href="<?= url('/peta') ?>" <?= $isMap ? 'aria-current="page"' : '' ?>>Peta Unit</a>
-      <a class="<?= $isFavorite ? 'active' : '' ?>" href="<?= url('/favorit') ?>" <?= $isFavorite ? 'aria-current="page"' : '' ?>>Favorit <span class="count-badge" data-favorite-count>0</span></a>
-      <a class="<?= $isCompare ? 'active' : '' ?>" href="<?= url('/bandingkan') ?>" data-compare-link <?= $isCompare ? 'aria-current="page"' : '' ?>>Bandingkan <span class="count-badge" data-compare-count>0</span></a>
-      <a class="<?= $isPlan ? 'active' : '' ?>" href="<?= url('/rencana-menginap') ?>" <?= $isPlan ? 'aria-current="page"' : '' ?>>Rencana Menginap <span class="count-badge" data-plan-count>0</span></a>
-      <?php if (auth()->check()): ?><a href="<?= url('/dashboard') ?>">Dashboard</a><?php endif; ?>
+      <a class="<?= $isHome ? 'active' : '' ?>" href="<?= url('/') ?>" <?= $isHome ? 'aria-current="page"' : '' ?>>@include('components.nav-icon',['icon'=>'home'])<span>Beranda</span></a>
+      <a class="<?= $isVilla ? 'active' : '' ?>" href="<?= url('/villa') ?>" <?= $isVilla ? 'aria-current="page"' : '' ?>>@include('components.nav-icon',['icon'=>'search'])<span>Cari Villa</span></a>
+      <a class="<?= $isMap ? 'active' : '' ?>" href="<?= url('/peta') ?>" <?= $isMap ? 'aria-current="page"' : '' ?>>@include('components.nav-icon',['icon'=>'map'])<span>Peta Unit</span></a>
+      <a class="<?= $isFavorite ? 'active' : '' ?>" href="<?= url('/favorit') ?>" <?= $isFavorite ? 'aria-current="page"' : '' ?>>@include('components.nav-icon',['icon'=>'heart'])<span>Favorit</span> <span class="count-badge" data-favorite-count>0</span></a>
+      <a class="<?= $isCompare ? 'active' : '' ?>" href="<?= url('/bandingkan') ?>" data-compare-link <?= $isCompare ? 'aria-current="page"' : '' ?>>@include('components.nav-icon',['icon'=>'compare'])<span>Bandingkan</span> <span class="count-badge" data-compare-count>0</span></a>
+      <a class="<?= $isPlan ? 'active' : '' ?>" href="<?= url('/rencana-menginap') ?>" <?= $isPlan ? 'aria-current="page"' : '' ?>>@include('components.nav-icon',['icon'=>'calendar'])<span>Rencana Menginap</span> <span class="count-badge" data-plan-count>0</span></a>
+      <?php if (auth()->check()): ?><a href="<?= url('/dashboard') ?>">@include('components.nav-icon',['icon'=>'dashboard'])<span>Dashboard</span></a><?php endif; ?>
     </nav>
     <div class="header-actions">
       <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Ganti ke mode gelap" title="Ganti tema">

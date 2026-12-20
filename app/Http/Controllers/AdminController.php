@@ -21,7 +21,7 @@ final class AdminController
             SUM(a.event_name='villa_view') views_count,
             SUM(a.event_name='whatsapp_click') wa_count
             FROM villas v LEFT JOIN analytics_events a ON a.villa_id=v.id AND a.created_at>=DATE_SUB(NOW(),INTERVAL 30 DAY)
-            WHERE v.deleted_at IS NULL GROUP BY v.id ORDER BY wa_count DESC,views_count DESC LIMIT 6");
+            WHERE v.deleted_at IS NULL GROUP BY v.id ORDER BY views_count DESC,wa_count DESC LIMIT 6");
         return view('dashboard/admin/home', compact('stats','upcoming','topVillas'));
     }
 }
