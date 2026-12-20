@@ -29,6 +29,32 @@ final class PortalRegressionTest extends TestCase
         $this->get('/admin')->assertRedirect('/login');
     }
 
+    public function test_login_limits_failed_attempts_without_blocking_successful_logins(): void
+    {
+        $ip = '198.51.100.23';
+        $ownerEmail = 'owner@n2k.test';
+        $adminEmail = 'rina@n2k.test';
+        $keys = ['n2k-login-ip:'.hash('sha256',$ip)];
+        foreach ([$ownerEmail,$adminEmail] as $email) $keys[] = 'n2k-login-account:'.hash('sha256',$email.'|'.$ip);
+        foreach ($keys as $key) \Illuminate\Support\Facades\RateLimiter::clear($key);
+        try {
+            $this->withServerVariables(['REMOTE_ADDR'=>$ip]);
+            for ($attempt=0;$attempt<6;$attempt++) {
+                $this->post('/login',['email'=>$ownerEmail,'password'=>'N2KOwner123!'])->assertRedirect('/dashboard');
+                $this->post('/logout')->assertRedirect('/');
+            }
+            for ($attempt=0;$attempt<5;$attempt++) {
+                $this->from('/login')->post('/login',['email'=>$ownerEmail,'password'=>'incorrect-demo-password'])->assertRedirect('/login')->assertSessionHas('error','Email atau kata sandi tidak sesuai.');
+            }
+            $this->from('/login')->post('/login',['email'=>$ownerEmail,'password'=>'N2KOwner123!'])->assertRedirect('/login')->assertSessionHas('error',fn($message)=>str_contains($message,'Terlalu banyak percobaan login yang gagal'));
+            $this->assertGuest();
+            $this->from('/login')->post('/login',['email'=>$adminEmail,'password'=>'N2KAdmin123!'])->assertRedirect('/dashboard');
+            $this->assertAuthenticated();
+        } finally {
+            foreach ($keys as $key) \Illuminate\Support\Facades\RateLimiter::clear($key);
+        }
+    }
+
     public function test_chat_refuses_unrelated_and_injection_requests(): void
     {
         Http::fake();

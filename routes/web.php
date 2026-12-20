@@ -16,7 +16,7 @@ Route::get('/rencana-menginap',[PublicController::class,'plan']);
 Route::get('/favorit',[PublicController::class,'favorites']);
 Route::get('/peta',[PublicController::class,'map']);
 Route::get('/ulasan/{token}',[ReviewController::class,'show']); Route::post('/ulasan/{token}',[ReviewController::class,'submit'])->middleware('throttle:10,1');
-Route::middleware('guest')->group(function(){ Route::get('/login',[AuthController::class,'show'])->name('login'); Route::post('/login',[AuthController::class,'login'])->middleware('throttle:5,1'); });
+Route::middleware('guest')->group(function(){ Route::get('/login',[AuthController::class,'show'])->name('login'); Route::post('/login',[AuthController::class,'login']); });
 Route::post('/logout',[AuthController::class,'logout'])->middleware('auth');
 Route::get('/dashboard',function(){ $u=auth()->user(); return redirect($u?->role==='partner'?'/mitra':'/admin'); })->middleware('auth');
 Route::middleware(['auth','role:owner,admin'])->prefix('admin')->group(function(){

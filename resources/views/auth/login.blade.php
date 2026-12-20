@@ -9,7 +9,7 @@
     <p>Akses khusus owner, admin, dan mitra N2K.</p>
     <?php if($msg=flash('error')):?><div class="alert danger"><?= e($msg) ?></div><?php endif; ?>
     <div class="form-stack">
-      <div class="form-group"><label>Email</label><input class="form-control" type="email" name="email" autocomplete="username" required></div>
+      <div class="form-group"><label>Email</label><input class="form-control" type="email" name="email" value="{{ old('email') }}" autocomplete="username" required></div>
       <div class="form-group">
         <label>Kata sandi</label>
         <div class="password-field">
