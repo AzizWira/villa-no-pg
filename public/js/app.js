@@ -137,6 +137,14 @@
   const filterOverlay = $('.filter-overlay');
   if(filterPanel && filterToggle){
     const filterMedia=window.matchMedia('(max-width: 1050px)');
+    function syncFilterHeight(){
+      if(filterMedia.matches)return;
+      const available=Math.max(120,window.innerHeight-filterPanel.getBoundingClientRect().top-16);
+      filterPanel.style.setProperty('--filter-available-height',available+'px');
+    }
+    syncFilterHeight();
+    window.addEventListener('scroll',syncFilterHeight,{passive:true});
+    window.addEventListener('resize',syncFilterHeight);
     function toggleFilter(open,restoreFocus=true){
       filterPanel.classList.toggle('open',open);
       filterOverlay?.classList.toggle('open',open);
