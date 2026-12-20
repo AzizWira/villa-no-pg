@@ -53,7 +53,7 @@
           <td><?= e(human_status($u['role'])) ?></td>
           <td><?= e($u['whatsapp']) ?></td>
           <td><span class="badge <?= $u['is_active']?'active':'inactive' ?>"><?= $u['is_active']?'Aktif':'Nonaktif' ?></span></td>
-          <td>
+          <td><div class="action-group">
             <button class="btn btn-outline btn-sm" type="button" data-edit-row='<?= e(json_encode([
               'id'=>$u['id'],
               'name'=>$u['name'],
@@ -63,7 +63,10 @@
               'is_active'=>$u['is_active'],
               '_can_toggle_active'=>$u['can_toggle_active'] ? 1 : 0,
             ],JSON_UNESCAPED_UNICODE)) ?>'>Edit</button>
-          </td>
+            <?php if ((int)$u['id'] !== \App\Core\Auth::id() && $u['can_toggle_active']): ?>
+              <form method="post" action="<?= url('/admin/pengguna/'.$u['id'].'/hapus') ?>"><?= csrf_field() ?><button type="submit" class="btn btn-danger btn-sm" data-confirm="Hapus akun ini? Akses pengguna akan dicabut.">Hapus</button></form>
+            <?php endif; ?>
+          </div></td>
         </tr>
       <?php endforeach; ?>
       </tbody>

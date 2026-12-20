@@ -5,6 +5,7 @@ use App\Core\Audit;
 use App\Core\Auth;
 use App\Core\Csrf;
 use App\Services\MapService;
+use App\Services\VillaDeletionService;
 
 final class AdminSubmissionController
 {
@@ -28,7 +29,7 @@ final class AdminSubmissionController
         }
         if($action!=='approve'){flash('error','Aksi tidak valid.');return redirect('/admin/pengajuan');}
         $payload=json_decode($submission['payload_json']??'{}',true)?:[];
-        db()->transaction(function()use($submission,$payload,$id,$notes){
+        try { db()->transaction(function()use($submission,$payload,$id,$notes){
             $locked=db()->first('SELECT status FROM partner_submissions WHERE id=? FOR UPDATE',[$id]);
             if (!$locked || !in_array($locked['status'],['pending','revision'],true)) abort(409,'Pengajuan sudah diproses.');
             $villaId=$submission['villa_id']?(int)$submission['villa_id']:null;
@@ -39,15 +40,15 @@ final class AdminSubmissionController
                 $allowed=['name','short_description','description','capacity','bedrooms','bathrooms','address','province','city','district','village','latitude','longitude','is_connection','connection_notes','video_unit_url','video_route_url'];$sets=[];$params=[];
                 foreach($allowed as $field)if(array_key_exists($field,$payload)){$sets[]="$field=?";$params[]=$payload[$field];}
                 if($sets){$params[]=$villaId;db()->execute('UPDATE villas SET '.implode(',',$sets).',location_verified=0,updated_at=NOW() WHERE id=?',$params);}
-            }elseif($submission['submission_type']==='delete'&&$villaId){db()->execute("UPDATE villas SET status='archived',previous_status_before_review=NULL,updated_at=NOW() WHERE id=?",[$villaId]);}
+            }elseif($submission['submission_type']==='delete'&&$villaId){(new VillaDeletionService())->delete($villaId,$id);}
             if($villaId && $submission['submission_type']!=='delete'){
                 if(array_key_exists('facility_ids',$payload)){
                     db()->execute('DELETE FROM villa_facilities WHERE villa_id=?',[$villaId]);
-                    foreach(array_values(array_unique(array_map('intval',$payload['facility_ids']??[]))) as $facilityId)db()->execute('INSERT INTO villa_facilities (villa_id,facility_id) VALUES (?,?)',[$villaId,$facilityId]);
+                    foreach(array_values(array_unique(array_map('intval',$payload['facility_ids']??[]))) as $facilityId)if(db()->first('SELECT id FROM facilities WHERE id=?',[$facilityId]))db()->execute('INSERT INTO villa_facilities (villa_id,facility_id) VALUES (?,?)',[$villaId,$facilityId]);
                 }
                 if(array_key_exists('category_ids',$payload)){
                     db()->execute('DELETE FROM villa_categories WHERE villa_id=?',[$villaId]);
-                    foreach(array_values(array_unique(array_map('intval',$payload['category_ids']??[]))) as $categoryId)db()->execute('INSERT INTO villa_categories (villa_id,category_id) VALUES (?,?)',[$villaId,$categoryId]);
+                    foreach(array_values(array_unique(array_map('intval',$payload['category_ids']??[]))) as $categoryId)if(db()->first('SELECT id FROM categories WHERE id=?',[$categoryId]))db()->execute('INSERT INTO villa_categories (villa_id,category_id) VALUES (?,?)',[$villaId,$categoryId]);
                 }
                 if(array_key_exists('ota_links',$payload)){
                     db()->execute('DELETE FROM ota_links WHERE villa_id=?',[$villaId]);
@@ -67,7 +68,7 @@ final class AdminSubmissionController
                 MapService::syncDistances($villaId);
             }
             db()->execute("UPDATE partner_submissions SET villa_id=?,status='approved',decision_notes=?,reviewed_by=?,reviewed_at=NOW(),updated_at=NOW() WHERE id=?",[$villaId,$notes,Auth::id(),$id]);
-        });
+        }); } catch (\DomainException $e) { flash('error',$e->getMessage()); return redirect('/admin/pengajuan'); }
         Audit::log('partner_submission','approve','partner_submission',$id,$submission,['status'=>'approved']);flash('success','Pengajuan disetujui.');return redirect('/admin/pengajuan');
     }
 }

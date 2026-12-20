@@ -7,7 +7,7 @@ final class ReviewController
 {
     public function show(string $token)
     {
-        $record = db()->first("SELECT rt.*,v.name villa_name,v.slug villa_slug FROM review_tokens rt JOIN villas v ON v.id=rt.villa_id WHERE rt.token=?", [$token]);
+        $record = db()->first("SELECT rt.*,v.name villa_name,v.slug villa_slug FROM review_tokens rt JOIN villas v ON v.id=rt.villa_id WHERE rt.token=? AND v.deleted_at IS NULL", [$token]);
         if (!$record || $record['used_at']) {
             return view('public/review-invalid');
             return;
@@ -32,7 +32,7 @@ final class ReviewController
                     ? 'SELECT * FROM review_tokens WHERE token=? FOR UPDATE'
                     : 'SELECT * FROM review_tokens WHERE token=?';
                 $record = db()->first($sql, [$token]);
-                if (!$record || $record['used_at']) throw new \RuntimeException('Token ulasan sudah digunakan.');
+                if (!$record || $record['used_at'] || !db()->first('SELECT id FROM villas WHERE id=? AND deleted_at IS NULL',[$record['villa_id']])) throw new \RuntimeException('Token ulasan sudah digunakan.');
                 $reviewId = db()->insert('INSERT INTO reviews (villa_id,rating,review_text,reviewer_name,is_anonymous,is_visible,created_at,updated_at) VALUES (?,?,?,?,?,1,NOW(),NOW())', [$record['villa_id'],$rating,$text,$name,$anonymous?1:0]);
                 if (!empty($_FILES['photo']['name'])) {
                     $path = upload_file('photo','reviews');

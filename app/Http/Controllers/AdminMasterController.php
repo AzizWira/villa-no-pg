@@ -10,12 +10,13 @@ final class AdminMasterController
 {
     public function destinations()
     {
-        Auth::requireRole(['owner','admin']);$destinations=db()->all('SELECT * FROM destinations ORDER BY sort_order,name');return view('dashboard/admin/destinations',compact('destinations'));
+        Auth::requireRole(['owner','admin']);$destinations=db()->all('SELECT * FROM destinations WHERE deleted_at IS NULL ORDER BY sort_order,name');return view('dashboard/admin/destinations',compact('destinations'));
     }
 
     public function destinationSave()
     {
-        Auth::requireRole(['owner','admin']);Csrf::validate();$id=(int)($_POST['id']??0);$before=$id?db()->first('SELECT * FROM destinations WHERE id=?',[$id]):null;
+        Auth::requireRole(['owner','admin']);Csrf::validate();$id=(int)($_POST['id']??0);$before=$id?db()->first('SELECT * FROM destinations WHERE id=? AND deleted_at IS NULL',[$id]):null;
+        if($id && !$before){flash('error','Destinasi tidak ditemukan.');return redirect('/admin/destinasi');}
         $validator=\Illuminate\Support\Facades\Validator::make($_POST,['name'=>'required|string|max:160','latitude'=>'required|numeric|between:-90,90','longitude'=>'required|numeric|between:-180,180']);
         if($validator->fails()){flash('error',$validator->errors()->first());return redirect('/admin/destinasi');}
         $data=[trim($_POST['name']??''),trim($_POST['category']??''),trim($_POST['address']??''),(float)($_POST['latitude']??0),(float)($_POST['longitude']??0),(int)($_POST['sort_order']??0),isset($_POST['is_active'])?1:0];
@@ -54,6 +55,42 @@ final class AdminMasterController
             Audit::log('master','save','category',$id,$before,db()->first('SELECT * FROM categories WHERE id=?',[$id]));
         }else{flash('error','Jenis master data tidak valid.');return redirect('/admin/master');}
         flash('success','Master data berhasil disimpan.');return redirect('/admin/master');
+    }
+
+    public function destinationDelete(string $id)
+    {
+        Auth::requireRole(['owner','admin']);
+        Csrf::validate();
+        $id = (int) $id;
+        db()->transaction(function () use ($id) {
+            $before = db()->first('SELECT * FROM destinations WHERE id=? AND deleted_at IS NULL FOR UPDATE', [$id]);
+            if (!$before) { flash('error','Destinasi tidak ditemukan.'); return; }
+            db()->execute('UPDATE destinations SET is_active=0, deleted_at=NOW(), updated_at=NOW() WHERE id=?', [$id]);
+            db()->execute('DELETE FROM villa_destination_distances WHERE destination_id=?', [$id]);
+            Audit::log('destination','delete','destination',$id,$before,null);
+            flash('success','Destinasi berhasil dihapus.');
+        });
+        return redirect('/admin/destinasi');
+    }
+
+    public function masterDelete(string $entity, string $id)
+    {
+        Auth::requireRole(['owner','admin']);
+        Csrf::validate();
+        $table = match ($entity) {
+            'facility' => 'facilities',
+            'category' => 'categories',
+            default => abort(404),
+        };
+        $id = (int) $id;
+        db()->transaction(function () use ($table,$entity,$id) {
+            $before = db()->first("SELECT * FROM $table WHERE id=? FOR UPDATE", [$id]);
+            if (!$before) { flash('error','Data tidak ditemukan.'); return; }
+            db()->execute("DELETE FROM $table WHERE id=?", [$id]);
+            Audit::log('master','delete',$entity,$id,$before,null);
+            flash('success','Master data berhasil dihapus.');
+        });
+        return redirect('/admin/master');
     }
 
     public function contentSave()

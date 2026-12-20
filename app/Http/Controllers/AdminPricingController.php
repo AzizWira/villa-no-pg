@@ -10,7 +10,7 @@ final class AdminPricingController
     public function pricing(string $id)
     {
         Auth::requireRole(['owner','admin']);
-        $villa=db()->first('SELECT * FROM villas WHERE id=?',[(int)$id]);
+        $villa=db()->first('SELECT * FROM villas WHERE id=? AND deleted_at IS NULL',[(int)$id]);
         if(!$villa){flash('error','Unit tidak ditemukan.');return redirect('/admin/villa');}
         $rule=db()->first('SELECT * FROM pricing_rules WHERE villa_id=?',[(int)$id]);
         $specials=db()->all('SELECT * FROM special_prices WHERE villa_id=? ORDER BY start_date DESC,id DESC',[(int)$id]);

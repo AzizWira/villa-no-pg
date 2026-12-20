@@ -5,6 +5,7 @@ use App\Core\Audit;
 use App\Core\Auth;
 use App\Core\Csrf;
 use App\Services\MapService;
+use App\Services\VillaDeletionService;
 
 final class AdminVillaController
 {
@@ -141,9 +142,23 @@ final class AdminVillaController
     {
         Auth::requireRole(['owner','admin']); Csrf::validate();
         $before=db()->first('SELECT * FROM villas WHERE id=?',[(int)$id]);
-        db()->execute("UPDATE villas SET status='archived',updated_at=NOW() WHERE id=?",[(int)$id]);
+        db()->execute("UPDATE villas SET status='archived',updated_at=NOW() WHERE id=? AND deleted_at IS NULL",[(int)$id]);
         Audit::log('villa','archive','villa',(int)$id,$before,db()->first('SELECT * FROM villas WHERE id=?',[(int)$id]));
         flash('success','Unit dipindahkan ke arsip.'); return redirect('/admin/villa');
+    }
+
+    public function villaDelete(string $id)
+    {
+        Auth::requireRole(['owner','admin']);
+        Csrf::validate();
+        $id = (int) $id;
+        try {
+            (new VillaDeletionService())->delete($id);
+            flash('success','Unit berhasil dihapus.');
+        } catch (\DomainException $e) {
+            flash('error',$e->getMessage());
+        }
+        return redirect('/admin/villa');
     }
 
     public function mediaDelete(string $id,string $mediaId)

@@ -76,6 +76,57 @@ final class PortalRegressionTest extends TestCase
         }
     }
 
+    public function test_delete_villa_and_preserve_booking_history(): void
+    {
+        $owner = User::where('role','owner')->where('is_active',1)->firstOrFail();
+        DB::beginTransaction();
+        try {
+            $id = DB::table('villas')->insertGetId(['name'=>'Audit Delete Villa','slug'=>'audit-delete-villa','status'=>'active','created_at'=>now(),'updated_at'=>now()]);
+            $reservation = DB::table('reservations')->insertGetId([
+                'villa_id'=>$id,'check_in'=>now()->addDays(2)->toDateString(),'check_out'=>now()->addDays(3)->toDateString(),
+                'source'=>'audit','status'=>'dp','created_by'=>$owner->id,'created_at'=>now(),'updated_at'=>now(),
+            ]);
+            $this->actingAs($owner)->post("/admin/villa/$id/hapus")->assertRedirect('/admin/villa');
+            $this->assertNull(DB::table('villas')->where('id',$id)->value('deleted_at'));
+            DB::table('reservations')->where('id',$reservation)->update(['status'=>'cancelled']);
+            $this->post("/admin/villa/$id/hapus")->assertRedirect('/admin/villa');
+            $this->assertNotNull(DB::table('villas')->where('id',$id)->value('deleted_at'));
+            $this->assertTrue(DB::table('reservations')->where('id',$reservation)->exists());
+            $this->get('/villa/audit-delete-villa')->assertNotFound();
+            $this->get('/admin/villa')->assertDontSee('Audit Delete Villa');
+        } finally {
+            DB::rollBack();
+        }
+    }
+
+    public function test_delete_master_data_and_protect_current_owner(): void
+    {
+        $owner = User::where('role','owner')->where('is_active',1)->firstOrFail();
+        $admin = User::where('role','admin')->where('is_active',1)->firstOrFail();
+        DB::beginTransaction();
+        try {
+            $account = User::create(['name'=>'Audit Delete User','email'=>'audit-delete@example.test','password'=>'test-password','role'=>'admin','is_active'=>true]);
+            $destination = DB::table('destinations')->insertGetId(['name'=>'Audit Delete Destination','latitude'=>-7.87,'longitude'=>112.53,'is_active'=>1,'created_at'=>now(),'updated_at'=>now()]);
+            $facility = DB::table('facilities')->insertGetId(['name'=>'Audit Delete Facility','created_at'=>now(),'updated_at'=>now()]);
+            $category = DB::table('categories')->insertGetId(['name'=>'Audit Delete Category','slug'=>'audit-delete-category','created_at'=>now(),'updated_at'=>now()]);
+            $this->actingAs($admin)->post("/admin/pengguna/{$account->id}/hapus")->assertForbidden();
+            $this->post("/admin/destinasi/$destination/hapus")->assertRedirect('/admin/destinasi');
+            $this->assertNotNull(DB::table('destinations')->where('id',$destination)->value('deleted_at'));
+            $this->assertEquals(0, DB::table('destinations')->where('id',$destination)->value('is_active'));
+            $this->post("/admin/master/facility/$facility/hapus")->assertRedirect('/admin/master');
+            $this->post("/admin/master/category/$category/hapus")->assertRedirect('/admin/master');
+            $this->assertFalse(DB::table('facilities')->where('id',$facility)->exists());
+            $this->assertFalse(DB::table('categories')->where('id',$category)->exists());
+            $this->actingAs($owner)->post("/admin/pengguna/{$owner->id}/hapus")->assertRedirect('/admin/pengguna');
+            $this->assertNull(DB::table('users')->where('id',$owner->id)->value('deleted_at'));
+            $this->post("/admin/pengguna/{$account->id}/hapus")->assertRedirect('/admin/pengguna');
+            $this->assertNotNull(DB::table('users')->where('id',$account->id)->value('deleted_at'));
+            $this->assertEquals(0, DB::table('users')->where('id',$account->id)->value('is_active'));
+        } finally {
+            DB::rollBack();
+        }
+    }
+
     public function test_reseeding_preserves_existing_credentials_and_counts(): void
     {
         DB::beginTransaction();

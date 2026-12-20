@@ -42,7 +42,7 @@ final class AdminUserController
             return redirect('/admin/pengguna');
         }
 
-        $duplicate = db()->first('SELECT id FROM users WHERE email=? AND deleted_at IS NULL AND id<>?', [$email, $id]);
+        $duplicate = db()->first('SELECT id FROM users WHERE email=? AND id<>?', [$email, $id]);
         if ($duplicate) {
             flash('error', 'Email sudah digunakan akun lain.');
             return redirect('/admin/pengguna');
@@ -96,6 +96,38 @@ final class AdminUserController
         flash('success', 'Pengguna berhasil disimpan.');
         return redirect('/admin/pengguna');
         });
+    }
+
+    public function userDelete(string $id)
+    {
+        Auth::requireRole('owner');
+        Csrf::validate();
+        $id = (int) $id;
+        try {
+            db()->transaction(function () use ($id) {
+                db()->all("SELECT id FROM users WHERE role='owner' AND deleted_at IS NULL FOR UPDATE");
+                $user = db()->first('SELECT * FROM users WHERE id=? AND deleted_at IS NULL FOR UPDATE', [$id]);
+                if (!$user) throw new \DomainException('Pengguna tidak ditemukan.');
+                if ($id === Auth::id()) throw new \DomainException('Akun yang sedang digunakan tidak dapat dihapus.');
+                if ($user['role']==='owner' && $user['is_active'] && (int)db()->scalar("SELECT COUNT(*) FROM users WHERE role='owner' AND is_active=1 AND deleted_at IS NULL") <= 1) {
+                    throw new \DomainException('Owner aktif terakhir tidak dapat dihapus.');
+                }
+                if (db()->first("SELECT id FROM villas WHERE partner_id=? AND deleted_at IS NULL LIMIT 1",[$id])) {
+                    throw new \DomainException('Pindahkan kepemilikan unit mitra sebelum menghapus akun.');
+                }
+                if (db()->first("SELECT v.id FROM villas v JOIN villa_admins va ON va.villa_id=v.id AND va.user_id=? WHERE v.status='active' AND v.deleted_at IS NULL AND NOT EXISTS (SELECT 1 FROM villa_admins other JOIN users u ON u.id=other.user_id WHERE other.villa_id=v.id AND u.id<>? AND u.role IN ('owner','admin') AND u.is_active=1 AND u.deleted_at IS NULL) LIMIT 1",[$id,$id])) {
+                    throw new \DomainException('Tambahkan admin penanggung jawab pengganti untuk unit aktif terlebih dahulu.');
+                }
+                db()->execute('UPDATE users SET is_active=0, deleted_at=NOW(), updated_at=NOW() WHERE id=?', [$id]);
+                db()->execute("UPDATE partner_submissions SET status='rejected', decision_notes='Akun mitra telah dihapus.', reviewed_by=?, reviewed_at=NOW(), updated_at=NOW() WHERE partner_id=? AND status IN ('pending','revision')", [Auth::id(),$id]);
+                unset($user['password']);
+                Audit::log('user','delete','user',$id,$user,['deleted_at'=>now()->toDateTimeString()]);
+            });
+            flash('success','Pengguna berhasil dihapus.');
+        } catch (\DomainException $e) {
+            flash('error',$e->getMessage());
+        }
+        return redirect('/admin/pengguna');
     }
 
     public function audit()

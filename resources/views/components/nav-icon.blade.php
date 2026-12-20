@@ -17,6 +17,7 @@
         'shield'=>'<path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6zM9 12l2 2 4-4"/>',
         'external'=>'<path d="M13 5h6v6m0-6-9 9M19 13v6H5V5h6"/>',
         'edit'=>'<path d="m4 16-1 5 5-1L20 8l-4-4zM13 7l4 4"/>',
+        'trash'=>'<path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>',
         'archive'=>'<rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v12h14V8M10 12h4"/>',
         'eye'=>'<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.5"/>',
         'logout'=>'<path d="M10 4H4v16h6M10 12h11m-4-4 4 4-4 4"/>',

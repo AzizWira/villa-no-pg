@@ -48,6 +48,7 @@
         input.value=field.dataset.current||field.value||'';
         if(input.value==='Pilih')input.value='';
         input.placeholder='Isi wilayah secara manual';
+        window.N2KSelect?.remove(field);
         field.replaceWith(input);
       }
     }finally{if(select.isConnected)select.disabled=false;}
@@ -98,13 +99,15 @@
     const data=JSON.parse(btn.dataset.editRow);
     editingCanToggleActive=Boolean(Number(data._can_toggle_active ?? 1));
     editingOriginalRole=data.role||'';
+    const editForm=btn.dataset.editTarget ? document.querySelector(btn.dataset.editTarget) : document;
     Object.entries(data).forEach(([k,v])=>{
       if(k.startsWith('_'))return;
-      const input=document.querySelector(`[name="${k}"]`);if(!input)return;
+      const input=editForm.querySelector(`[name="${k}"]`);if(!input)return;
       if(input.type==='checkbox')input.checked=Boolean(Number(v));else input.value=v??'';
     });
     const password=userForm?.querySelector('[name="password"]');if(password)password.value='';
     syncOwnerActiveControl();
+    window.N2KSelect?.refresh();
     window.scrollTo({top:0,behavior:'smooth'});
   }));
 
