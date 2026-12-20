@@ -251,12 +251,39 @@ final class PortalRegressionTest extends TestCase
         } finally { $_POST=$originalPost; }
     }
 
+    public function test_demo_scenarios_populate_analytics_reviews_and_calendar(): void
+    {
+        DB::beginTransaction();
+        try {
+            (new \Database\Seeders\DatabaseSeeder())->run();
+            $partner = User::where('email','mitra@n2k.test')->firstOrFail();
+            $analytics = new \App\Services\AnalyticsService();
+            foreach ([7,30,365] as $period) {
+                foreach ($analytics->overview($period)['totals'] as $metric=>$value) $this->assertGreaterThan(0,$value,$metric);
+                foreach ($analytics->overview($period,$partner->id)['totals'] as $metric=>$value) $this->assertGreaterThan(0,$value,'Partner '.$metric);
+            }
+            $this->assertGreaterThan(0,DB::table('reviews')->where('review_text','like','[Ulasan demo]%')->where('is_visible',1)->count());
+            $this->assertTrue(DB::table('reviews')->where('review_text','like','[Ulasan demo]%')->where('is_visible',0)->exists());
+            foreach (['pending','revision','approved','rejected'] as $status) $this->assertTrue(DB::table('partner_submissions')->where('partner_id',$partner->id)->where('status',$status)->exists());
+            foreach (['paid','dp','cancelled'] as $status) $this->assertTrue(DB::table('reservations')->where('status',$status)->where('notes','like','[Demo N2K]%')->exists());
+            $villa = DB::table('villas')->where('slug','villa-panorama-d34')->firstOrFail();
+            $calendar = (new PricingService())->calendar($villa->id,now()->toDateString(),now()->addDays(30)->toDateString());
+            $this->assertContains('booked',array_column($calendar,'kind'));
+            $this->assertContains('blocked',array_column($calendar,'kind'));
+            $this->assertContains('maintenance',array_column($calendar,'kind'));
+            $this->assertContains('available',array_column($calendar,'kind'));
+            foreach ($calendar as $date=>$day) {
+                if ($day['kind']==='booked') $this->assertFalse((new PricingService())->quote($villa->id,$date,date('Y-m-d',strtotime($date.' +1 day')))['valid']);
+            }
+        } finally { DB::rollBack(); }
+    }
+
     public function test_reseeding_preserves_existing_credentials_and_counts(): void
     {
         DB::beginTransaction();
         try {
             $counts = [];
-            foreach (['villas','destinations','villa_media','pricing_rules','reviews','users'] as $table) {
+            foreach (['villas','destinations','villa_media','pricing_rules','reviews','users','analytics_events','reservations','availability_blocks','special_prices','partner_submissions','review_tokens','audit_logs','villa_admins','unit_connections'] as $table) {
                 $counts[$table] = DB::table($table)->count();
             }
             $hash = DB::table('users')->where('role','owner')->value('password');

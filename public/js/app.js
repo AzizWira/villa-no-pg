@@ -91,6 +91,28 @@
   function escapeHtml(v='') { const d=document.createElement('div');d.textContent=v;return d.innerHTML.replaceAll('\"','&quot;').replaceAll("'", '&#39;'); }
   window.N2KEscape = escapeHtml;
 
+  // Date cells use the API's reason, while checkout may legally fall on a booked night.
+  window.N2KCalendar = {
+    dayClass(days, checkout = false) {
+      return (_selected, _dateStr, picker, day) => {
+        const date = picker.formatDate(day.dateObj, 'Y-m-d');
+        const row = days[date];
+        if (!row || day.dateObj < new Date(new Date().setHours(0,0,0,0))) return;
+        let kind = row.kind || (row.can_check_in ? 'available' : 'unavailable');
+        let label = row.reason || 'Tersedia';
+        if (checkout && picker.config.maxDate && picker.formatDate(picker.config.maxDate,'Y-m-d') === date && !row.can_check_in && !day.classList.contains('flatpickr-disabled') && !day.classList.contains('notAllowed')) {
+          kind='checkout';label='Dapat check-out; malam ini '+(row.reason||'tidak tersedia').toLowerCase();
+        }
+        day.classList.add('n2k-calendar-'+kind);
+        day.title = label;
+        day.setAttribute('aria-label', (day.getAttribute('aria-label') || date)+', '+label);
+      };
+    },
+    legend() {
+      return '<div class="calendar-legend" aria-label="Legenda kalender"><span><i class="calendar-dot available"></i>Tersedia</span><span><i class="calendar-dot booked"></i>Terpesan</span><span><i class="calendar-dot blocked"></i>Diblokir</span><span><i class="calendar-dot maintenance"></i>Perawatan</span><span><i class="calendar-dot unavailable"></i>Tidak tersedia</span><span><i class="calendar-dot checkout"></i>Hanya check-out</span></div>';
+    }
+  };
+
   window.N2KInitDatePickers = function(root=document) {
     if (!window.flatpickr) return;
     $$('input[type="date"]:not([data-native-date])', root).forEach(input => {

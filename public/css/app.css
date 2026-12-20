@@ -888,3 +888,21 @@ html[data-loading-enabled] img[data-n2k-image][data-image-state="error"]{content
 .form-card > .checkbox-grid + h4{margin-top:18px;}.form-card > .form-group + button{margin-top:12px;}
 .panel .distance-row + .form-group{margin-top:14px;}.form-group label.check{margin-bottom:0;}
 @media(max-width:480px){.n2k-dialog{padding:20px;}.n2k-dialog-actions{gap:8px;}.n2k-dialog-actions .btn{min-width:0;}.form-card > :is(.form-group,.form-grid,.form-grid-3,.form-grid-4,.checkbox-grid,.check,.form-stack,fieldset,.map-link-field,[data-map-picker],.status-note,.muted) + :is(.form-group,.form-grid,.form-grid-3,.form-grid-4,.checkbox-grid,.check,.form-stack,fieldset,.map-link-field,[data-map-picker],.status-note,.muted){margin-top:12px;}}
+/* Calendar status colors remain readable in light and dark themes. */
+.calendar-legend{display:flex;flex-wrap:wrap;gap:7px 12px;margin:10px 0;font-size:.72rem;line-height:1.4;color:var(--muted);}
+.calendar-legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;}.calendar-dot{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--line);flex:none;}
+.calendar-dot.available{background:#16a34a;}.calendar-dot.booked{background:#dc2626;}.calendar-dot.blocked{background:#d97706;}.calendar-dot.maintenance{background:#2563eb;}.calendar-dot.unavailable{background:#8893a5;}.calendar-dot.checkout{background:transparent;border:1px dashed var(--success);}
+.flatpickr-calendar{background:var(--surface);color:var(--text);border:1px solid var(--line);box-shadow:var(--shadow);max-width:calc(100vw - 16px);box-sizing:border-box;}
+.flatpickr-months .flatpickr-month,.flatpickr-current-month .flatpickr-monthDropdown-months,.flatpickr-current-month input.cur-year,.flatpickr-weekday,.flatpickr-day{color:var(--text);}.flatpickr-months .flatpickr-prev-month svg,.flatpickr-months .flatpickr-next-month svg{fill:var(--text);}.flatpickr-current-month .flatpickr-monthDropdown-months option{background:var(--surface);color:var(--text);}
+.flatpickr-day.flatpickr-disabled,.flatpickr-day.flatpickr-disabled:hover{color:var(--muted);opacity:.42;}
+.flatpickr-day.n2k-calendar-available:not(.flatpickr-disabled):not(.selected):not(.startRange):not(.endRange):not(.inRange){color:var(--success);background:color-mix(in srgb,var(--success) 10%,var(--surface));border-color:transparent;}
+.flatpickr-day.n2k-calendar-booked,.flatpickr-day.n2k-calendar-booked:hover{color:var(--danger)!important;background:color-mix(in srgb,var(--danger) 17%,var(--surface))!important;border-color:transparent!important;opacity:1!important;text-decoration:line-through;}
+.flatpickr-day.n2k-calendar-blocked,.flatpickr-day.n2k-calendar-blocked:hover{color:var(--warning)!important;background:color-mix(in srgb,var(--warning) 18%,var(--surface))!important;border-color:transparent!important;opacity:1!important;}
+.flatpickr-day.n2k-calendar-maintenance,.flatpickr-day.n2k-calendar-maintenance:hover{color:var(--blue)!important;background:color-mix(in srgb,var(--blue) 18%,var(--surface))!important;border-color:transparent!important;opacity:1!important;}
+.flatpickr-day.n2k-calendar-price_missing,.flatpickr-day.n2k-calendar-unavailable{color:var(--muted)!important;background:var(--surface-2)!important;border-color:transparent!important;opacity:.8!important;}
+.flatpickr-day.n2k-calendar-checkout:not(.selected){border:1px dashed var(--success)!important;color:var(--success)!important;background:color-mix(in srgb,var(--success) 8%,var(--surface));}
+html[data-theme=dark] .flatpickr-day.selected{color:#fff;}.flatpickr-day.prevMonthDay:not([class*=n2k-calendar-]),.flatpickr-day.nextMonthDay:not([class*=n2k-calendar-]){color:var(--muted);opacity:.45;}
+.demo-data-note{margin-bottom:18px;}
+
+@media(max-width:340px){.flatpickr-calendar,.flatpickr-innerContainer,.flatpickr-rContainer,.flatpickr-days,.dayContainer{max-width:calc(100vw - 16px);min-width:0;}.flatpickr-day{max-width:14.2857%;}}
+@media(max-width:340px){.flatpickr-calendar.open{left:8px!important;right:auto!important;width:calc(100vw - 16px)!important;}.flatpickr-days,.dayContainer{width:100%;}}

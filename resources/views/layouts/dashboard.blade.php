@@ -58,6 +58,9 @@ $usesDatePicker=request()->is('admin/reservasi*','admin/villa/*/harga');
 <main class="dashboard-content" data-page-content>
 <?php if($flashSuccess):?><div class="alert success"><?= e($flashSuccess) ?></div><?php endif; ?>
 <?php if($flashError):?><div class="alert danger"><?= e($flashError) ?></div><?php endif; ?>
+@if(request()->is('admin','admin/analitik','admin/reservasi','admin/ulasan','admin/pengajuan','admin/audit','mitra','mitra/statistik','mitra/pengajuan') && db()->scalar("SELECT COUNT(*) FROM site_content WHERE content_key='demo_scenario_v1'"))
+  <div class="status-note demo-data-note">Data simulasi demo tersedia. Angka analitik, reservasi, dan ulasan contoh dapat digunakan untuk demonstrasi alur sistem.</div>
+@endif
 @yield('content')
 </main>
 </div>

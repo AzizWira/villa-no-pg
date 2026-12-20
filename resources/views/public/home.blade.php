@@ -31,7 +31,7 @@
 <section class="section-sm"><div class="container stats-row">
   <div class="stat-card"><strong><?= $stats['villas'] ?>+</strong><span>unit dalam satu katalog</span></div>
   <div class="stat-card"><strong><?= $stats['destinations'] ?></strong><span>destinasi populer terpetakan</span></div>
-  <div class="stat-card"><strong><?= $stats['reviews'] ?></strong><span>ulasan customer terverifikasi token</span></div>
+  <div class="stat-card"><strong><?= $stats['reviews'] ?></strong><span>{{ isset($siteContent['demo_scenario_v1']) ? 'ulasan (termasuk contoh demo)' : 'ulasan customer terverifikasi token' }}</span></div>
 </div></section>
 
 <section class="section"><div class="container">

@@ -99,7 +99,7 @@ $isIllustration=fn($path)=>str_starts_with($path??'', 'villas/illustration/') ||
       <span class="eyebrow">Periksa tanggal</span><h3 style="font-size:1.5rem;margin-bottom:5px">Harga & Ketersediaan</h3><p class="muted">Harga tanggal mewakili satu malam, check-in 14.00 hingga check-out 12.00 hari berikutnya.</p>
       <div class="form-grid"><div class="form-group"><label>Check-in</label><input id="villa-checkin" class="form-control" placeholder="Pilih tanggal" disabled></div><div class="form-group"><label>Check-out</label><input id="villa-checkout" class="form-control" placeholder="Pilih tanggal" disabled></div></div>
       <div class="form-group"><label>Alokasi tamu</label><input id="villa-guests" class="form-control" type="number" min="1" <?= $villa['capacity']>0?'max="'.(int)$villa['capacity'].'"':'' ?> value="1"></div>
-      <div class="quote-result" id="quote-result"><?php if($isAvailable): ?><div class="status-note" role="status"><span class="skeleton-line"></span><span class="skeleton-line short"></span><span class="sr-only">Memuat kalender unit</span></div><?php else: ?><div class="status-note">Unit sementara tidak tersedia.</div><?php endif; ?></div>
+      <div data-calendar-legend></div><div class="quote-result" id="quote-result"><?php if($isAvailable): ?><div class="status-note" role="status"><span class="skeleton-line"></span><span class="skeleton-line short"></span><span class="sr-only">Memuat kalender unit</span></div><?php else: ?><div class="status-note">Unit sementara tidak tersedia.</div><?php endif; ?></div>
       <div class="action-group" style="margin-top:15px"><button id="add-plan" class="btn btn-primary w-full" type="button" <?= $isAvailable?'':'disabled' ?>>Tambah ke Rencana Menginap</button><button class="btn btn-outline" type="button" data-favorite-id="<?= $villa['id'] ?>">♡</button><button class="btn btn-outline" type="button" data-compare-id="<?= $villa['id'] ?>">⇄</button></div>
       <button id="unit-whatsapp" class="btn btn-success w-full" style="margin-top:9px" type="button" <?= $isAvailable?'':'disabled' ?>><?= $isAvailable?'Tanyakan di WhatsApp':'Unit Sementara Tidak Tersedia' ?></button>
       <div class="status-note" style="margin-top:12px">Ketersediaan terakhir diperbarui <?= date_id($villa['updated_at'],true) ?>. Konfirmasi akhir tetap dilakukan melalui admin N2K.</div>
@@ -203,8 +203,9 @@ document.addEventListener('DOMContentLoaded',async()=>{
    }catch{if(request!==quoteRequest)return;quote=null;box.innerHTML='<div class="status-note status-unavailable">Harga dan jadwal gagal diperiksa. Coba kembali.</div>';}finally{if(request===quoteRequest)window.N2KLoading.ready(box);}
  }
  if(window.flatpickr){
-   ci=flatpickr(ciInput,{locale:'id',dateFormat:'Y-m-d',altInput:true,altFormat:'j F Y',minDate:'today',disable:invalid,onChange:dates=>{checkIn=dates[0]?dateIso(dates[0]):'';configureCheckout();}});
-   co=flatpickr(coInput,{locale:'id',dateFormat:'Y-m-d',altInput:true,altFormat:'j F Y',onChange:dates=>{checkOut=dates[0]?dateIso(dates[0]):'';getQuote();}});
+   document.querySelector('[data-calendar-legend]').innerHTML=window.N2KCalendar.legend();
+   ci=flatpickr(ciInput,{disableMobile:true,onDayCreate:window.N2KCalendar.dayClass(days),locale:'id',dateFormat:'Y-m-d',altInput:true,altFormat:'j F Y',minDate:'today',disable:invalid,onChange:dates=>{checkIn=dates[0]?dateIso(dates[0]):'';configureCheckout();}});
+   co=flatpickr(coInput,{disableMobile:true,onDayCreate:window.N2KCalendar.dayClass(days,true),locale:'id',dateFormat:'Y-m-d',altInput:true,altFormat:'j F Y',onChange:dates=>{checkOut=dates[0]?dateIso(dates[0]):'';getQuote();}});
  }else{
    ciInput.type='date';coInput.type='date';ciInput.min=from;
    ciInput.addEventListener('change',()=>{checkIn=ciInput.value;configureCheckout();});

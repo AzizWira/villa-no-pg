@@ -93,6 +93,10 @@ final class PricingService
                 'price'=>$price,
                 'can_check_in'=>$price !== null && $available['available'],
                 'status'=>!$available['available'] ? 'unavailable' : ($price === null ? 'price_missing' : 'available'),
+                'kind'=>match ($available['reason']) {
+                    'Sudah terpesan'=>'booked','Diblokir admin'=>'blocked','Perawatan'=>'maintenance',
+                    null=>$price === null ? 'price_missing' : 'available', default=>'unavailable',
+                },
                 'reason'=>!$available['available'] ? $available['reason'] : ($price === null ? 'Harga belum ditentukan' : null),
             ];
         }
