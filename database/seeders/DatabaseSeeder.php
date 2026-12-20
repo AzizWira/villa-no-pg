@@ -17,7 +17,7 @@ class DatabaseSeeder extends Seeder
             foreach (['users','villas','facilities','categories','destinations'] as $table) {
                 if (DB::table($table)->exists()) {
                     $this->seedExpandedCatalog();
-                    $this->call(DemoVillaGallerySeeder::class);
+                    $this->call([ListingVillaGallerySeeder::class, DemoVillaGallerySeeder::class]);
                     return;
                 }
             }
@@ -29,7 +29,7 @@ class DatabaseSeeder extends Seeder
                 DB::table('users')->where('email',$email)->update(['password'=>Hash::make($password)]);
             }
             $this->seedExpandedCatalog();
-            $this->call(DemoVillaGallerySeeder::class);
+            $this->call([ListingVillaGallerySeeder::class, DemoVillaGallerySeeder::class]);
         });
     }
 
