@@ -10,7 +10,7 @@ $isFavorite = request()->is('favorit');
 $isCompare = request()->is('bandingkan');
 $isPlan = request()->is('rencana-menginap');
 $usesMap = $isMap || request()->is('villa/*');
-$usesDatePicker = $isVilla || $isPlan;
+$usesDatePicker = $isHome || $isVilla || $isPlan;
 ?>
 <!doctype html>
 <html lang="id">

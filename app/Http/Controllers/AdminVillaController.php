@@ -60,9 +60,20 @@ final class AdminVillaController
             'latitude'=>'nullable|required_with:longitude|numeric|between:-90,90','longitude'=>'nullable|required_with:latitude|numeric|between:-180,180',
             'status'=>'required|in:draft,active,inactive,review,archived','ownership_type'=>'required|in:n2k,partner',
             'facilities'=>'nullable|array','facilities.*'=>'integer|exists:facilities,id','categories'=>'nullable|array','categories.*'=>'integer|exists:categories,id',
-            'admins'=>'nullable|array','admins.*'=>'integer|exists:users,id','connections'=>'nullable|array','connections.*'=>'integer|exists:villas,id',
+            'admins'=>'nullable|array','admins.*'=>'integer|exists:users,id','is_connection'=>'sometimes|in:1','connections'=>'nullable|array','connections.*'=>'integer|exists:villas,id',
         ]);
         if ($validator->fails()) { flash('error',$validator->errors()->first()); return back()->withInput(); }
+        $connectionEnabled = isset($_POST['is_connection']);
+        $connections = array_values(array_unique(array_map('intval', $_POST['connections'] ?? [])));
+        if (!$connectionEnabled && $connections) {
+            flash('error','Aktifkan Unit dapat connection sebelum memilih relasi.'); return back()->withInput();
+        }
+        foreach ($connections as $connectedId) {
+            if ($connectedId === $id || !db()->first('SELECT id FROM villas WHERE id=? AND deleted_at IS NULL', [$connectedId])) {
+                flash('error','Unit connection tidak valid.'); return back()->withInput();
+            }
+        }
+        $connectionNotes = $connectionEnabled ? trim($_POST['connection_notes'] ?? '') : '';
         if ($partnerId && !db()->first("SELECT id FROM users WHERE id=? AND role='partner' AND is_active=1 AND deleted_at IS NULL",[$partnerId])) {
             flash('error','Mitra tidak valid.'); return back()->withInput();
         }
@@ -83,12 +94,12 @@ final class AdminVillaController
             $name,$slug,trim($_POST['short_description']??''),trim($_POST['description']??''),(int)($_POST['capacity']??0),(int)($_POST['bedrooms']??0),(int)($_POST['bathrooms']??0),
             trim($_POST['address']??''),trim($_POST['province']??'Jawa Timur'),trim($_POST['city']??'Kota Batu'),trim($_POST['district']??''),trim($_POST['village']??''),
             ($_POST['latitude']??'')!==''?(float)$_POST['latitude']:null,($_POST['longitude']??'')!==''?(float)$_POST['longitude']:null,
-            isset($_POST['is_connection'])?1:0,trim($_POST['connection_notes']??''),normalize_external_url($_POST['video_unit_url']??''),normalize_external_url($_POST['video_route_url']??''),
+            $connectionEnabled?1:0,$connectionNotes,normalize_external_url($_POST['video_unit_url']??''),normalize_external_url($_POST['video_route_url']??''),
             $_POST['ownership_type']??'n2k',$partnerId,$_POST['status']??'inactive',isset($_POST['is_featured'])?1:0,
         ];
         $uploadedPaths = [];
         try {
-        \Illuminate\Support\Facades\DB::transaction(function() use (&$id,$data,$before,&$uploadedPaths) {
+        \Illuminate\Support\Facades\DB::transaction(function() use (&$id,$data,$before,&$uploadedPaths,$connections,$connectionNotes) {
         if ($id) {
             db()->execute('UPDATE villas SET name=?,slug=?,short_description=?,description=?,capacity=?,bedrooms=?,bathrooms=?,address=?,province=?,city=?,district=?,village=?,latitude=?,longitude=?,is_connection=?,connection_notes=?,video_unit_url=?,video_route_url=?,ownership_type=?,partner_id=?,status=?,is_featured=?,updated_at=NOW() WHERE id=?', array_merge($data,[$id]));
         } else {
@@ -104,9 +115,13 @@ final class AdminVillaController
         foreach (array_values(array_unique(array_map('intval',$_POST['admins']??[]))) as $sort=>$adminId) db()->execute('INSERT INTO villa_admins (villa_id,user_id,sort_order,created_at) VALUES (?,?,?,NOW())',[$id,$adminId,$sort]);
 
         db()->execute('DELETE FROM unit_connections WHERE villa_id=? OR connected_villa_id=?',[$id,$id]);
-        foreach (array_values(array_unique(array_filter(array_map('intval',$_POST['connections']??[]),fn($connectionId)=>$connectionId>0 && $connectionId!==$id))) as $connectedId) {
+        foreach ($connections as $connectedId) {
+            if (!db()->first('SELECT id FROM villas WHERE id=? AND deleted_at IS NULL FOR UPDATE', [$connectedId])) {
+                throw new \DomainException('Unit connection tidak valid.');
+            }
             $first=min($id,$connectedId);$second=max($id,$connectedId);
-            db()->execute('INSERT INTO unit_connections (villa_id,connected_villa_id,notes,is_active,created_at) VALUES (?,?,?,1,NOW())',[$first,$second,trim($_POST['connection_notes']??'')]);
+            db()->execute('INSERT INTO unit_connections (villa_id,connected_villa_id,notes,is_active,created_at) VALUES (?,?,?,1,NOW())',[$first,$second,$connectionNotes]);
+            db()->execute('UPDATE villas SET is_connection=1,updated_at=NOW() WHERE id=? AND is_connection=0',[$connectedId]);
         }
 
         $primary = upload_file('primary_image','villas');

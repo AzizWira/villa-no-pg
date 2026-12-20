@@ -42,6 +42,10 @@ final class AdminSubmissionController
                 if($sets){$params[]=$villaId;db()->execute('UPDATE villas SET '.implode(',',$sets).',location_verified=0,updated_at=NOW() WHERE id=?',$params);}
             }elseif($submission['submission_type']==='delete'&&$villaId){(new VillaDeletionService())->delete($villaId,$id);}
             if($villaId && $submission['submission_type']!=='delete'){
+                if(array_key_exists('is_connection',$payload) && empty($payload['is_connection'])){
+                    db()->execute('DELETE FROM unit_connections WHERE villa_id=? OR connected_villa_id=?',[$villaId,$villaId]);
+                    db()->execute("UPDATE villas SET connection_notes='' WHERE id=?",[$villaId]);
+                }
                 if(array_key_exists('facility_ids',$payload)){
                     db()->execute('DELETE FROM villa_facilities WHERE villa_id=?',[$villaId]);
                     foreach(array_values(array_unique(array_map('intval',$payload['facility_ids']??[]))) as $facilityId)if(db()->first('SELECT id FROM facilities WHERE id=?',[$facilityId]))db()->execute('INSERT INTO villa_facilities (villa_id,facility_id) VALUES (?,?)',[$villaId,$facilityId]);

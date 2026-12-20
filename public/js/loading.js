@@ -101,29 +101,79 @@
   }};
   window.N2KSkeletonCards = cards;
 
-  // Server-rendered GET pages keep the existing header while the next document is requested.
-  let resetTimer, overlay;
+  // Shapes follow the destination page, while the existing navigation remains visible.
+  const line = (kind = '') => `<span class="skeleton-line ${kind}"></span>`;
+  const block = (kind = '') => `<div class="skeleton-block ${kind}"></div>`;
+  const repeat = (count, render) => Array.from({length: count}, (_, index) => render(index)).join('');
+  const panel = content => `<section class="panel loading-panel">${content}</section>`;
+  const heading = () => `<div class="loading-heading">${line('loading-title')}${line('short')}</div>`;
+  const fields = count => `<div class="loading-fields">${repeat(count, () => `<div>${line('loading-label')}${block('loading-input')}</div>`)}</div>`;
+  const table = (columns = 4, rows = 5, photo = false) => `<div class="loading-table panel" style="--loading-columns:${columns}">${line('loading-title')}${repeat(rows, index => `<div class="loading-table-row">${repeat(columns, column => `<div>${photo && column===0 && index>0 ? `<div class="loading-table-photo">${block('loading-thumb')}${line()}</div>` : line(column === 0 ? '' : 'short')}</div>`)}</div>`)}</div>`;
+  const metrics = count => `<div class="loading-metrics">${repeat(count, () => panel(line('short')+line('loading-value')))}</div>`;
+  const chart = (type = 'trend') => panel(line('loading-title')+`<div class="loading-chart loading-chart-${type}">${type === 'donut' ? block('loading-donut') : type === 'trend' ? repeat(4, () => line('loading-chart-gridline')) : repeat(6, () => block('loading-chart-bar'))}</div>`);
+  const analytics = () => heading()+metrics(6)+`<div class="loading-analytics-grid">${chart()}${chart('donut')}</div>`+table(5,4);
+  const form = (count, extra = '') => panel(line('loading-title')+fields(count)+extra);
+  const plans = count => repeat(count, () => `<article class="plan-item skeleton-card loading-plan-item">${block('loading-plan-photo')}<div>${line('loading-title')}${fields(3)}${line('short')}</div>${block('loading-small-button')}</article>`);
+  window.N2KLoading.plans = plans;
+  const catalogCards = count => `<div class="villa-grid villa-responsive-list loading-cards">${cards(count)}</div>`;
+  const mapList = () => repeat(5, () => `<div class="map-list-card loading-map-list-card">${block('loading-map-thumb')}<div>${line()}${line('short')}${line('loading-label')}</div></div>`);
+  const mapSurface = () => `<div class="loading-map-surface">${block('loading-map-canvas')}<div class="loading-map-controls">${block('loading-map-control')}${block('loading-map-control')}</div>${repeat(3, () => block('loading-map-marker'))}</div>`;
+
+  function pageShape(path) {
+    if (path === '/') return ['home', `<div class="loading-home-hero"><div>${line('loading-label')}${line('loading-hero-title')}${line('loading-hero-title short')}${line()}${line('short')}<div class="loading-actions">${block('loading-button')}${block('loading-button')}</div></div>${block('loading-home-photo')}</div>${panel(fields(4))}${heading()}${catalogCards(3)}`];
+    if (path === '/villa') return ['catalog', heading()+`<div class="loading-catalog-layout"><aside class="loading-catalog-filter">${form(7)}</aside><section><div class="loading-toolbar">${line('loading-title')}${block('loading-small-button')}</div>${catalogCards(3)}</section></div>`];
+    if (/^\/villa\/[^/]+$/.test(path)) return ['detail', `<div class="loading-detail-hero">${block('loading-banner')}<div>${line('loading-hero-title')}${line('short')}</div></div><div class="loading-detail-layout"><section>${metrics(4)}${panel(line('loading-title')+line()+line('short'))}${panel(line('loading-title')+`<div class="loading-gallery-grid">${repeat(3,()=>block('loading-gallery-photo'))}</div>`)}</section>${form(3,line()+block('loading-button'))}</div>`];
+    if (path === '/peta') return ['map', `<div class="loading-map-layout"><aside class="loading-map-sidebar">${heading()}${block('loading-input')}${mapList()}</aside>${mapSurface()}</div>`];
+    if (path === '/favorit') return ['favorites', heading()+catalogCards(3)];
+    if (path === '/bandingkan') return ['compare', heading()+`<div class="panel loading-compare"><div class="loading-compare-row">${line('short')}${repeat(3,()=>`<div>${block('loading-compare-photo')}${line()}${line('short')}</div>`)}</div>${repeat(5,()=>`<div class="loading-compare-row">${repeat(4,()=>line('short'))}</div>`)}</div>`];
+    if (path === '/rencana-menginap') return ['plan', heading()+`<div class="loading-plan-layout"><div class="plan-list">${plans(2)}</div>${panel(line('loading-title')+line()+line('short')+block('loading-input')+block('loading-button'))}</div>`];
+    if (path === '/login') return ['login', `<div class="loading-centered">${form(2,block('loading-button'))}</div>`];
+    if (path.startsWith('/ulasan/')) return ['review', `<div class="loading-centered">${form(4,block('loading-button'))}</div>`];
+    if (path === '/admin' || path === '/dashboard') return ['dashboard',metrics(6)+`<div class="loading-analytics-grid">${table(4,5)}${chart('bars')}</div>`];
+    if (path === '/mitra') return ['partner-home', metrics(3)+heading()+catalogCards(3)];
+    if (path === '/admin/analitik' || path === '/mitra/statistik') return ['analytics', analytics()];
+    if (path === '/admin/villa') return ['units', heading()+table(5,6,true)];
+    if (/^\/admin\/villa\/(tambah|[^/]+\/edit)$/.test(path) || /^\/mitra\/(pengajuan\/tambah|unit\/[^/]+\/ajukan-perubahan)$/.test(path)) return ['unit-form',heading()+form(6)+form(3)+form(4)];
+    if (/^\/admin\/villa\/[^/]+\/harga$/.test(path)) return ['pricing', heading()+form(2)+panel(line('loading-title')+`<div class="loading-weekdays">${repeat(7,()=>block('loading-input'))}</div>`)+form(3)+table(4,3)];
+    if (path === '/admin/reservasi') return ['reservations',heading()+`<div class="loading-two-column">${form(6,block('loading-button'))}${form(4,block('loading-button'))}</div>`+table(5,4)];
+    if (path === '/admin/master') return ['masters',heading()+`<div class="loading-two-column">${form(3)+table(3,4)}${form(3)+table(3,4)}</div>`];
+    if (path === '/admin/destinasi') return ['destinations',heading()+`<div class="loading-two-column">${form(5)}${table(4,6)}</div>`];
+    if (path === '/admin/pengguna') return ['users',heading()+form(5)+table(5,4)];
+    if (path === '/admin/ulasan') return ['reviews',heading()+form(3)+table(5,5)];
+    if (path === '/admin/pengajuan' || path === '/mitra/pengajuan') return ['submissions',heading()+table(5,5)];
+    if (path === '/admin/audit') return ['audit',heading()+table(5,7)];
+    return ['content',heading()+panel(line()+line('short'))];
+  }
+
+  let resetTimer, overlay, busyMain;
   function clearNavigation() {
     clearTimeout(resetTimer);
     overlay?.remove();
     overlay = null;
-    doc.querySelector('[data-page-content]')?.removeAttribute('aria-busy');
+    doc.body?.classList.remove('page-navigation-pending');
+    if (busyMain) { busyMain.removeAttribute('aria-busy'); busyMain.inert=false; busyMain=null; }
   }
   function navigationSkeleton(url) {
     clearNavigation();
     const main = doc.querySelector('[data-page-content]');
     if (!main) return;
-    const rect = main.getBoundingClientRect();
+    const openMenu = doc.querySelector('[data-mobile-menu][aria-expanded="true"]');
+    openMenu?.click();
+    doc.querySelector('.sidebar.open [data-sidebar-close]')?.click();
+    doc.querySelector('[data-filter-panel].open [data-filter-close]')?.click();
+    const shell = main.closest('.dashboard-shell');
     const header = doc.querySelector('.dashboard-topbar, .site-header');
-    const top = Math.max(0, header?.getBoundingClientRect().bottom || 0);
-    const dashboard = /^\/(admin|mitra|dashboard)(\/|$)/.test(url.pathname);
-    const detail = /^\/villa\/[^/]+/.test(url.pathname);
+    const [shape, content] = pageShape(url.pathname.replace(/\/$/, '') || '/');
     overlay = doc.createElement('div');
-    overlay.className = 'page-loading-overlay';
-    overlay.style.cssText = `top:${top}px;left:${Math.max(0,rect.left)}px;width:${Math.min(rect.width,innerWidth)}px;`;
+    overlay.className = `page-loading-overlay loading-page-${shape}${shell ? ' loading-dashboard-shell' : ''}`;
+    overlay.style.top = Math.max(0, header?.getBoundingClientRect().bottom || 0)+'px';
+    overlay.style.left = Math.max(0, shell?.getBoundingClientRect().left || 0)+'px';
     overlay.setAttribute('role', 'status');
-    overlay.innerHTML = `<span class="sr-only">Memuat halaman</span><div class="page-loading-inner" aria-hidden="true"><div class="skeleton-line page-loading-title"></div><div class="skeleton-line short"></div>${dashboard ? '<div class="page-loading-stats">'+Array.from({length:3},()=>'<div class="panel"><span class="skeleton-line short"></span><span class="skeleton-line"></span></div>').join('')+'</div><div class="panel">'+Array.from({length:6},()=>'<div class="page-loading-row"><span class="skeleton-line"></span><span class="skeleton-line short"></span><span class="skeleton-line"></span></div>').join('')+'</div>' : detail ? '<div class="skeleton-image page-loading-hero"></div><div class="panel"><span class="skeleton-line"></span><span class="skeleton-line short"></span></div>' : '<div class="villa-grid villa-responsive-list">'+cards(3)+'</div>'}</div>`;
+    overlay.innerHTML = `<span class="sr-only">Memuat halaman</span><div class="page-loading-inner" aria-hidden="true">${content}</div>`;
     main.setAttribute('aria-busy', 'true');
+    main.inert=true;
+    busyMain=main;
+    doc.body.classList.add('page-navigation-pending');
     doc.body.append(overlay);
     resetTimer = setTimeout(clearNavigation, 30000);
   }

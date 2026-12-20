@@ -58,7 +58,7 @@ final class PartnerController
             'capacity'=>(int)($_POST['capacity']??0),'bedrooms'=>(int)($_POST['bedrooms']??0),'bathrooms'=>(int)($_POST['bathrooms']??0),
             'address'=>trim($_POST['address']??''),'province'=>trim($_POST['province']??'Jawa Timur'),'city'=>trim($_POST['city']??'Kota Batu'),'district'=>trim($_POST['district']??''),'village'=>trim($_POST['village']??''),
             'latitude'=>($_POST['latitude']??'')!==''?(float)$_POST['latitude']:null,'longitude'=>($_POST['longitude']??'')!==''?(float)$_POST['longitude']:null,
-            'is_connection'=>isset($_POST['is_connection'])?1:0,'connection_notes'=>trim($_POST['connection_notes']??''),'video_unit_url'=>normalize_external_url($_POST['video_unit_url']??''),'video_route_url'=>normalize_external_url($_POST['video_route_url']??''),
+            'is_connection'=>isset($_POST['is_connection'])?1:0,'connection_notes'=>isset($_POST['is_connection'])?trim($_POST['connection_notes']??''):'','video_unit_url'=>normalize_external_url($_POST['video_unit_url']??''),'video_route_url'=>normalize_external_url($_POST['video_route_url']??''),
             'facility_ids'=>array_values(array_unique(array_map('intval',$_POST['facilities']??[]))),
             'category_ids'=>array_values(array_unique(array_map('intval',$_POST['categories']??[]))),
             'ota_links'=>array_values(array_filter(array_map(function($name,$url){$name=trim((string)$name);$url=normalize_external_url((string)$url);return $name&&$url?['platform_name'=>$name,'url'=>$url]:null;},$_POST['ota_name']??[],$_POST['ota_url']??[]))),

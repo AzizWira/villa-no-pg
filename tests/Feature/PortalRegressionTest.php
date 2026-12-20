@@ -199,6 +199,38 @@ final class PortalRegressionTest extends TestCase
         $this->postJson('/api/maps/coordinates',['url'=>'https://example.com/'])->assertStatus(422);
     }
 
+    public function test_connection_flag_controls_two_way_relationships(): void
+    {
+        $owner = User::where('role','owner')->where('is_active',1)->firstOrFail();
+        $originalPost = $_POST;
+        DB::beginTransaction();
+        try {
+            $source = DB::table('villas')->insertGetId(['name'=>'Connection Test A','slug'=>'connection-test-a','status'=>'inactive','created_at'=>now(),'updated_at'=>now()]);
+            $target = DB::table('villas')->insertGetId(['name'=>'Connection Test B','slug'=>'connection-test-b','status'=>'inactive','created_at'=>now(),'updated_at'=>now()]);
+            $payload = ['name'=>'Connection Test A','slug'=>'connection-test-a','capacity'=>1,'status'=>'inactive','ownership_type'=>'n2k'];
+            $this->actingAs($owner);
+
+            $_POST = $payload + ['connections'=>[$target]];
+            $this->from("/admin/villa/$source/edit")->post("/admin/villa/$source/edit", $_POST)->assertRedirect("/admin/villa/$source/edit");
+            $this->assertFalse(DB::table('unit_connections')->where('villa_id',$source)->exists());
+
+            $_POST = $payload + ['is_connection'=>1,'connections'=>[$target],'connection_notes'=>'Pintu penghubung'];
+            $this->post("/admin/villa/$source/edit", $_POST)->assertRedirect("/admin/villa/$source/edit");
+            $this->assertTrue(DB::table('unit_connections')->where('villa_id',$source)->where('connected_villa_id',$target)->exists());
+            $this->assertEquals(1, DB::table('villas')->where('id',$source)->value('is_connection'));
+            $this->assertEquals(1, DB::table('villas')->where('id',$target)->value('is_connection'));
+
+            $_POST = $payload;
+            $this->post("/admin/villa/$source/edit", $_POST)->assertRedirect("/admin/villa/$source/edit");
+            $this->assertFalse(DB::table('unit_connections')->where('villa_id',$source)->exists());
+            $this->assertEquals(0, DB::table('villas')->where('id',$source)->value('is_connection'));
+            $this->assertSame('', DB::table('villas')->where('id',$source)->value('connection_notes'));
+        } finally {
+            $_POST = $originalPost;
+            DB::rollBack();
+        }
+    }
+
     public function test_reseeding_preserves_existing_credentials_and_counts(): void
     {
         DB::beginTransaction();

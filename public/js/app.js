@@ -345,7 +345,16 @@
     }
   });
 
-  $$('form').forEach(form=>form.addEventListener('submit',()=>{const btn=form.querySelector('button[type="submit"]');if(btn&&!form.dataset.noLoading){setTimeout(()=>{btn.disabled=true;btn.classList.add('loading');if(!btn.dataset.original)btn.dataset.original=btn.innerHTML;btn.innerHTML='<span class="spinner"></span> Memproses';},10);}}));
+  $$('form').forEach(form=>form.addEventListener('submit',event=>{
+    const btn=event.submitter || Array.from(form.elements).find(element=>element.type==='submit');
+    if(!btn||form.dataset.noLoading)return;
+    setTimeout(()=>{
+      if(event.defaultPrevented)return;
+      btn.disabled=true;btn.classList.add('loading');
+      if(!btn.dataset.original)btn.dataset.original=btn.innerHTML;
+      btn.innerHTML='<span class="spinner"></span> Memproses';
+    },10);
+  }));
 
   refreshCounts();
 })();

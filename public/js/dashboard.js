@@ -116,6 +116,13 @@
   }
   if(province){loadRegion('provinsi','',province);province.addEventListener('change',()=>loadRegion('kabupaten',province.selectedOptions[0]?.dataset.id,city));city?.addEventListener('change',()=>loadRegion('kecamatan',city.selectedOptions[0]?.dataset.id,district));district?.addEventListener('change',()=>loadRegion('kelurahan',district.selectedOptions[0]?.dataset.id,village));}
 
+  $$('[data-connection-form]').forEach(section=>{
+    const toggle=$('[data-connection-toggle]',section),fields=$('[data-connection-fields]',section),hint=$('[data-connection-hint]',section);
+    const sync=()=>{fields.disabled=!toggle.checked;if(hint)hint.hidden=toggle.checked;};
+    toggle.addEventListener('change',sync);
+    sync();
+  });
+
   const userForm=$('[data-user-form]');
   const activeControl=userForm?.querySelector('[data-active-control]');
   const activeCheckbox=activeControl?.querySelector('[name="is_active"]');

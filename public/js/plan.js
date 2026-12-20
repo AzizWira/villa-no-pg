@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const shared=new URLSearchParams(location.search).get('data');
     if(shared&&!plan.length){try{plan=sanitizePlan(JSON.parse(decodeURIComponent(escape(atob(shared)))));save();}catch{}}
     if(!plan.length){list.removeAttribute('aria-busy');$('[data-plan-placeholder]').classList.add('hidden');render();return;}
-    list.innerHTML=Array.from({length:Math.min(plan.length,6)},()=>'<article class="plan-item skeleton-card"><div class="skeleton-image"></div><div>'+window.N2KLoading.lines('Memuat rencana',4)+'</div></article>').join('');list.setAttribute('aria-busy','true');const placeholder=$('[data-plan-placeholder]');placeholder.classList.remove('hidden');
+    list.innerHTML=window.N2KLoading.plans(Math.min(plan.length,3));list.setAttribute('aria-busy','true');const placeholder=$('[data-plan-placeholder]');placeholder.classList.remove('hidden');
     try{const res=await window.N2KLoading.fetch(`${base}/api/villas?ids=${plan.map(x=>x.villa_id).join(',')}`);if(!res.ok)throw new Error('Gagal');const json=await res.json();villas=json.data||[];}catch{list.innerHTML='<div class="status-note status-unavailable">Rencana gagal dimuat. Muat ulang halaman.</div>';return;}finally{list.removeAttribute('aria-busy');placeholder.classList.add('hidden');}
     render();
   }
