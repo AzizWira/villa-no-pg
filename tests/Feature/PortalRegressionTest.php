@@ -66,6 +66,32 @@ final class PortalRegressionTest extends TestCase
         Http::assertNothingSent();
     }
 
+    public function test_chat_handles_thanks_and_ranks_villas_near_pujon(): void
+    {
+        Http::fake();
+        $service = new OpenAIService();
+        $thanks = $service->answer('terimakasih');
+        $this->assertStringContainsString('Sama-sama', $thanks['answer']);
+        $result = $service->answer('berikan saya informasi villa yang dimana lokasinya terdekat dari pujon batu');
+        $expected = DB::table('villas')->where('status', 'active')->whereNull('deleted_at')
+            ->whereNotNull('latitude')->whereNotNull('longitude')->get()
+            ->sortBy(fn ($villa) => \App\Services\MapService::haversine(-7.84350,112.46900,(float)$villa->latitude,(float)$villa->longitude))
+            ->take(3)->pluck('id')->map(fn ($id) => (int)$id)->values()->all();
+        $this->assertSame($expected, $result['villa_ids']);
+        $this->assertStringContainsString('garis lurus', $result['answer']);
+        Http::assertNothingSent();
+    }
+
+    public function test_bulk_quotes_match_individual_quotes(): void
+    {
+        $ids = DB::table('villas')->where('status','active')->pluck('id')->map(fn ($id) => (int)$id)->all();
+        $service = new PricingService();
+        $from = now()->toDateString();
+        $to = now()->addDays(14)->toDateString();
+        $bulk = $service->quotesForVillas($ids, $from, $to);
+        foreach ($ids as $id) $this->assertSame($service->quote($id,$from,$to), $bulk[$id]);
+    }
+
     public function test_reservation_conflict_and_checkout_boundary(): void
     {
         $villa = DB::table('villas')->where('status','active')->first();

@@ -37,6 +37,8 @@ class DatabaseSeeder extends Seeder
     {
         // Coordinates from published geographic records, not live geocoding.
         $destinations = [
+            // GeoNames Pujon: https://www.geonames.org/1630566/pujon.html
+            ['Pujon (titik referensi)','Lokasi Penting','Pujon Lor, Kecamatan Pujon, Kabupaten Malang',-7.84350,112.46900],
             ['Eco Green Park','Wisata','Jl. Oro-Oro Ombo No. 9A, Batu',-7.887733,112.526632],
             ['RS Baptis Batu','Kesehatan','Tlekung, Junrejo, Kota Batu',-7.90594,112.53843],
             ['Lippo Plaza Batu','Pusat Perbelanjaan','Jl. Diponegoro No. 1, Sisir, Kota Batu',-7.878699,112.534753],

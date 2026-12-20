@@ -15,8 +15,8 @@ $usesDatePicker=request()->is('admin/reservasi*','admin/villa/*/harga');
 <script>try{document.documentElement.dataset.theme=localStorage.getItem('n2k_theme')||'light'}catch{document.documentElement.dataset.theme='light'}</script>
 <link rel="icon" href="<?= asset('n2k-logo.jpg') ?>">
 <script src="<?= versioned_asset('js/loading.js') ?>"></script>
-@if($usesMap)<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">@endif
-@if($usesDatePicker)<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">@endif
+@if($usesMap)<link rel="stylesheet" href="<?= versioned_asset('vendor/leaflet/leaflet.css') ?>">@endif
+@if($usesDatePicker)<link rel="stylesheet" href="<?= versioned_asset('vendor/flatpickr/flatpickr.min.css') ?>">@endif
 <link rel="stylesheet" href="<?= versioned_asset('css/app.css') ?>">
 </head>
 <body class="dashboard-body">
@@ -49,7 +49,7 @@ $usesDatePicker=request()->is('admin/reservasi*','admin/villa/*/harga');
 <div class="dashboard-shell">
 <header class="dashboard-topbar">
   <button class="icon-btn" type="button" data-sidebar-toggle aria-label="Buka sidebar" aria-controls="dashboard-sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-  <div class="topbar-title"><strong><?= e($pageTitle) ?></strong><small><?= e(human_status($user['role'])) ?> · <?= e($user['name']) ?></small></div>
+  <div class="topbar-title"><strong><?= e($pageTitle) ?></strong><small><?= e(human_status($user['role'])) ?> Â· <?= e($user['name']) ?></small></div>
   <div class="header-actions">
     <button class="icon-btn theme-toggle" data-theme-toggle aria-label="Ganti tema"><span data-theme-icon aria-hidden="true"></span></button>
     <form method="post" action="<?= url('/logout') ?>" data-logout-form data-no-loading="true"><?= csrf_field() ?><button type="submit" class="btn btn-outline btn-sm" aria-haspopup="dialog">Keluar</button></form>
@@ -58,9 +58,6 @@ $usesDatePicker=request()->is('admin/reservasi*','admin/villa/*/harga');
 <main class="dashboard-content" data-page-content>
 <?php if($flashSuccess):?><div class="alert success"><?= e($flashSuccess) ?></div><?php endif; ?>
 <?php if($flashError):?><div class="alert danger"><?= e($flashError) ?></div><?php endif; ?>
-@if(request()->is('admin','admin/analitik','admin/reservasi','admin/ulasan','admin/pengajuan','admin/audit','mitra','mitra/statistik','mitra/pengajuan') && db()->scalar("SELECT COUNT(*) FROM site_content WHERE content_key='demo_scenario_v1'"))
-  <div class="status-note demo-data-note">Data simulasi demo tersedia. Angka analitik, reservasi, dan ulasan contoh dapat digunakan untuk demonstrasi alur sistem.</div>
-@endif
 @yield('content')
 </main>
 </div>
@@ -74,9 +71,9 @@ $usesDatePicker=request()->is('admin/reservasi*','admin/villa/*/harga');
   </div>
 </dialog>
 <script>window.N2K={baseUrl:<?= json_encode(rtrim(config('app.url'),'/')) ?>,csrf:<?= json_encode(csrf_token()) ?>};</script>
-@if($usesMap)<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>@endif
-@if($usesDatePicker)<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/id.js"></script>@endif
+@if($usesMap)<script src="<?= versioned_asset('vendor/leaflet/leaflet.js') ?>"></script>@endif
+@if($usesDatePicker)<script src="<?= versioned_asset('vendor/flatpickr/flatpickr.min.js') ?>"></script>
+<script src="<?= versioned_asset('vendor/flatpickr/l10n/id.js') ?>"></script>@endif
 <script src="<?= versioned_asset('js/dialog.js') ?>"></script><script src="<?= versioned_asset('js/select.js') ?>"></script><script src="<?= versioned_asset('js/app.js') ?>"></script><script src="<?= versioned_asset('js/dashboard.js') ?>"></script>
 <script src="<?= versioned_asset('js/validation.js') ?>"></script>
 </body></html>

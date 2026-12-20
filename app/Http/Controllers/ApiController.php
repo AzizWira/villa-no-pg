@@ -104,7 +104,10 @@ final class ApiController
 
         $links = [];
         if (! empty($result['villa_ids'])) {
-            foreach ((new VillaService())->cardsByIds($result['villa_ids']) as $villa) {
+            $cards = array_column((new VillaService())->cardsByIds($result['villa_ids']), null, 'id');
+            foreach ($result['villa_ids'] as $id) {
+                if (!isset($cards[$id])) continue;
+                $villa = $cards[$id];
                 $links[] = [
                     'id' => (int) $villa['id'],
                     'name' => $villa['name'],

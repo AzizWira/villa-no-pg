@@ -27,7 +27,7 @@
     $$('[data-favorite-id]').forEach(btn => {
       const active = N2KStore.favorites().includes(Number(btn.dataset.favoriteId));
       btn.classList.toggle('active', active);
-      if (!$('[data-favorite-icon]',btn)) btn.textContent = active ? '♥' : '♡';
+      if (!$('[data-favorite-icon]',btn)) btn.textContent = active ? 'â™¥' : 'â™¡';
       btn.setAttribute('aria-pressed',String(active));
       btn.setAttribute('aria-label',active?'Hapus dari favorit':'Simpan favorit');
       btn.title=active?'Hapus dari favorit':'Simpan favorit';
@@ -82,7 +82,7 @@
     const list=$('[data-picker-list]',modal); list.innerHTML='';
     admins.forEach(admin=>{
       const row=document.createElement('div');row.className='admin-row';
-      row.innerHTML=`<div><strong>${escapeHtml(admin.name)}</strong><small class="muted" style="display:block">${escapeHtml(admin.whatsapp)}${admin.unit_names?` · ${escapeHtml(admin.unit_names)}`:''}</small></div><button class="btn btn-primary btn-sm">Pilih</button>`;
+      row.innerHTML=`<div><strong>${escapeHtml(admin.name)}</strong><small class="muted" style="display:block">${escapeHtml(admin.whatsapp)}${admin.unit_names?` Â· ${escapeHtml(admin.unit_names)}`:''}</small></div><button class="btn btn-primary btn-sm">Pilih</button>`;
       $('button',row).onclick=()=>{modal.classList.remove('open');document.body.style.overflow='';go(admin)};list.appendChild(row);
     });
     modal.classList.add('open'); document.body.style.overflow='hidden';
@@ -264,6 +264,9 @@
   const chatHistoryToggle = $('[data-chat-history-toggle]');
   const chatMode = $('[data-chat-mode]');
   let chatSession = [];
+  let chatPending = false;
+  let chatRequestId = 0;
+  const chatSubmit = chatForm?.querySelector("button[type=submit]");
 
   function chatHistoryEnabled() {
     try { return localStorage.getItem(CHAT_HISTORY_ENABLED_KEY) === '1'; } catch { return false; }
@@ -310,10 +313,10 @@
   function setChatMode(mode, model='') {
     if (!chatMode) return;
     if (mode === 'openai') {
-      chatMode.textContent = model ? `OpenAI · ${model}` : 'OpenAI aktif';
+      chatMode.textContent = model ? `OpenAI Â· ${model}` : 'OpenAI aktif';
       chatMode.classList.add('ai-live');
     } else if (mode === 'database') {
-      chatMode.textContent = 'Mode pencarian database';
+      chatMode.textContent = 'Data langsung N2K';
       chatMode.classList.remove('ai-live');
     } else {
       chatMode.textContent = 'AI N2K';
@@ -334,6 +337,7 @@
   });
 
   $('[data-clear-chat]')?.addEventListener('click', () => {
+    chatRequestId++; chatPending=false; if(chatSubmit) chatSubmit.disabled=false;
     chatSession=[];
     try { localStorage.removeItem(CHAT_HISTORY_KEY); } catch {}
     setChatMode('', '');
@@ -344,27 +348,30 @@
     e.preventDefault();
     const input=chatForm.elements.question;
     const q=input.value.trim();
-    if(!q)return;
+    if(!q || chatPending)return;
+    chatPending=true; const requestId=++chatRequestId; if(chatSubmit) chatSubmit.disabled=true;
 
     const priorHistory=chatSession.slice(-12).map(({role,content})=>({role,content}));
     const userRow={role:'user',content:q,ts:Date.now()};
     chatSession.push(userRow);persistChatSession();renderChatMessage(userRow);input.value='';
 
-    const loading=document.createElement('div');loading.className='chat-bubble bot';window.N2KLoading.busy(loading,'Memproses pertanyaan',3);chatMessages.appendChild(loading);chatMessages.scrollTop=chatMessages.scrollHeight;
+    const loading=document.createElement('div');loading.className='chat-bubble bot chat-typing';loading.setAttribute('role','status');loading.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2M3 13h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4a1 1 0 0 1-1-1zm18 0h-2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1a1 1 0 0 0 1-1zm0 5a4 4 0 0 1-4 4h-4"/></svg><span>Sedang memproses<span class="chat-typing-dots" aria-hidden="true">...</span></span>';chatMessages.appendChild(loading);chatMessages.scrollTop=chatMessages.scrollHeight;
     const body=new URLSearchParams({_token:csrf,question:q,history:JSON.stringify(priorHistory)});
 
     try{
-      const res=await window.N2KLoading.fetch(`${base}/api/chat`,{timeoutMs:55000,method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','Accept':'application/json'},body});
+      const res=await window.N2KLoading.fetch(`${base}/api/chat`,{timeoutMs:25000,method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded','Accept':'application/json'},body});
       const json=await res.json().catch(()=>({}));
       loading.remove();
+      if(requestId!==chatRequestId)return;
       if(!res.ok||!json.ok){throw new Error(json.message||'Asisten sedang tidak dapat dihubungi.');}
       const botRow={role:'assistant',content:json.answer||'Jawaban belum tersedia.',villas:json.villas||[],ts:Date.now()};
       chatSession.push(botRow);persistChatSession();renderChatMessage(botRow);setChatMode(json.mode,json.model);chatMessages.scrollTop=chatMessages.scrollHeight;
     }catch(err){
       loading.remove();
+      if(requestId!==chatRequestId)return;
       const message={role:'assistant',content:err?.message||'Asisten sedang tidak dapat dihubungi. Coba kembali.'};
       renderChatMessage(message);chatMessages.scrollTop=chatMessages.scrollHeight;
-    }
+    }finally{if(requestId===chatRequestId){chatPending=false;if(chatSubmit)chatSubmit.disabled=false;}}
   });
 
   $$('form').forEach(form=>form.addEventListener('submit',event=>{
@@ -379,4 +386,47 @@
   }));
 
   refreshCounts();
+})();
+
+;(() => {
+  const carousel = document.querySelector('[data-hero-carousel]');
+  if (!carousel) return;
+  const photos = JSON.parse(carousel.dataset.heroCarousel || '[]');
+  if (photos.length < 2) return;
+  const control = document.querySelector('[data-hero-pause]');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = motion.matches, visible = true, index = 0, timer;
+  function syncControl() {
+    if (!control) return;
+    control.textContent = paused ? '▶' : 'Ⅱ';
+    control.setAttribute('aria-label', paused ? 'Putar slideshow' : 'Jeda slideshow');
+    control.setAttribute('aria-pressed', String(paused));
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if (!paused && visible && !document.hidden) timer = setTimeout(advance, 2000);
+  }
+  async function advance() {
+    const nextIndex = (index + 1) % photos.length;
+    const photo = new Image();
+    photo.alt = photos[nextIndex].alt;
+    photo.decoding = 'async';
+    photo.src = photos[nextIndex].url;
+    try { await photo.decode(); } catch { index = nextIndex; schedule(); return; }
+    if (paused || !visible || document.hidden) return;
+    const previous = carousel.querySelector('img:last-child');
+    photo.className = 'hero-slide-enter';
+    carousel.appendChild(photo);
+    index = nextIndex;
+    requestAnimationFrame(() => requestAnimationFrame(() => photo.classList.add('hero-slide-visible')));
+    setTimeout(() => previous?.remove(), 400);
+    schedule();
+  }
+  control?.addEventListener('click', () => { paused = !paused; syncControl(); schedule(); });
+  document.addEventListener('visibilitychange', schedule);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }).observe(carousel);
+  }
+  syncControl();
+  schedule();
 })();

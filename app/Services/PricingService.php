@@ -25,7 +25,7 @@ final class PricingService
         return $price === null ? null : (float) $price;
     }
 
-    public function quote(int $villaId, string $checkIn, string $checkOut, ?int $ignoreReservationId = null): array
+    public function quote(int $villaId, string $checkIn, string $checkOut, ?int $ignoreReservationId = null, ?array $preloaded = null): array
     {
         try {
             $start = strict_date($checkIn);
@@ -41,7 +41,7 @@ final class PricingService
             return ['valid'=>false,'message'=>'Tanggal menginap tidak boleh berada di masa lalu.','nights'=>[],'total'=>null];
         }
 
-        $calendar = $this->range($villaId, $start, $end, $ignoreReservationId);
+        $calendar = $this->range($villaId, $start, $end, $ignoreReservationId, $preloaded);
         $period = new DatePeriod($start, new DateInterval('P1D'), $end);
         $nights = [];
         $total = 0.0;
@@ -69,6 +69,40 @@ final class PricingService
         }
 
         return ['valid'=>true,'message'=>'Tanggal dan harga tersedia.','nights'=>$nights,'total'=>$total,'duration'=>count($nights)];
+    }
+
+    public function quotesForVillas(array $villaIds, string $checkIn, string $checkOut): array
+    {
+        if (!$villaIds) return [];
+        try {
+            $start = strict_date($checkIn);
+            $end = strict_date($checkOut);
+        } catch (\Throwable) {
+            return array_fill_keys($villaIds, $this->quote((int)$villaIds[0], $checkIn, $checkOut));
+        }
+        if ($end <= $start || $end > $start->modify('+730 days') || $start < new DateTimeImmutable('today')) {
+            return array_fill_keys($villaIds, $this->quote((int)$villaIds[0], $checkIn, $checkOut));
+        }
+        $placeholders = implode(',', array_fill(0, count($villaIds), '?'));
+        $dates = [...$villaIds, $checkOut, $checkIn];
+        $queries = [
+            'villa'=>["SELECT id AS villa_id,status FROM villas WHERE id IN ($placeholders) AND deleted_at IS NULL", $villaIds],
+            'rule'=>["SELECT * FROM pricing_rules WHERE villa_id IN ($placeholders)", $villaIds],
+            'specials'=>["SELECT * FROM special_prices WHERE villa_id IN ($placeholders) AND start_date < ? AND end_date >= ? ORDER BY priority DESC,id DESC", $dates],
+            'reservations'=>["SELECT villa_id,id,check_in,check_out FROM reservations WHERE villa_id IN ($placeholders) AND status IN ('dp','paid') AND check_in < ? AND check_out > ?", $dates],
+            'blocks'=>["SELECT villa_id,start_date,end_date,block_type FROM availability_blocks WHERE villa_id IN ($placeholders) AND status='active' AND start_date < ? AND end_date > ?", $dates],
+        ];
+        $context = [];
+        foreach ($queries as $key => [$sql, $params]) {
+            foreach (db()->all($sql, $params) as $row) {
+                $context[$row['villa_id']][$key][] = $row;
+            }
+        }
+        $quotes = [];
+        foreach ($villaIds as $id) {
+            $quotes[$id] = $this->quote((int)$id, $checkIn, $checkOut, null, $context[$id] ?? []);
+        }
+        return $quotes;
     }
 
     public function calendar(int $villaId, string $from, string $to): array
@@ -102,15 +136,23 @@ final class PricingService
         }
         return $rows;
     }
-    private function range(int $villaId, DateTimeImmutable $start, DateTimeImmutable $end, ?int $ignoreReservationId = null): array
+    private function range(int $villaId, DateTimeImmutable $start, DateTimeImmutable $end, ?int $ignoreReservationId = null, ?array $preloaded = null): array
     {
         $from = $start->format('Y-m-d');
         $to = $end->format('Y-m-d');
-        $villa = db()->first('SELECT status FROM villas WHERE id=? AND deleted_at IS NULL', [$villaId]);
-        $rule = db()->first('SELECT * FROM pricing_rules WHERE villa_id=?', [$villaId]);
-        $specials = db()->all('SELECT * FROM special_prices WHERE villa_id=? AND start_date < ? AND end_date >= ? ORDER BY priority DESC,id DESC', [$villaId,$to,$from]);
-        $reservations = db()->all("SELECT id,check_in,check_out FROM reservations WHERE villa_id=? AND status IN ('dp','paid') AND check_in < ? AND check_out > ?", [$villaId,$to,$from]);
-        $blocks = db()->all("SELECT start_date,end_date,block_type FROM availability_blocks WHERE villa_id=? AND status='active' AND start_date < ? AND end_date > ?", [$villaId,$to,$from]);
+        if ($preloaded !== null) {
+            $villa = $preloaded['villa'][0] ?? null;
+            $rule = $preloaded['rule'][0] ?? null;
+            $specials = $preloaded['specials'] ?? [];
+            $reservations = $preloaded['reservations'] ?? [];
+            $blocks = $preloaded['blocks'] ?? [];
+        } else {
+            $villa = db()->first('SELECT status FROM villas WHERE id=? AND deleted_at IS NULL', [$villaId]);
+            $rule = db()->first('SELECT * FROM pricing_rules WHERE villa_id=?', [$villaId]);
+            $specials = db()->all('SELECT * FROM special_prices WHERE villa_id=? AND start_date < ? AND end_date >= ? ORDER BY priority DESC,id DESC', [$villaId,$to,$from]);
+            $reservations = db()->all("SELECT id,check_in,check_out FROM reservations WHERE villa_id=? AND status IN ('dp','paid') AND check_in < ? AND check_out > ?", [$villaId,$to,$from]);
+            $blocks = db()->all("SELECT start_date,end_date,block_type FROM availability_blocks WHERE villa_id=? AND status='active' AND start_date < ? AND end_date > ?", [$villaId,$to,$from]);
+        }
         $days = json_decode($rule['weekend_days_json'] ?? '[6]', true);
         $weekends = is_array($days) ? array_map('intval',$days) : [6];
         $rows = [];

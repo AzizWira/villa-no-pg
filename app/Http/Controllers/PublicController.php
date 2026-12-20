@@ -8,7 +8,15 @@ final class PublicController
     public function home()
     {
         $service = new VillaService();
-        $featured = array_slice($service->active(), 0, 6);
+        $active = $service->active();
+        $featured = array_slice($active, 0, 6);
+        $heroPhotos = [];
+        foreach ($active as $villa) {
+            if (!empty($villa['primary_image'])) {
+                $heroPhotos[$villa['primary_image']] = ['url'=>upload_url($villa['primary_image']), 'alt'=>$villa['name']];
+            }
+        }
+        $heroPhotos = array_values($heroPhotos);
         $categories = db()->all("SELECT c.*, COUNT(v.id) villa_count FROM categories c LEFT JOIN villa_categories vc ON vc.category_id=c.id LEFT JOIN villas v ON v.id=vc.villa_id AND v.status='active' GROUP BY c.id ORDER BY c.sort_order,c.name");
         $reviews = db()->all("SELECT r.*, v.name villa_name, v.slug villa_slug FROM reviews r JOIN villas v ON v.id=r.villa_id WHERE r.is_visible=1 AND r.deleted_at IS NULL AND v.status='active' ORDER BY r.created_at DESC LIMIT 6");
         $destinations = db()->all("SELECT * FROM destinations WHERE is_active=1 ORDER BY sort_order,name LIMIT 8");
@@ -18,7 +26,7 @@ final class PublicController
             'reviews'=>(int)db()->scalar("SELECT COUNT(*) FROM reviews WHERE is_visible=1 AND deleted_at IS NULL"),
             'destinations'=>(int)db()->scalar("SELECT COUNT(*) FROM destinations WHERE is_active=1"),
         ];
-        return view('public/home', compact('featured','categories','reviews','destinations','stats','siteContent'));
+        return view('public/home', compact('featured','categories','reviews','destinations','stats','siteContent','heroPhotos'));
     }
 
     public function catalog()

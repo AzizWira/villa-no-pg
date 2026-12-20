@@ -73,9 +73,10 @@ final class VillaService
         }
         if (!empty($filters['check_in']) && !empty($filters['check_out'])) {
             $pricing = new PricingService();
+            $quotes = $pricing->quotesForVillas(array_map('intval', array_column($villas, 'id')), $filters['check_in'], $filters['check_out']);
             $matches = [];
             foreach ($villas as $villa) {
-                $quote = $pricing->quote((int)$villa['id'], $filters['check_in'], $filters['check_out']);
+                $quote = $quotes[(int)$villa['id']];
                 if (!$quote['valid']) continue;
                 if (!empty($filters['budget'])) {
                     $budget = (float)$filters['budget'];

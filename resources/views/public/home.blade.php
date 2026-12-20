@@ -11,7 +11,10 @@
       <div class="action-group"><a class="btn btn-primary" href="<?= url('/villa') ?>">Jelajahi Semua Villa</a><button class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.25)" data-open-general-wa>Hubungi Admin</button></div>
     </div>
     <div class="hero-visual">
-      <div class="hero-image-wrap"><img data-n2k-image fetchpriority="high" decoding="async" src="<?= upload_url($featured[0]['primary_image']??null) ?>" alt="Villa N2K Kota Batu"></div>
+      <div class="hero-image-wrap" data-hero-carousel="<?= e(json_encode($heroPhotos, JSON_INVALID_UTF8_SUBSTITUTE)) ?>">
+        <img data-n2k-image fetchpriority="high" decoding="async" src="<?= e($heroPhotos[0]['url']??upload_url(null)) ?>" alt="<?= e($heroPhotos[0]['alt']??'Villa N2K Kota Batu') ?>">
+      </div>
+      @if(count($heroPhotos)>1)<button class="hero-carousel-control" type="button" data-hero-pause aria-label="Jeda slideshow" aria-pressed="false">Ⅱ</button>@endif
       <div class="hero-stat one"><strong><?= $stats['villas'] ?>+</strong><small>unit aktif terpusat</small></div>
       <div class="hero-stat two"><strong>14.00</strong><small>waktu check-in</small></div>
     </div>
