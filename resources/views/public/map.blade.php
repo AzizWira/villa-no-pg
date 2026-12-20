@@ -17,7 +17,7 @@
         <a class="map-list-card" href="<?= url('/villa/'.$villa['slug']) ?>" data-map-item="<?= e(strtolower($villa['name'])) ?>">
           <img src="<?= upload_url($villa['primary_image']??null) ?>" alt="<?= e($villa['name']) ?>">
           <div>
-            <h4><?= e($villa['name']) ?></h4>
+            <h4><?= e($villa['name']) ?></h4><?php if(str_starts_with($villa['primary_image']??'','villas/illustration/')): ?><small class="muted">Foto ilustrasi</small><?php endif; ?>
             <p><?= (int)$villa['capacity'] ?> tamu · <?= e($villa['nearest_destination']??'Kota Batu') ?></p>
             <span class="badge <?= e($villa['status']) ?>"><?= e($villa['status']==='review'?'Sementara Tidak Tersedia':'Tersedia') ?></span>
           </div>
@@ -56,7 +56,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     bounds.push([lat,lng]);
     const color=units.some(v=>v.status==='active')?'#f21f2d':'#b36b00';
     const names=units.map(v=>v.name).join(', ');
-    const popup=units.map(v=>`<div class="map-popup"><img src="${v.image_url}" alt=""><h4>${N2KEscape(v.name)}</h4><p>${v.capacity} tamu · ${N2KEscape(v.nearest_destination||'Kota Batu')}</p>${Number(v.location_verified)?'':'<p>Titik perkiraan, konfirmasi lokasi ke admin.</p>'}<a class="btn btn-primary btn-sm" href="${v.detail_url}">Lihat Detail</a></div>`).join('<hr>');
+    const popup=units.map(v=>`<div class="map-popup"><img src="${v.image_url}" alt=""><h4>${N2KEscape(v.name)}</h4>${v.image_url.includes('/villas/illustration/')?'<small>Foto ilustrasi</small>':''}<p>${v.capacity} tamu · ${N2KEscape(v.nearest_destination||'Kota Batu')}</p>${Number(v.location_verified)?'':'<p>Titik perkiraan, konfirmasi lokasi ke admin.</p>'}<a class="btn btn-primary btn-sm" href="${v.detail_url}">Lihat Detail</a></div>`).join('<hr>');
     L.marker([lat,lng],{icon:window.N2KMapPin(color,'villa'),title:names,alt:names}).addTo(map).bindPopup(popup,{maxHeight:320});
   });
 

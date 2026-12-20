@@ -127,6 +127,25 @@ final class PortalRegressionTest extends TestCase
         }
     }
 
+    public function test_listing_photo_seeder_preserves_manually_uploaded_primary(): void
+    {
+        DB::beginTransaction();
+        try {
+            $villa = DB::table('villas')->where('slug','villa-panorama-d34')->whereNull('deleted_at')->first();
+            $this->assertNotNull($villa);
+            $primary = DB::table('villa_media')->where('villa_id',$villa->id)->where('media_type','primary')->where('is_active',1)->first();
+            $this->assertNotNull($primary);
+            DB::table('villa_media')->where('id',$primary->id)->update(['path'=>'villas/manual-audit.jpg','source_url'=>null]);
+
+            (new \Database\Seeders\ListingVillaGallerySeeder())->run();
+
+            $this->assertSame('villas/manual-audit.jpg', DB::table('villa_media')->where('villa_id',$villa->id)->where('media_type','primary')->where('is_active',1)->value('path'));
+            $this->assertSame(1, DB::table('villa_media')->where('villa_id',$villa->id)->where('media_type','primary')->where('is_active',1)->count());
+        } finally {
+            DB::rollBack();
+        }
+    }
+
     public function test_reseeding_preserves_existing_credentials_and_counts(): void
     {
         DB::beginTransaction();

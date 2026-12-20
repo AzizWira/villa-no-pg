@@ -1,10 +1,12 @@
 @php
     $cardAvailable = ($villa['status'] ?? 'active') === 'active';
+    $illustrated = str_starts_with($villa['primary_image'] ?? '', 'villas/illustration/');
 @endphp
 
 <article class="villa-card {{ $cardAvailable ? '' : 'is-unavailable' }}" data-villa-card="{{ (int) $villa['id'] }}">
     <a class="villa-image" href="{{ url('/villa/' . $villa['slug']) }}">
-        <img loading="lazy" src="{{ upload_url($villa['primary_image'] ?? null) }}" alt="{{ $villa['name'] }}">
+        <img loading="lazy" src="{{ upload_url($villa['primary_image'] ?? null) }}" alt="{{ ($illustrated ? 'Foto ilustrasi - ' : '') . $villa['name'] }}">
+        @if($illustrated)<span class="label-photo-illustration">Foto ilustrasi</span>@endif
 
         @unless($cardAvailable)
             <span class="label label-unavailable">Sementara Tidak Tersedia</span>

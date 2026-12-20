@@ -60,7 +60,10 @@
     "path": "villas/listing/villa-j-two-by-n2k-3d0bf80a7c5c.webp",
     "alt_text": "Bangunan 2 VILLA J - TWO WITH PRIVATE POOL BY N2K.",
     "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-j---two-with-private-pool-by-n2k-9000007715168",
-    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/20093955-1b7099b145cf99ad0865c042c4617e41.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/20093955-1b7099b145cf99ad0865c042c4617e41.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "banner"
+    ]
   },
   {
     "slug": "villa-j-two-by-n2k",
@@ -74,7 +77,10 @@
     "path": "villas/listing/villa-bromo-a4-by-n2k-1f15fa1491d9.webp",
     "alt_text": "Bangunan VILLA BROMO A4 WITH PRIVATE POOL BY N2K",
     "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-bromo-a4-with-private-pool-by-n2k-9000000967022",
-    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/67812550-0879f655755fbe4c6855feee426640e2.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/67812550-0879f655755fbe4c6855feee426640e2.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "banner"
+    ]
   },
   {
     "slug": "villa-bromo-a4-by-n2k",
@@ -102,7 +108,10 @@
     "path": "villas/listing/villa-batu-indah-c8-by-n2k-19cc519eed66.webp",
     "alt_text": "Bangunan VILLA BATU INDAH C-8 WITH PRIVATE MINI POOL BY N2K",
     "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-batu-indah-c-8-with-private-mini-pool-by-n2k-9000003251539",
-    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/680006981-44bd8002e16554c8b74356793280c574.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/680006981-44bd8002e16554c8b74356793280c574.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "primary"
+    ]
   },
   {
     "slug": "villa-batu-indah-c8-by-n2k",
@@ -123,14 +132,20 @@
     "path": "villas/listing/villa-harmony-by-n2k-74036962bf92.webp",
     "alt_text": "Bangunan VILLA HARMONY WITH PRIVATE POOL BY N2K",
     "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-harmony-with-private-pool-by-n2k-9000005590489",
-    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/20085075-6654b6ae4c08a0912d54556dec8ebb61.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/20085075-6654b6ae4c08a0912d54556dec8ebb61.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "banner"
+    ]
   },
   {
     "slug": "villa-harmony-by-n2k",
     "path": "villas/listing/villa-harmony-by-n2k-ee17e105c19c.webp",
     "alt_text": "Kolam Renang 5 VILLA HARMONY WITH PRIVATE POOL BY N2K",
     "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-harmony-with-private-pool-by-n2k-9000005590489",
-    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/20085075-f223ede5696ebaf57df72644eed3dc12.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/20085075-f223ede5696ebaf57df72644eed3dc12.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "primary"
+    ]
   },
   {
     "slug": "villa-harmony-by-n2k",
@@ -151,14 +166,20 @@
     "path": "villas/listing/villa-tiara-batu-by-n2k-65a881d61a72.webp",
     "alt_text": "Bangunan Villa Tiara Batu by N2K",
     "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-tiara-batu-by-n2k-9000000745107",
-    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20036078-e5f76d402be42efc3eb3bde5683b6a54.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20036078-e5f76d402be42efc3eb3bde5683b6a54.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "primary"
+    ]
   },
   {
     "slug": "villa-tiara-batu-by-n2k",
     "path": "villas/listing/villa-tiara-batu-by-n2k-399faf8e8026.webp",
     "alt_text": "Lobi 2 Villa Tiara Batu by N2K",
     "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-tiara-batu-by-n2k-9000000745107",
-    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20036078-712863ffa4aaa2863657649f4dff8d5d.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20036078-712863ffa4aaa2863657649f4dff8d5d.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "banner"
+    ]
   },
   {
     "slug": "villa-tiara-batu-by-n2k",
@@ -172,7 +193,10 @@
     "path": "villas/listing/villa-alma-by-n2k-6b4eb8b48306.webp",
     "alt_text": "Bangunan VILLA ALMA WITH PRIVATE MINI POOL BY N2K",
     "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-alma-with-private-mini-pool-by-n2k-9000002456178",
-    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/680002072-c0637e8e24f344a344cf92df654dc5e7.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/680002072-c0637e8e24f344a344cf92df654dc5e7.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "primary"
+    ]
   },
   {
     "slug": "villa-alma-by-n2k",
@@ -207,7 +231,10 @@
     "path": "villas/listing/puri-bidadari-6-by-n2k-4e68e5d86c77.webp",
     "alt_text": "Kolam Renang PURI BIDADARI 6 WITH PRIVATE MINI POOL BY N2K",
     "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/puri-bidadari-6-with-private-mini-pool-by-n2k-9000000974695",
-    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20055194-e81fb7e747c2b74bef6889a2e6d61deb.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20055194-e81fb7e747c2b74bef6889a2e6d61deb.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "banner"
+    ]
   },
   {
     "slug": "puri-bidadari-6-by-n2k",
@@ -228,7 +255,10 @@
     "path": "villas/listing/villa-tio-by-n2k-087a6ce491d9.webp",
     "alt_text": "Bangunan VILLA TIO' WITH PRIVATE POOL BY N2K",
     "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-tio-with-private-pool-by-n2k-9000000984266",
-    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20056150-5b8e0775504519facf46a8c7dbb57602.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20056150-5b8e0775504519facf46a8c7dbb57602.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "banner"
+    ]
   },
   {
     "slug": "villa-tio-by-n2k",
@@ -249,7 +279,10 @@
     "path": "villas/listing/villa-tio-by-n2k-22f6272d80b1.webp",
     "alt_text": "Bangunan 2 VILLA TIO' WITH PRIVATE POOL BY N2K",
     "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-tio-with-private-pool-by-n2k-9000000984266",
-    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20056150-3fdbbdcf536e98b7bc51587854f25ff5.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20056150-3fdbbdcf536e98b7bc51587854f25ff5.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "primary"
+    ]
   },
   {
     "slug": "villa-tio-3-by-n2k",
@@ -263,7 +296,10 @@
     "path": "villas/listing/villa-tio-3-by-n2k-31714f0c7a42.webp",
     "alt_text": "Kolam Renang 4 Villa Tio' 3 with Private Pool By N2K",
     "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-tio-3-with-private-pool-by-n2k-9000002763046",
-    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/680005912-3d24e6203d9338e93dec13670085201b.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/680005912-3d24e6203d9338e93dec13670085201b.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "banner"
+    ]
   },
   {
     "slug": "villa-tio-3-by-n2k",
@@ -277,14 +313,20 @@
     "path": "villas/listing/villa-tio-3-by-n2k-e369b3f5bede.webp",
     "alt_text": "Bangunan 3 Villa Tio' 3 with Private Pool By N2K",
     "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-tio-3-with-private-pool-by-n2k-9000002763046",
-    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/680005912-652513aaa6c7cf09051804520f465022.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/680005912-652513aaa6c7cf09051804520f465022.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "primary"
+    ]
   },
   {
     "slug": "villa-emerald-a9-by-n2k",
     "path": "villas/listing/villa-emerald-a9-by-n2k-285fed2c68e1.webp",
     "alt_text": "Bangunan VILLA EMERALD A9 WITH PRIVATE POOL BY N2K",
     "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-emerald-a9-with-private-pool-by-n2k--9000007763777",
-    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/20094033-aa3257827db87d47ddab590e2aa28620.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/20094033-aa3257827db87d47ddab590e2aa28620.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "banner"
+    ]
   },
   {
     "slug": "villa-emerald-a9-by-n2k",
@@ -298,7 +340,10 @@
     "path": "villas/listing/villa-emerald-a9-by-n2k-04498210428b.webp",
     "alt_text": "Bangunan 2 VILLA EMERALD A9 WITH PRIVATE POOL BY N2K",
     "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-emerald-a9-with-private-pool-by-n2k--9000007763777",
-    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/680052715-e4f0d1e58f5b6d46de04d8dc8c934ea0.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/680052715-e4f0d1e58f5b6d46de04d8dc8c934ea0.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "primary"
+    ]
   },
   {
     "slug": "villa-emerald-a9-by-n2k",
@@ -319,7 +364,10 @@
     "path": "villas/listing/villa-ratimaya-b4-by-n2k-3f15ae41fa15.webp",
     "alt_text": "Lobi 3 Villa Ratimaya B4 by N2K",
     "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-ratimaya-b4-by-n2k-9000000122477",
-    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20023237-b1a258371b27a4f6560d6c83c6970136.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20023237-b1a258371b27a4f6560d6c83c6970136.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "banner"
+    ]
   },
   {
     "slug": "villa-ratimaya-b4-by-n2k",
@@ -354,7 +402,10 @@
     "path": "villas/listing/villa-emerald-f3-by-n2k-f605e8252450.webp",
     "alt_text": "Bangunan Villa Emerald F3 by N2K",
     "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-emerald-f3-by-n2k-9000000925708",
-    "image_url": "https://img.cnt.traveloka.com/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20044629-0918c6deda07bc346215e765271d0e65.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+    "image_url": "https://img.cnt.traveloka.com/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20044629-0918c6deda07bc346215e765271d0e65.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "primary"
+    ]
   },
   {
     "slug": "villa-emerald-f3-by-n2k",
@@ -382,7 +433,10 @@
     "path": "villas/listing/n2k-one-85149bdd7ae2.webp",
     "alt_text": "Lobby 5 N2K One With Private Pool",
     "source_url": "https://www.traveloka.com/en-au/hotel/indonesia/n2k-one-with-private-pool-9000001136913",
-    "image_url": "https://img.cnt.traveloka.com/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/67857350-a30e3bf9c8728872efc5c23d48d06fdb.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+    "image_url": "https://img.cnt.traveloka.com/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/67857350-a30e3bf9c8728872efc5c23d48d06fdb.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "banner"
+    ]
   },
   {
     "slug": "n2k-one",
@@ -410,14 +464,20 @@
     "path": "villas/listing/villa-kayana-c3-by-n2k-56ece6f83da6.webp",
     "alt_text": "Lobby 3 VILLA KAYANA C3 BY N2K",
     "source_url": "https://www.traveloka.com/en-id/hotel/indonesia/villa-kayana-c3-by-n2k-9000000309705",
-    "image_url": "https://img.cnt.traveloka.com/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/20026586-dabe3ce5e833ebdad83bc99e920cc362.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+    "image_url": "https://img.cnt.traveloka.com/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/20026586-dabe3ce5e833ebdad83bc99e920cc362.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "banner"
+    ]
   },
   {
     "slug": "villa-kayana-c3-by-n2k",
     "path": "villas/listing/villa-kayana-c3-by-n2k-62ee12de7e42.webp",
     "alt_text": "Exterior 2 VILLA KAYANA C3 BY N2K",
     "source_url": "https://www.traveloka.com/en-id/hotel/indonesia/villa-kayana-c3-by-n2k-9000000309705",
-    "image_url": "https://img.cnt.traveloka.com/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20026586-878593eaf39bd0fae0b4d09da94deabc.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+    "image_url": "https://img.cnt.traveloka.com/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20026586-878593eaf39bd0fae0b4d09da94deabc.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "primary"
+    ]
   },
   {
     "slug": "villa-emerald-b11-by-n2k",
@@ -460,5 +520,727 @@
     "alt_text": "Ruang makan Villa Valley A1 with Private Pool by N2K",
     "source_url": "https://www.traveloka.com/en-en/hotel/indonesia/villa-valley-a1-with-private-pool-by-n2k-3000020013873",
     "image_url": "https://ik.imagekit.io/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20013873-22810a667a911f531c403e8670926716.jpeg?_src=imagekit&tr=q-80,c-at_max,w-1200,h-900"
+  },
+  {
+    "slug": "villa-panorama-d34",
+    "path": "villas/listing/villa-panorama-d34-0b095c4dc415.webp",
+    "alt_text": "Bedroom 4, Villa Batu Panorama D34 by N2K, Malang",
+    "source_url": "https://www.tiket.com/id-id/homes/indonesia/villa-batu-panorama-d34-by-n2k-509001662991464289",
+    "image_url": "https://s-light.tiket.photos/t/01E25EBZS3W0FY9GTG6C42E1SE/t_htl-dskt/hotel/2023/08/23/d330b5cd-03ff-4092-b191-fd868b6c97fc-1692764614336-7324bc2ebe7d1d239eb514f46e30b883.jpg"
+  },
+  {
+    "slug": "villa-valley-a1-by-n2k",
+    "path": "villas/listing/villa-valley-a1-by-n2k-ff84edc04e24.webp",
+    "alt_text": "Exterior 2 Villa Valley A1 with Private Pool by N2K",
+    "source_url": "https://www.traveloka.com/en-en/hotel/indonesia/villa-valley-a1-with-private-pool-by-n2k-3000020013873",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20013873-04aa8e90a313bfc1756d115602430dd4.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "primary"
+    ]
+  },
+  {
+    "slug": "villa-valley-a1-by-n2k",
+    "path": "villas/listing/villa-valley-a1-by-n2k-aa7d620af650.webp",
+    "alt_text": "Swimming Pool 6 Villa Valley A1 with Private Pool by N2K",
+    "source_url": "https://www.traveloka.com/en-en/hotel/indonesia/villa-valley-a1-with-private-pool-by-n2k-3000020013873",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20013873-f5853703536b9fd473d2d6d393f0829a.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "banner"
+    ]
+  },
+  {
+    "slug": "villa-valley-a1-by-n2k",
+    "path": "villas/listing/villa-valley-a1-by-n2k-0c55a2db17c7.webp",
+    "alt_text": "Lobby 2 Villa Valley A1 with Private Pool by N2K",
+    "source_url": "https://www.traveloka.com/en-en/hotel/indonesia/villa-valley-a1-with-private-pool-by-n2k-3000020013873",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20013873-6df2d790af07525d54c6b9cba77464e6.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-valley-a1-by-n2k",
+    "path": "villas/listing/villa-valley-a1-by-n2k-d5881b91955b.webp",
+    "alt_text": "Bedroom Villa Valley A1 with Private Pool by N2K",
+    "source_url": "https://www.traveloka.com/en-en/hotel/indonesia/villa-valley-a1-with-private-pool-by-n2k-3000020013873",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20013873-1cddbbe672a05a84726fb42a3d8e9b49.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-j-two-by-n2k",
+    "path": "villas/listing/villa-j-two-by-n2k-7c1d93cefa60.webp",
+    "alt_text": "Bangunan 5 VILLA J - TWO WITH PRIVATE POOL BY N2K.",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-j---two-with-private-pool-by-n2k-9000007715168",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/20093955-eb14342ed59daf87204068fdceaa1856.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "primary"
+    ]
+  },
+  {
+    "slug": "villa-j-two-by-n2k",
+    "path": "villas/listing/villa-j-two-by-n2k-eded24505ee5.webp",
+    "alt_text": "Bangunan 6 VILLA J - TWO WITH PRIVATE POOL BY N2K.",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-j---two-with-private-pool-by-n2k-9000007715168",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/20093955-3dc75cdf9d934352547f9dd4501319fb.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-bromo-a4-by-n2k",
+    "path": "villas/listing/villa-bromo-a4-by-n2k-167704366c14.webp",
+    "alt_text": "Bangunan 5 VILLA BROMO A4 WITH PRIVATE POOL BY N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-bromo-a4-with-private-pool-by-n2k-9000000967022",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/67812550-81fff318ba0c2003bb4a8b60c22677f0.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "primary"
+    ]
+  },
+  {
+    "slug": "villa-bromo-a4-by-n2k",
+    "path": "villas/listing/villa-bromo-a4-by-n2k-2f99922a438d.webp",
+    "alt_text": "Bangunan 6 VILLA BROMO A4 WITH PRIVATE POOL BY N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-bromo-a4-with-private-pool-by-n2k-9000000967022",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/67812550-2bfd696f9827a7ec221722ec691627ee.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-bromo-a4-by-n2k",
+    "path": "villas/listing/villa-bromo-a4-by-n2k-0ca3176ccd55.webp",
+    "alt_text": "Bangunan 7 VILLA BROMO A4 WITH PRIVATE POOL BY N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-bromo-a4-with-private-pool-by-n2k-9000000967022",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/67812550-f1096f74ae12d25525f7c75b28d6dbd8.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-bromo-a4-by-n2k",
+    "path": "villas/listing/villa-bromo-a4-by-n2k-8d87c68e7272.webp",
+    "alt_text": "Lobi VILLA BROMO A4 WITH PRIVATE POOL BY N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-bromo-a4-with-private-pool-by-n2k-9000000967022",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/67812550-7f31c96dacfc06967c5039293e41a7cc.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-batu-indah-c8-by-n2k",
+    "path": "villas/listing/villa-batu-indah-c8-by-n2k-dbf2f27a1817.webp",
+    "alt_text": "Lobi 4 VILLA BATU INDAH C-8 WITH PRIVATE MINI POOL BY N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-batu-indah-c-8-with-private-mini-pool-by-n2k-9000003251539",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/680006981-8b4d689a57614707ad9f54fb363ecb7c.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-batu-indah-c8-by-n2k",
+    "path": "villas/listing/villa-batu-indah-c8-by-n2k-27d4fce0e163.webp",
+    "alt_text": "Lainnya 5 VILLA BATU INDAH C-8 WITH PRIVATE MINI POOL BY N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-batu-indah-c-8-with-private-mini-pool-by-n2k-9000003251539",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/680006981-1e10804e31aa142f74368ebd04c92f11.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-batu-indah-c8-by-n2k",
+    "path": "villas/listing/villa-batu-indah-c8-by-n2k-7cdc88817809.webp",
+    "alt_text": "Toilet Kamar 6 VILLA BATU INDAH C-8 WITH PRIVATE MINI POOL BY N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-batu-indah-c-8-with-private-mini-pool-by-n2k-9000003251539",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/680006981-1c89383afa4e4f69ae54cb88b8550a9c.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-batu-indah-c8-by-n2k",
+    "path": "villas/listing/villa-batu-indah-c8-by-n2k-1242c0ea59b3.webp",
+    "alt_text": "Lainnya 7 VILLA BATU INDAH C-8 WITH PRIVATE MINI POOL BY N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-batu-indah-c-8-with-private-mini-pool-by-n2k-9000003251539",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/680006981-a4afebc1e644e4147d4f3bb58aeed927.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "banner"
+    ]
+  },
+  {
+    "slug": "villa-harmony-by-n2k",
+    "path": "villas/listing/villa-harmony-by-n2k-b5807f81f04b.webp",
+    "alt_text": "Bangunan 4 VILLA HARMONY WITH PRIVATE POOL BY N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-harmony-with-private-pool-by-n2k-9000005590489",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/20085075-e48cf636347f3f2c7c7ab8ae18601f57.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-harmony-by-n2k",
+    "path": "villas/listing/villa-harmony-by-n2k-5f4c5753f986.webp",
+    "alt_text": "Bangunan 6 VILLA HARMONY WITH PRIVATE POOL BY N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-harmony-with-private-pool-by-n2k-9000005590489",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/20085075-4fdaf29e3f63be76510d561356a9c760.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-harmony-by-n2k",
+    "path": "villas/listing/villa-harmony-by-n2k-475874213261.webp",
+    "alt_text": "Lobi 2 VILLA HARMONY WITH PRIVATE POOL BY N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-harmony-with-private-pool-by-n2k-9000005590489",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/20085075-9c36b82ae6306c2452dcf282eaa733cf.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-tiara-batu-by-n2k",
+    "path": "villas/listing/villa-tiara-batu-by-n2k-cff12c1843b9.webp",
+    "alt_text": "Lobi 3 Villa Tiara Batu by N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-tiara-batu-by-n2k-9000000745107",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20036078-6ebc5c2a4fbf64bd8a3647d20bc86686.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-tiara-batu-by-n2k",
+    "path": "villas/listing/villa-tiara-batu-by-n2k-8eb9c387ae5d.webp",
+    "alt_text": "Bangunan 6 Villa Tiara Batu by N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-tiara-batu-by-n2k-9000000745107",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20036078-7ab2e8d5decd9637d865371eb7f66687.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-tiara-batu-by-n2k",
+    "path": "villas/listing/villa-tiara-batu-by-n2k-447f492f2f3a.webp",
+    "alt_text": "Lobi 7 Villa Tiara Batu by N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-tiara-batu-by-n2k-9000000745107",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20036078-0378f59f04ffb42e15e91afedd1dcfcb.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-alma-by-n2k",
+    "path": "villas/listing/villa-alma-by-n2k-ee1dd169a2a3.webp",
+    "alt_text": "Toilet Kamar 5 VILLA ALMA WITH PRIVATE MINI POOL BY N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-alma-with-private-mini-pool-by-n2k-9000002456178",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/680002072-b1053439d7a2f27aec3a34554b222342.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-alma-by-n2k",
+    "path": "villas/listing/villa-alma-by-n2k-983aec7f8317.webp",
+    "alt_text": "Lainnya 6 VILLA ALMA WITH PRIVATE MINI POOL BY N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-alma-with-private-mini-pool-by-n2k-9000002456178",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/680002072-5b23624b684a496bcff8eddeb4e878af.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "banner"
+    ]
+  },
+  {
+    "slug": "villa-alma-by-n2k",
+    "path": "villas/listing/villa-alma-by-n2k-c034d5078a7d.webp",
+    "alt_text": "Lainnya 7 VILLA ALMA WITH PRIVATE MINI POOL BY N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-alma-with-private-mini-pool-by-n2k-9000002456178",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/680002072-3cd381b9663e0f3ca30bae5010dafe91.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "puri-bidadari-6-by-n2k",
+    "path": "villas/listing/puri-bidadari-6-by-n2k-51284922abf1.webp",
+    "alt_text": "Bangunan 3 PURI BIDADARI 6 WITH PRIVATE MINI POOL BY N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/puri-bidadari-6-with-private-mini-pool-by-n2k-9000000974695",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/67821213-f5680b130d22d02c10de7f94330c6512.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "puri-bidadari-6-by-n2k",
+    "path": "villas/listing/puri-bidadari-6-by-n2k-ad38fc77f373.webp",
+    "alt_text": "Lobi PURI BIDADARI 6 WITH PRIVATE MINI POOL BY N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/puri-bidadari-6-with-private-mini-pool-by-n2k-9000000974695",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/67821213-381acd4ca7095ca7af5b5520e98905d3.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "puri-bidadari-6-by-n2k",
+    "path": "villas/listing/puri-bidadari-6-by-n2k-2e5931ee7f9c.webp",
+    "alt_text": "Lobi 2 PURI BIDADARI 6 WITH PRIVATE MINI POOL BY N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/puri-bidadari-6-with-private-mini-pool-by-n2k-9000000974695",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/67821213-d6727e936070d0b55ea2df70db8e5dfb.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "primary"
+    ]
+  },
+  {
+    "slug": "villa-tio-by-n2k",
+    "path": "villas/listing/villa-tio-by-n2k-91b0b3227113.webp",
+    "alt_text": "Bangunan 3 VILLA TIO' WITH PRIVATE POOL BY N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-tio-with-private-pool-by-n2k-9000000984266",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/20056150-8f7e349e8840755f36cafa14669d4fd0.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-tio-by-n2k",
+    "path": "villas/listing/villa-tio-by-n2k-e8a4ed7f95f0.webp",
+    "alt_text": "Bar, Kafe, dan Lounge 6 VILLA TIO' WITH PRIVATE POOL BY N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-tio-with-private-pool-by-n2k-9000000984266",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20056150-5cae0c0b91bb6bf14fc8dd3d1ee3c782.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-tio-by-n2k",
+    "path": "villas/listing/villa-tio-by-n2k-2dda5eb9fa72.webp",
+    "alt_text": "Kamar Tidur 7 VILLA TIO' WITH PRIVATE POOL BY N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-tio-with-private-pool-by-n2k-9000000984266",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20056150-c643ea2c95abf124ead2beea339f3db4.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-tio-by-n2k",
+    "path": "villas/listing/villa-tio-by-n2k-f76b4fa13480.webp",
+    "alt_text": "Lobi 2 VILLA TIO' WITH PRIVATE POOL BY N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-tio-with-private-pool-by-n2k-9000000984266",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/20056150-f1db18a14a1f1fcbec9301d06fc3cac6.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-tio-3-by-n2k",
+    "path": "villas/listing/villa-tio-3-by-n2k-a6b5032394ba.webp",
+    "alt_text": "Lainnya 5 Villa Tio' 3 with Private Pool By N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-tio-3-with-private-pool-by-n2k-9000002763046",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/680005912-89ee65e12e700f9b4f7613dcfdb43f61.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-tio-3-by-n2k",
+    "path": "villas/listing/villa-tio-3-by-n2k-a051d47c82d0.webp",
+    "alt_text": "Bar, Kafe, dan Lounge 6 Villa Tio' 3 with Private Pool By N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-tio-3-with-private-pool-by-n2k-9000002763046",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/680005912-0ae50524db35981205f4a79792be71b6.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-tio-3-by-n2k",
+    "path": "villas/listing/villa-tio-3-by-n2k-f094ecca891c.webp",
+    "alt_text": "Lainnya 7 Villa Tio' 3 with Private Pool By N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-tio-3-with-private-pool-by-n2k-9000002763046",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/680005912-8bc323560142af9f912842fdb1f00f62.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-tio-3-by-n2k",
+    "path": "villas/listing/villa-tio-3-by-n2k-af030e6ac3b7.webp",
+    "alt_text": "Kamar Tidur Villa Tio' 3 with Private Pool By N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-tio-3-with-private-pool-by-n2k-9000002763046",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/680005912-0148d81286806de29125d68c3a6369ef.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-emerald-a9-by-n2k",
+    "path": "villas/listing/villa-emerald-a9-by-n2k-854a07c9748f.webp",
+    "alt_text": "Kamar Tidur 6 VILLA EMERALD A9 WITH PRIVATE POOL BY N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-emerald-a9-with-private-pool-by-n2k--9000007763777",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/20094033-0cac4ced4552073dd7af431a06bb6fed.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-emerald-a9-by-n2k",
+    "path": "villas/listing/villa-emerald-a9-by-n2k-fb5ccb385563.webp",
+    "alt_text": "Kamar Tidur 7 VILLA EMERALD A9 WITH PRIVATE POOL BY N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-emerald-a9-with-private-pool-by-n2k--9000007763777",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/20094033-46b266307e0ba7caf92e33bb6217202b.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-emerald-a9-by-n2k",
+    "path": "villas/listing/villa-emerald-a9-by-n2k-e1a8e72b4e9d.webp",
+    "alt_text": "Lobi VILLA EMERALD A9 WITH PRIVATE POOL BY N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-emerald-a9-with-private-pool-by-n2k--9000007763777",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/20094033-98fc35a1c4e3d38392cbe0e8a9304167.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-emerald-a9-by-n2k",
+    "path": "villas/listing/villa-emerald-a9-by-n2k-191fadc1882f.webp",
+    "alt_text": "Lobi 2 VILLA EMERALD A9 WITH PRIVATE POOL BY N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-emerald-a9-with-private-pool-by-n2k--9000007763777",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/20094033-2412ab2b8ba51319cee73cced3d6ef37.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-ratimaya-b4-by-n2k",
+    "path": "villas/listing/villa-ratimaya-b4-by-n2k-a975df769498.webp",
+    "alt_text": "Bangunan Villa Ratimaya B4 by N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-ratimaya-b4-by-n2k-9000000122477",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/20023237-515f5e2cc2d3e1a0ede88ed391fffde2.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "primary"
+    ]
+  },
+  {
+    "slug": "villa-ratimaya-b4-by-n2k",
+    "path": "villas/listing/villa-ratimaya-b4-by-n2k-5cec214b6d53.webp",
+    "alt_text": "Bar, Kafe, dan Lounge 5 Villa Ratimaya B4 by N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-ratimaya-b4-by-n2k-9000000122477",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20023237-e22bf19b9c87bd5b96a902ba5de5e8a6.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-ratimaya-b4-by-n2k",
+    "path": "villas/listing/villa-ratimaya-b4-by-n2k-e9d43faedd6a.webp",
+    "alt_text": "Kamar Tidur 6 Villa Ratimaya B4 by N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-ratimaya-b4-by-n2k-9000000122477",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20023237-e71ab5320d29d26ce997377c1ce015ca.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-ratimaya-b4-by-n2k",
+    "path": "villas/listing/villa-ratimaya-b4-by-n2k-64e106e80349.webp",
+    "alt_text": "Kamar Tidur 7 Villa Ratimaya B4 by N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-ratimaya-b4-by-n2k-9000000122477",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20023237-0ca7ab1fdcd253bccbaf918345b7a759.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-ratimaya-b4-by-n2k",
+    "path": "villas/listing/villa-ratimaya-b4-by-n2k-786fe19d9688.webp",
+    "alt_text": "Pusat Kebugaran Villa Ratimaya B4 by N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-ratimaya-b4-by-n2k-9000000122477",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/20023237-ac26e35e521aef3c7c940bc809095e5d.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-emerald-g7-by-n2k",
+    "path": "villas/listing/villa-emerald-g7-by-n2k-47f4743022b1.webp",
+    "alt_text": "Bangunan Villa Emerald G7 by N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-emerald-g7-by-n2k-3000020013082",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20013082-973efdb23dcea7716b3edaadb386cdad.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "primary"
+    ]
+  },
+  {
+    "slug": "villa-emerald-g7-by-n2k",
+    "path": "villas/listing/villa-emerald-g7-by-n2k-50378086452c.webp",
+    "alt_text": "Kamar Tidur 5 Villa Emerald G7 by N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-emerald-g7-by-n2k-3000020013082",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20013082-af9f0cd25a30b803729f2cd583650f4c.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-emerald-g7-by-n2k",
+    "path": "villas/listing/villa-emerald-g7-by-n2k-418cc08dfffb.webp",
+    "alt_text": "Ruang untuk Umum 6 Villa Emerald G7 by N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-emerald-g7-by-n2k-3000020013082",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20013082-7cdf6fb965b26f063bdc80d01788d95a.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "banner"
+    ]
+  },
+  {
+    "slug": "villa-emerald-g7-by-n2k",
+    "path": "villas/listing/villa-emerald-g7-by-n2k-d9a60cba19d7.webp",
+    "alt_text": "Ruang untuk Umum 7 Villa Emerald G7 by N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-emerald-g7-by-n2k-3000020013082",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20013082-8a6ac20103a9787943a459883d78187b.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-emerald-f3-by-n2k",
+    "path": "villas/listing/villa-emerald-f3-by-n2k-9ff2b4edbf3b.webp",
+    "alt_text": "Lainnya 3 Villa Emerald F3 by N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-emerald-f3-by-n2k-9000000925708",
+    "image_url": "https://img.cnt.traveloka.com/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20044629-b499dd742e361ff115a6a4db265992e0.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-emerald-f3-by-n2k",
+    "path": "villas/listing/villa-emerald-f3-by-n2k-3ae029a37a9d.webp",
+    "alt_text": "Lainnya 6 Villa Emerald F3 by N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-emerald-f3-by-n2k-9000000925708",
+    "image_url": "https://img.cnt.traveloka.com/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20044629-c8662646f6a9a87608134aa6857da72f.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "banner"
+    ]
+  },
+  {
+    "slug": "villa-emerald-f3-by-n2k",
+    "path": "villas/listing/villa-emerald-f3-by-n2k-a29cb070e0b6.webp",
+    "alt_text": "Lobi 7 Villa Emerald F3 by N2K",
+    "source_url": "https://www.traveloka.com/id-id/hotel/indonesia/villa-emerald-f3-by-n2k-9000000925708",
+    "image_url": "https://img.cnt.traveloka.com/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20044629-e4447af293a5dda7bdef444fae261356.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "n2k-one",
+    "path": "villas/listing/n2k-one-63c5d84c3ae1.webp",
+    "alt_text": "Exterior N2K One With Private Pool",
+    "source_url": "https://www.traveloka.com/en-au/hotel/indonesia/n2k-one-with-private-pool-9000001136913",
+    "image_url": "https://img.cnt.traveloka.com/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/67857350-e9ebf38637f15c3dcd7fde29ce36dbe2.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "primary"
+    ]
+  },
+  {
+    "slug": "n2k-one",
+    "path": "villas/listing/n2k-one-8553a8a1701d.webp",
+    "alt_text": "Exterior 4 N2K One With Private Pool",
+    "source_url": "https://www.traveloka.com/en-au/hotel/indonesia/n2k-one-with-private-pool-9000001136913",
+    "image_url": "https://img.cnt.traveloka.com/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/67857350-15025ce9c95e0cf9d210f7c7b87fb516.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "n2k-one",
+    "path": "villas/listing/n2k-one-799a9e6bc224.webp",
+    "alt_text": "Bedroom 7 N2K One With Private Pool",
+    "source_url": "https://www.traveloka.com/en-au/hotel/indonesia/n2k-one-with-private-pool-9000001136913",
+    "image_url": "https://img.cnt.traveloka.com/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/67857350-4647bb954772cc797b6579486d800506.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "n2k-one",
+    "path": "villas/listing/n2k-one-8e76a7004085.webp",
+    "alt_text": "Lobby 2 N2K One With Private Pool",
+    "source_url": "https://www.traveloka.com/en-au/hotel/indonesia/n2k-one-with-private-pool-9000001136913",
+    "image_url": "https://img.cnt.traveloka.com/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/67857350-7c732ef26a392cd3a1a9857a41d4a4e7.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-kayana-c3-by-n2k",
+    "path": "villas/listing/villa-kayana-c3-by-n2k-334c7f31dcd5.webp",
+    "alt_text": "Others 4 VILLA KAYANA C3 BY N2K",
+    "source_url": "https://www.traveloka.com/en-id/hotel/indonesia/villa-kayana-c3-by-n2k-9000000309705",
+    "image_url": "https://img.cnt.traveloka.com/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/20026586-7d1c892bda54773ec9a26fbcba4ec524.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-kayana-c3-by-n2k",
+    "path": "villas/listing/villa-kayana-c3-by-n2k-0e403a314f58.webp",
+    "alt_text": "Lobby 5 VILLA KAYANA C3 BY N2K",
+    "source_url": "https://www.traveloka.com/en-id/hotel/indonesia/villa-kayana-c3-by-n2k-9000000309705",
+    "image_url": "https://img.cnt.traveloka.com/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/20026586-90801a6af88825d26221a4acccb9c11b.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-kayana-c3-by-n2k",
+    "path": "villas/listing/villa-kayana-c3-by-n2k-f165af8165c5.webp",
+    "alt_text": "Bedroom 7 VILLA KAYANA C3 BY N2K",
+    "source_url": "https://www.traveloka.com/en-id/hotel/indonesia/villa-kayana-c3-by-n2k-9000000309705",
+    "image_url": "https://img.cnt.traveloka.com/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/20026586-dfbee0155ec8e0c7f9379c218d1bdcb2.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-emerald-b11-by-n2k",
+    "path": "villas/listing/villa-emerald-b11-by-n2k-44bae79fad50.webp",
+    "alt_text": "Exterior 3 Villa Emerald B11 by N2K",
+    "source_url": "https://www.traveloka.com/en-id/hotel/indonesia/villa-emerald-b11-by-n2k-9000000928059",
+    "image_url": "https://img.cnt.traveloka.com/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20045985-b5b4f3ea0b5f7e5628257839a8fb6403.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "primary"
+    ]
+  },
+  {
+    "slug": "villa-emerald-b11-by-n2k",
+    "path": "villas/listing/villa-emerald-b11-by-n2k-ed9189264c6b.webp",
+    "alt_text": "Others 5 Villa Emerald B11 by N2K",
+    "source_url": "https://www.traveloka.com/en-id/hotel/indonesia/villa-emerald-b11-by-n2k-9000000928059",
+    "image_url": "https://img.cnt.traveloka.com/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20045985-f2be80e63543a09a00544957dbf2102c.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-emerald-b11-by-n2k",
+    "path": "villas/listing/villa-emerald-b11-by-n2k-7e32e3d34c52.webp",
+    "alt_text": "Others 6 Villa Emerald B11 by N2K",
+    "source_url": "https://www.traveloka.com/en-id/hotel/indonesia/villa-emerald-b11-by-n2k-9000000928059",
+    "image_url": "https://img.cnt.traveloka.com/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20045985-47d97e9bd1ce6223124f43ff368ce7f5.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-emerald-b11-by-n2k",
+    "path": "villas/listing/villa-emerald-b11-by-n2k-cdd79cabd319.webp",
+    "alt_text": "Bar, Cafe and Lounge 7 Villa Emerald B11 by N2K",
+    "source_url": "https://www.traveloka.com/en-id/hotel/indonesia/villa-emerald-b11-by-n2k-9000000928059",
+    "image_url": "https://img.cnt.traveloka.com/tvlk/apr-asset/Ixf4aptF5N2Qdfmh4fGGYhTN274kJXuNMkUAzpL5HuD9jzSxIGG5kZNhhHY-p7nw/hotel/asset/67803202-e93cada6ff06e99095e8837736b7a533.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "banner"
+    ]
+  },
+  {
+    "slug": "villa-emerald-b11-by-n2k",
+    "path": "villas/listing/villa-emerald-b11-by-n2k-100e480d5c18.webp",
+    "alt_text": "Bedroom Villa Emerald B11 by N2K",
+    "source_url": "https://www.traveloka.com/en-id/hotel/indonesia/villa-emerald-b11-by-n2k-9000000928059",
+    "image_url": "https://img.cnt.traveloka.com/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20045985-b14f71fb6ef51a1eaa8e02ad6f282ed3.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-panorama-d34",
+    "path": "villas/listing/villa-panorama-d34-3f19dc22f9b2.webp",
+    "alt_text": "Lobby Villa Batu Panorama D34 by N2K",
+    "source_url": "https://www.traveloka.com/en-sg/hotel/indonesia/villa-batu-panorama-d34-by-n2k-3000020016088",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20016088-6fdaa9f7d63bb98a4a72039ed7e34b5d.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-panorama-d34",
+    "path": "villas/listing/villa-panorama-d34-787165887cb5.webp",
+    "alt_text": "Lobby 2 Villa Batu Panorama D34 by N2K",
+    "source_url": "https://www.traveloka.com/en-sg/hotel/indonesia/villa-batu-panorama-d34-by-n2k-3000020016088",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20016088-5e61229112a0b704bb6500e3399dd2bc.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900"
+  },
+  {
+    "slug": "villa-panorama-d34",
+    "path": "villas/listing/villa-panorama-d34-14c49c7484d6.webp",
+    "alt_text": "Common Space Villa Batu Panorama D34 by N2K",
+    "source_url": "https://www.traveloka.com/en-sg/hotel/indonesia/villa-batu-panorama-d34-by-n2k-3000020016088",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20016088-f391cce8d110e43520dc1184f60e3b39.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "banner"
+    ]
+  },
+  {
+    "slug": "villa-panorama-d34",
+    "path": "villas/listing/villa-panorama-d34-7713c0b06779.webp",
+    "alt_text": "Exterior Villa Batu Panorama D34 by N2K",
+    "source_url": "https://www.traveloka.com/en-sg/hotel/indonesia/villa-batu-panorama-d34-by-n2k-3000020016088",
+    "image_url": "https://ik.imagekit.io/tvlk/apr-asset/dgXfoyh24ryQLRcGq00cIdKHRmotrWLNlvG-TxlcLxGkiDwaUSggleJNPRgIHCX6/hotel/asset/20016088-194cc450dc73b868a3acd529995ab10d.jpeg?_src=imagekit&tr=q-80%2Cc-at_max%2Cw-1200%2Ch-900",
+    "roles": [
+      "primary"
+    ]
+  },
+  {
+    "slug": "villa-panorama-d35",
+    "path": "villas/illustration/villa-panorama-d35-30242715-e4332ebb.jpg",
+    "alt_text": "Foto ilustrasi - eksterior",
+    "source_url": "https://www.pexels.com/photo/modern-tropical-house-with-lush-greenery-30242715/",
+    "image_url": "https://images.pexels.com/photos/30242715/pexels-photo-30242715.jpeg?auto=compress&cs=tinysrgb&w=1280",
+    "roles": [
+      "primary"
+    ]
+  },
+  {
+    "slug": "villa-panorama-d35",
+    "path": "villas/illustration/villa-panorama-d35-13914273-71ab55df.jpg",
+    "alt_text": "Foto ilustrasi - area luar",
+    "source_url": "https://www.pexels.com/photo/a-beautiful-house-with-swimming-pool-13914273/",
+    "image_url": "https://images.pexels.com/photos/13914273/pexels-photo-13914273.jpeg?auto=compress&cs=tinysrgb&w=1280",
+    "roles": [
+      "banner"
+    ]
+  },
+  {
+    "slug": "villa-panorama-d35",
+    "path": "villas/illustration/villa-panorama-d35-6510419-d0ef1367.jpg",
+    "alt_text": "Foto ilustrasi - kamar tidur",
+    "source_url": "https://www.pexels.com/photo/minimalist-interior-of-cozy-bedroom-in-daylight-6510419/",
+    "image_url": "https://images.pexels.com/photos/6510419/pexels-photo-6510419.jpeg?auto=compress&cs=tinysrgb&w=1280"
+  },
+  {
+    "slug": "villa-panorama-d35",
+    "path": "villas/illustration/villa-panorama-d35-30890918-6bcff2dc.jpg",
+    "alt_text": "Foto ilustrasi - ruang keluarga",
+    "source_url": "https://www.pexels.com/photo/cozy-modern-living-room-with-natural-light-30890918/",
+    "image_url": "https://images.pexels.com/photos/30890918/pexels-photo-30890918.jpeg?auto=compress&cs=tinysrgb&w=1280"
+  },
+  {
+    "slug": "villa-panorama-d35",
+    "path": "villas/illustration/villa-panorama-d35-30871307-6ce4bafe.jpg",
+    "alt_text": "Foto ilustrasi - dapur dan ruang makan",
+    "source_url": "https://www.pexels.com/photo/modern-minimalist-kitchen-dining-interior-30871307/",
+    "image_url": "https://images.pexels.com/photos/30871307/pexels-photo-30871307.jpeg?auto=compress&cs=tinysrgb&w=1280"
+  },
+  {
+    "slug": "villa-n2k-arjuna",
+    "path": "villas/illustration/villa-n2k-arjuna-34277704-47f5267d.jpg",
+    "alt_text": "Foto ilustrasi - eksterior",
+    "source_url": "https://www.pexels.com/photo/modern-tropical-house-with-minimalist-design-34277704/",
+    "image_url": "https://images.pexels.com/photos/34277704/pexels-photo-34277704.jpeg?auto=compress&cs=tinysrgb&w=1280",
+    "roles": [
+      "primary"
+    ]
+  },
+  {
+    "slug": "villa-n2k-arjuna",
+    "path": "villas/illustration/villa-n2k-arjuna-35361402-e2d9a241.jpg",
+    "alt_text": "Foto ilustrasi - area luar",
+    "source_url": "https://www.pexels.com/photo/modern-tropical-home-exterior-with-palm-trees-35361402/",
+    "image_url": "https://images.pexels.com/photos/35361402/pexels-photo-35361402.jpeg?auto=compress&cs=tinysrgb&w=1280",
+    "roles": [
+      "banner"
+    ]
+  },
+  {
+    "slug": "villa-n2k-arjuna",
+    "path": "villas/illustration/villa-n2k-arjuna-5824491-846ea95c.jpg",
+    "alt_text": "Foto ilustrasi - kamar tidur",
+    "source_url": "https://www.pexels.com/photo/cozy-bed-in-light-brick-bedroom-5824491/",
+    "image_url": "https://images.pexels.com/photos/5824491/pexels-photo-5824491.jpeg?auto=compress&cs=tinysrgb&w=1280"
+  },
+  {
+    "slug": "villa-n2k-arjuna",
+    "path": "villas/illustration/villa-n2k-arjuna-10834300-00c271b9.jpg",
+    "alt_text": "Foto ilustrasi - ruang keluarga",
+    "source_url": "https://www.pexels.com/photo/sofa-in-the-living-room-10834300/",
+    "image_url": "https://images.pexels.com/photos/10834300/pexels-photo-10834300.jpeg?auto=compress&cs=tinysrgb&w=1280"
+  },
+  {
+    "slug": "villa-n2k-arjuna",
+    "path": "villas/illustration/villa-n2k-arjuna-7060818-81a44020.jpg",
+    "alt_text": "Foto ilustrasi - dapur dan ruang makan",
+    "source_url": "https://www.pexels.com/photo/interior-of-modern-dining-room-and-kitchen-7060818/",
+    "image_url": "https://images.pexels.com/photos/7060818/pexels-photo-7060818.jpeg?auto=compress&cs=tinysrgb&w=1280"
+  },
+  {
+    "slug": "villa-n2k-pinus",
+    "path": "villas/illustration/villa-n2k-pinus-6130042-0fb5196d.jpg",
+    "alt_text": "Foto ilustrasi - eksterior",
+    "source_url": "https://www.pexels.com/photo/modern-cottage-in-tropical-countryside-6130042/",
+    "image_url": "https://images.pexels.com/photos/6130042/pexels-photo-6130042.jpeg?auto=compress&cs=tinysrgb&w=1280",
+    "roles": [
+      "primary"
+    ]
+  },
+  {
+    "slug": "villa-n2k-pinus",
+    "path": "villas/illustration/villa-n2k-pinus-34569497-72461c21.jpg",
+    "alt_text": "Foto ilustrasi - area luar",
+    "source_url": "https://www.pexels.com/photo/modern-tropical-house-with-large-driveway-34569497/",
+    "image_url": "https://images.pexels.com/photos/34569497/pexels-photo-34569497.jpeg?auto=compress&cs=tinysrgb&w=1280"
+  },
+  {
+    "slug": "villa-n2k-pinus",
+    "path": "villas/illustration/villa-n2k-pinus-5825712-70c0be68.jpg",
+    "alt_text": "Foto ilustrasi - kamar tidur",
+    "source_url": "https://www.pexels.com/photo/cozy-bedroom-interior-on-sunny-morning-5825712/",
+    "image_url": "https://images.pexels.com/photos/5825712/pexels-photo-5825712.jpeg?auto=compress&cs=tinysrgb&w=1280"
+  },
+  {
+    "slug": "villa-n2k-pinus",
+    "path": "villas/illustration/villa-n2k-pinus-20666870-6b336e72.jpg",
+    "alt_text": "Foto ilustrasi - ruang keluarga",
+    "source_url": "https://www.pexels.com/photo/a-sofa-in-a-living-room-20666870/",
+    "image_url": "https://images.pexels.com/photos/20666870/pexels-photo-20666870.jpeg?auto=compress&cs=tinysrgb&w=1280"
+  },
+  {
+    "slug": "villa-n2k-pinus",
+    "path": "villas/illustration/villa-n2k-pinus-13201432-435a7363.jpg",
+    "alt_text": "Foto ilustrasi - dapur dan ruang makan",
+    "source_url": "https://www.pexels.com/photo/modern-kitchen-interior-13201432/",
+    "image_url": "https://images.pexels.com/photos/13201432/pexels-photo-13201432.jpeg?auto=compress&cs=tinysrgb&w=1280",
+    "roles": [
+      "banner"
+    ]
+  },
+  {
+    "slug": "villa-n2k-emerald",
+    "path": "villas/illustration/villa-n2k-emerald-28586235-ad6c58df.jpg",
+    "alt_text": "Foto ilustrasi - eksterior",
+    "source_url": "https://www.pexels.com/photo/modern-stone-villa-with-lush-tropical-garden-28586235/",
+    "image_url": "https://images.pexels.com/photos/28586235/pexels-photo-28586235.jpeg?auto=compress&cs=tinysrgb&w=1280",
+    "roles": [
+      "primary"
+    ]
+  },
+  {
+    "slug": "villa-n2k-emerald",
+    "path": "villas/illustration/villa-n2k-emerald-31387341-c22082bc.jpg",
+    "alt_text": "Foto ilustrasi - area luar",
+    "source_url": "https://www.pexels.com/photo/modern-tropical-villa-with-pool-and-palm-trees-31387341/",
+    "image_url": "https://images.pexels.com/photos/31387341/pexels-photo-31387341.jpeg?auto=compress&cs=tinysrgb&w=1280"
+  },
+  {
+    "slug": "villa-n2k-emerald",
+    "path": "villas/illustration/villa-n2k-emerald-6585602-20a53f98.jpg",
+    "alt_text": "Foto ilustrasi - kamar tidur",
+    "source_url": "https://www.pexels.com/photo/cozy-bedroom-with-comfortable-bed-and-wooden-furniture-6585602/",
+    "image_url": "https://images.pexels.com/photos/6585602/pexels-photo-6585602.jpeg?auto=compress&cs=tinysrgb&w=1280",
+    "roles": [
+      "banner"
+    ]
+  },
+  {
+    "slug": "villa-n2k-emerald",
+    "path": "villas/illustration/villa-n2k-emerald-19857240-b74f927b.jpg",
+    "alt_text": "Foto ilustrasi - ruang keluarga",
+    "source_url": "https://www.pexels.com/photo/modern-kitchen-and-dining-room-19857240/",
+    "image_url": "https://images.pexels.com/photos/19857240/pexels-photo-19857240.jpeg?auto=compress&cs=tinysrgb&w=1280"
+  },
+  {
+    "slug": "villa-n2k-emerald",
+    "path": "villas/illustration/villa-n2k-emerald-33753406-1cf67dda.jpg",
+    "alt_text": "Foto ilustrasi - dapur dan ruang makan",
+    "source_url": "https://www.pexels.com/photo/modern-kitchen-interior-with-wooden-dining-table-33753406/",
+    "image_url": "https://images.pexels.com/photos/33753406/pexels-photo-33753406.jpeg?auto=compress&cs=tinysrgb&w=1280"
+  },
+  {
+    "slug": "villa-n2k-garden",
+    "path": "villas/illustration/villa-n2k-garden-19977288-d0c85a07.jpg",
+    "alt_text": "Foto ilustrasi - eksterior",
+    "source_url": "https://www.pexels.com/photo/villa-house-with-garden-19977288/",
+    "image_url": "https://images.pexels.com/photos/19977288/pexels-photo-19977288.jpeg?auto=compress&cs=tinysrgb&w=1280",
+    "roles": [
+      "primary"
+    ]
+  },
+  {
+    "slug": "villa-n2k-garden",
+    "path": "villas/illustration/villa-n2k-garden-20297248-2221ddf7.jpg",
+    "alt_text": "Foto ilustrasi - area luar",
+    "source_url": "https://www.pexels.com/photo/pool-in-house-garden-20297248/",
+    "image_url": "https://images.pexels.com/photos/20297248/pexels-photo-20297248.jpeg?auto=compress&cs=tinysrgb&w=1280"
+  },
+  {
+    "slug": "villa-n2k-garden",
+    "path": "villas/illustration/villa-n2k-garden-6284232-6c48d311.jpg",
+    "alt_text": "Foto ilustrasi - kamar tidur",
+    "source_url": "https://www.pexels.com/photo/interior-of-modern-bedroom-with-soft-bed-and-wooden-walls-6284232/",
+    "image_url": "https://images.pexels.com/photos/6284232/pexels-photo-6284232.jpeg?auto=compress&cs=tinysrgb&w=1280"
+  },
+  {
+    "slug": "villa-n2k-garden",
+    "path": "villas/illustration/villa-n2k-garden-30707659-1641de7d.jpg",
+    "alt_text": "Foto ilustrasi - ruang keluarga",
+    "source_url": "https://www.pexels.com/photo/modern-kitchen-interior-with-dining-table-set-30707659/",
+    "image_url": "https://images.pexels.com/photos/30707659/pexels-photo-30707659.jpeg?auto=compress&cs=tinysrgb&w=1280"
+  },
+  {
+    "slug": "villa-n2k-garden",
+    "path": "villas/illustration/villa-n2k-garden-19878515-89cd2efa.jpg",
+    "alt_text": "Foto ilustrasi - dapur dan ruang makan",
+    "source_url": "https://www.pexels.com/photo/spacious-kitchen-and-a-dining-room-with-wood-furniture-19878515/",
+    "image_url": "https://images.pexels.com/photos/19878515/pexels-photo-19878515.jpeg?auto=compress&cs=tinysrgb&w=1280",
+    "roles": [
+      "banner"
+    ]
   }
 ]

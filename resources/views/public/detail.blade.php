@@ -6,8 +6,9 @@ $primary=array_values(array_filter($villa['media'],fn($m)=>$m['media_type']==='p
 $banner=array_values(array_filter($villa['media'],fn($m)=>$m['media_type']==='banner'))[0]['path']??$primary;
 $gallery=array_values(array_filter($villa['media'],fn($m)=>$m['media_type']==='gallery'));
 $isAvailable=$villa['status']==='active';
+$isIllustration=fn($path)=>str_starts_with($path??'', 'villas/illustration/') || str_starts_with($path??'', 'villas/gallery-');
 ?>
-<section class="detail-hero"><img src="<?= upload_url($banner) ?>" alt="<?= e($villa['name']) ?>"><div class="container detail-hero-content"><span class="eyebrow">Villa N2K Kota Batu</span><h1><?= e($villa['name']) ?></h1><p><?= e($villa['short_description']) ?></p><div class="villa-meta"><span><?= (int)$villa['capacity'] ?> tamu</span><span><?= (int)$villa['bedrooms'] ?> kamar</span><span><?= (int)$villa['bathrooms'] ?> kamar mandi</span><span>★ <?= number_format((float)$villa['rating_avg'],1) ?> (<?= (int)$villa['rating_count'] ?> ulasan)</span></div></div></section>
+<section class="detail-hero"><img src="<?= upload_url($banner) ?>" alt="<?= e(($isIllustration($banner)?'Foto ilustrasi - ':'').$villa['name']) ?>"><div class="container detail-hero-content"><span class="eyebrow">Villa N2K Kota Batu</span><?php if($isIllustration($banner)): ?><span class="hero-photo-illustration">Foto ilustrasi</span><?php endif; ?><h1><?= e($villa['name']) ?></h1><p><?= e($villa['short_description']) ?></p><div class="villa-meta"><span><?= (int)$villa['capacity'] ?> tamu</span><span><?= (int)$villa['bedrooms'] ?> kamar</span><span><?= (int)$villa['bathrooms'] ?> kamar mandi</span><span>★ <?= number_format((float)$villa['rating_avg'],1) ?> (<?= (int)$villa['rating_count'] ?> ulasan)</span></div></div></section>
 <section class="section-sm"><div class="container detail-grid">
   <div class="detail-main">
     <?php if(!$isAvailable): ?><div class="alert warning"><strong>Sementara Tidak Tersedia.</strong> Unit sedang melalui proses peninjauan dan tidak dapat ditambahkan ke Rencana Menginap.</div><?php endif; ?>
@@ -16,15 +17,22 @@ $isAvailable=$villa['status']==='active';
     <div class="panel"><h2>Fasilitas</h2><div class="facility-grid"><?php foreach($villa['facilities'] as $facility): ?><div class="facility-item"><?= e($facility['name']) ?></div><?php endforeach; ?></div></div>
     <?php if($gallery): ?>
       <div class="panel"><h2>Galeri Villa</h2>
-        <?php if(array_filter($gallery,fn($media)=>str_starts_with($media['path'], 'villas/gallery-'))): ?><p class="muted">Gambar berlabel ilustrasi merupakan foto contoh.</p><?php endif; ?>
+        <?php if(array_filter($gallery,fn($media)=>$isIllustration($media['path']))): ?><p class="muted">Foto ilustrasi merupakan gambar contoh. Foto asli unit ini belum tersedia.</p><?php endif; ?>
         <div class="gallery-grid">
           <?php foreach($gallery as $index=>$media): ?>
             <button type="button" class="gallery-open" data-gallery-open="<?= $index ?>" aria-label="Buka foto <?= $index+1 ?>">
               <img loading="lazy" src="<?= upload_url($media['path']) ?>" alt="<?= e($media['alt_text'] ?: 'Galeri '.$villa['name']) ?>">
+              <?php if($isIllustration($media['path'])): ?><span class="label-photo-illustration">Foto ilustrasi</span><?php endif; ?>
             </button>
           <?php endforeach; ?>
         </div>
-        <?php $gallerySources=array_unique(array_filter(array_column($gallery,'source_url'))); if($gallerySources): ?><div class="gallery-source-list"><?php foreach($gallerySources as $source): ?><a href="<?= e($source) ?>" target="_blank" rel="noopener">Sumber foto: <?= str_contains($source,'tiket.com')?'tiket.com':'Traveloka' ?></a><?php endforeach; ?></div><?php endif; ?>
+        <?php
+        $gallerySources=[];
+        foreach(array_filter(array_column($gallery,'source_url')) as $source){
+            $provider=str_contains($source,'tiket.com')?'tiket.com':(str_contains($source,'pexels.com')?'Pexels':'Traveloka');
+            $gallerySources[$provider]??=$source;
+        }
+        if($gallerySources): ?><div class="gallery-source-list"><?php foreach($gallerySources as $provider=>$source): ?><a href="<?= e($source) ?>" target="_blank" rel="noopener">Sumber foto: <?= e($provider) ?></a><?php endforeach; ?></div><?php endif; ?>
       </div>
       <dialog class="gallery-dialog" id="villa-gallery" aria-labelledby="gallery-title">
         <div class="gallery-dialog-header">
