@@ -74,5 +74,6 @@ $usesDatePicker=request()->is('admin/reservasi*','admin/villa/*/harga');
 @if($usesMap)<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>@endif
 @if($usesDatePicker)<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/id.js"></script>@endif
-<script src="<?= versioned_asset('js/select.js') ?>"></script><script src="<?= versioned_asset('js/app.js') ?>"></script><script src="<?= versioned_asset('js/dashboard.js') ?>"></script>
+<script src="<?= versioned_asset('js/dialog.js') ?>"></script><script src="<?= versioned_asset('js/select.js') ?>"></script><script src="<?= versioned_asset('js/app.js') ?>"></script><script src="<?= versioned_asset('js/dashboard.js') ?>"></script>
+<script src="<?= versioned_asset('js/validation.js') ?>"></script>
 </body></html>

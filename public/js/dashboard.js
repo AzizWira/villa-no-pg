@@ -175,10 +175,11 @@
     });
     const password=userForm?.querySelector('[name="password"]');if(password)password.value='';
     syncOwnerActiveControl();
+    if(userForm)window.N2KValidation?.sync(userForm);
     window.N2KSelect?.refresh();
     $$("[data-map-link-field]").forEach(field=>{const input=$("[data-map-link-input]",field),status=$("[data-map-link-status]",field);input.value="";status.hidden=true;});
     window.scrollTo({top:0,behavior:'smooth'});
   }));
 
-  $$('[data-confirm]').forEach(el=>el.addEventListener('click',e=>{if(!confirm(el.dataset.confirm||'Lanjutkan tindakan ini?'))e.preventDefault()}));
+
 })();

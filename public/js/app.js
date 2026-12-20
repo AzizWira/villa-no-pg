@@ -67,7 +67,7 @@
 
   window.openAdminPicker = function(admins, message='', context={}) {
     admins = (admins||[]).filter(a=>a.whatsapp);
-    if (!admins.length) { alert('Belum ada admin aktif untuk unit ini. Gunakan tombol WhatsApp umum.'); return; }
+    if (!admins.length) { N2KDialog.show('Belum ada admin aktif untuk unit ini. Gunakan tombol WhatsApp umum.',{kind:'warning'}); return; }
     const go = admin => {
       track('whatsapp_click', context.villaId||null, {source:context.source||'unit',admin_id:admin.id,unit_ids:context.unitIds||[]});
       window.open(waLink(admin.whatsapp, message),'_blank','noopener');
@@ -213,7 +213,7 @@
     const cmp=e.target.closest('[data-compare-id]');
     if (cmp) {
       const id=Number(cmp.dataset.compareId); let ids=N2KStore.compare();
-      const exists=ids.includes(id); if(!exists&&ids.length>=4){alert('Maksimal 4 unit dapat dibandingkan.');return;}
+      const exists=ids.includes(id); if(!exists&&ids.length>=4){N2KDialog.show('Maksimal 4 unit dapat dibandingkan.',{kind:'warning'});return;}
       ids=exists?ids.filter(x=>x!==id):[...ids,id];N2KStore.setCompare(ids);track(exists?'compare_remove':'compare_add',id);return;
     }
     const openWa=e.target.closest('[data-open-general-wa]');

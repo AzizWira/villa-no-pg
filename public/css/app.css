@@ -858,3 +858,33 @@ html[data-loading-enabled] img[data-n2k-image][data-image-state="error"]{content
 
 @media(max-width:1050px){body.page-navigation-pending .filter-panel,body.page-navigation-pending .filter-overlay,body.page-navigation-pending .main-nav{visibility:hidden!important;transition:none!important;}}
 @media(max-width:760px){body.page-navigation-pending .sidebar,body.page-navigation-pending .sidebar-overlay{visibility:hidden!important;transition:none!important;}.loading-banner{height:clamp(245px,43dvh,390px);}}
+/* Dialogs use the portal's surfaces, text and button styles. */
+.n2k-dialog{width:min(420px,calc(100% - 32px));max-width:calc(100% - 32px);max-height:calc(100dvh - 32px);overflow:auto;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--text);padding:24px;box-shadow:var(--shadow);text-align:center;margin:auto;}
+.n2k-dialog::backdrop{background:rgba(5,9,16,.58);backdrop-filter:blur(3px);}
+.n2k-dialog-symbol{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 16px;border-radius:50%;background:color-mix(in srgb,var(--blue) 13%,var(--surface));color:var(--blue);font-size:1.65rem;font-weight:800;line-height:1;}
+.n2k-dialog[data-kind=success] .n2k-dialog-symbol{background:color-mix(in srgb,var(--success) 14%,var(--surface));color:var(--success);}
+.n2k-dialog[data-kind=error] .n2k-dialog-symbol{background:color-mix(in srgb,var(--danger) 14%,var(--surface));color:var(--danger);}
+.n2k-dialog[data-kind=warning] .n2k-dialog-symbol,.n2k-dialog[data-kind=confirm] .n2k-dialog-symbol{background:color-mix(in srgb,var(--warning) 14%,var(--surface));color:var(--warning);}
+.n2k-dialog h2{font-size:1.35rem;margin:0 0 8px;line-height:1.3;}.n2k-dialog p{margin:0;color:var(--muted);line-height:1.55;overflow-wrap:anywhere;}
+.n2k-dialog-actions{display:flex;justify-content:center;gap:10px;margin-top:22px;}.n2k-dialog-actions .btn{min-width:104px;flex:1;}.n2k-dialog-actions [hidden],.n2k-dialog-value[hidden]{display:none!important;}.n2k-dialog-value{margin-top:16px;text-align:left;}.n2k-dialog-value label{display:block;font-size:.82rem;margin-bottom:6px;color:var(--muted);}
+/* Required fields and accessible inline validation. */
+.required-mark{color:#e12737;font-weight:800;white-space:nowrap;}.required-mark[hidden],[data-required-hint][hidden]{display:none!important;}
+.field-error{display:block;color:var(--danger);font-size:.8rem;line-height:1.45;margin-top:6px;font-weight:600;}
+.field-invalid{scroll-margin:calc(var(--header) + 20px) 0 24px;}
+.form-control[aria-invalid=true],.search-field input[aria-invalid=true],.search-select-trigger[aria-invalid=true],.chat-form input[aria-invalid=true]{border-color:var(--danger)!important;box-shadow:0 0 0 2px color-mix(in srgb,var(--danger) 15%,transparent)!important;}
+.field-invalid > label,.field-invalid > h3,.field-invalid [data-group-label]{color:var(--danger);}
+.field-invalid[data-validation-group]{border-color:var(--danger);}.field-invalid[data-validation-group] .checkbox-grid{border:1px solid var(--danger);border-radius:10px;padding:10px;}
+.villa-photo-upload>small{display:block;margin-bottom:7px;font-size:.78rem;}
+/* Consistent spacing between independent controls and panels. */
+.form-card > :is(.form-group,.form-grid,.form-grid-3,.form-grid-4,.checkbox-grid,.check,.form-stack,fieldset,.map-link-field,[data-map-picker],.status-note,.muted) + :is(.form-group,.form-grid,.form-grid-3,.form-grid-4,.checkbox-grid,.check,.form-stack,fieldset,.map-link-field,[data-map-picker],.status-note,.muted){margin-top:14px;}
+.form-card > :is(.form-grid,.form-grid-3,.form-grid-4,.checkbox-grid) + :is(h4,.action-group,.btn){margin-top:16px;}
+.form-card > [data-map-picker]{margin-top:14px;}.form-card > [data-map-picker] + :is(p,label){margin-top:12px;}
+.panel > :is(.form-group,.form-grid,.form-grid-3,.distance-row,.status-note,.action-group) + :is(.form-group,.form-grid,.form-grid-3,.distance-row,.status-note,.action-group){margin-top:12px;}
+.plan-summary .distance-row+.distance-row{margin-top:10px;}.plan-summary .form-group+button{margin-top:12px;}
+.plan-item .plan-item-fields+.form-group,.plan-item .form-group+[data-quote-status]{margin-top:12px;}
+.plan-item .form-group + .form-group{margin-top:10px;}.form-card .form-group + .status-note{margin-top:12px;}
+.form-card .form-grid + .form-grid,.form-card .form-grid-3 + .form-grid-3{margin-top:14px;}
+.form-card .connection-fields + .connection-hint{margin-top:10px;}.connection-fields .form-group+.form-group{margin-top:12px;}
+.form-card > .checkbox-grid + h4{margin-top:18px;}.form-card > .form-group + button{margin-top:12px;}
+.panel .distance-row + .form-group{margin-top:14px;}.form-group label.check{margin-bottom:0;}
+@media(max-width:480px){.n2k-dialog{padding:20px;}.n2k-dialog-actions{gap:8px;}.n2k-dialog-actions .btn{min-width:0;}.form-card > :is(.form-group,.form-grid,.form-grid-3,.form-grid-4,.checkbox-grid,.check,.form-stack,fieldset,.map-link-field,[data-map-picker],.status-note,.muted) + :is(.form-group,.form-grid,.form-grid-3,.form-grid-4,.checkbox-grid,.check,.form-stack,fieldset,.map-link-field,[data-map-picker],.status-note,.muted){margin-top:12px;}}

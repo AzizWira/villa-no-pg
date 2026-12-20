@@ -12,7 +12,7 @@
       <div class="form-grid">
         <div class="form-group">
           <label>Role</label>
-          <select class="form-control" name="role" data-user-role>
+          <select class="form-control" name="role" data-user-role required>
             <option value="admin">Admin</option>
             <option value="partner">Mitra</option>
             <option value="owner">Owner</option>
@@ -23,7 +23,7 @@
       <div class="form-group">
         <label>Kata sandi</label>
         <div class="password-field">
-          <input class="form-control" type="password" name="password" autocomplete="new-password">
+          <input class="form-control" type="password" name="password" data-required-new-account autocomplete="new-password">
           <button class="password-toggle" type="button" data-password-toggle aria-label="Tampilkan kata sandi" title="Tampilkan kata sandi"><span data-password-icon></span></button>
         </div>
         <small class="muted">Wajib untuk akun baru; kosongkan saat edit jika tidak diganti.</small>

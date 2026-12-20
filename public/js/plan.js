@@ -95,7 +95,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $('[data-plan-whatsapp]')?.addEventListener('click',async event=>{
     if(!plan.length)return;
     const incomplete=plan.find(row=>!row.check_in||!row.check_out||!Number.isInteger(row.guests)||row.guests<1||row.guests>Number(villas.find(v=>Number(v.id)===row.villa_id)?.capacity||Infinity)||!row.quote?.valid);
-    if(incomplete){alert('Pastikan seluruh unit memiliki tanggal tersedia, harga lengkap, dan jumlah tamu yang valid.');return;}
+    if(incomplete){N2KDialog.show('Pastikan seluruh unit memiliki tanggal tersedia, harga lengkap, dan jumlah tamu yang valid.',{kind:'warning'});return;}
     const ids=plan.map(row=>row.villa_id),button=event.currentTarget,original=button.innerHTML;button.disabled=true;window.N2KLoading.busy(button,'Memuat kontak admin',1);
     try{const res=await window.N2KLoading.fetch(`${base}/api/admins?villa_ids=${ids.join(',')}`);if(!res.ok)throw new Error();const json=await res.json();
     let message='Halo Admin N2K, saya ingin menanyakan Rencana Menginap berikut:\n\n';
@@ -104,12 +104,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const general=$('[data-general-notes]').value.trim();if(general)message+=`\nCatatan umum: ${general}`;
     message+='\n\nMohon konfirmasi ketersediaan dan harga terbarunya.';
     window.openAdminPicker(json.data||[],message,{source:'plan',unitIds:ids});
-    }catch{alert('Kontak admin gagal dimuat. Coba kembali.');}finally{button.disabled=false;button.innerHTML=original;window.N2KLoading.ready(button);}
+    }catch{N2KDialog.show('Kontak admin gagal dimuat. Coba kembali.',{kind:'error'});}finally{button.disabled=false;button.innerHTML=original;window.N2KLoading.ready(button);}
   });
 
   $('[data-share-plan]')?.addEventListener('click',async()=>{
     const encoded=btoa(unescape(encodeURIComponent(JSON.stringify(plan)))),link=`${base}/rencana-menginap?data=${encodeURIComponent(encoded)}`;
-    try{await navigator.clipboard.writeText(link);alert('Link Rencana Menginap berhasil disalin.');}catch{prompt('Salin link berikut:',link)}
+    try{await navigator.clipboard.writeText(link);N2KDialog.show('Link Rencana Menginap berhasil disalin.',{kind:'success'});}catch{N2KDialog.link('Salin link berikut untuk membagikan rencana menginap.',link)}
   });
 
   load();

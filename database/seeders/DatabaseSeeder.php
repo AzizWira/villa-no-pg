@@ -98,35 +98,62 @@ class DatabaseSeeder extends Seeder
             'villa-tiara-batu-by-n2k'=>[-7.88132,112.53043],
             'villa-ratimaya-b4-by-n2k'=>$areas['Songgokerto'],
         ];
+        // D34: Ruang Nyaman listing 3000020016088 lists six guests and three bedrooms.
+        // Bromo A4: Traveloka Malang villa guide lists six guests and three bedrooms.
+        // Emerald G7: Penginapan.net lists six guests and two bedrooms.
+        // Remaining capacities use published room/review information or conservative demo estimates.
+        $estimatedCapacities = ['villa-j-two-by-n2k','villa-batu-indah-c8-by-n2k','villa-harmony-by-n2k','villa-tiara-batu-by-n2k','villa-alma-by-n2k','villa-kayana-c3-by-n2k','villa-emerald-b11-by-n2k','puri-bidadari-6-by-n2k','villa-tio-by-n2k','villa-tio-3-by-n2k','villa-emerald-f3-by-n2k','villa-emerald-a9-by-n2k'];
         $details = [
-            'villa-panorama-d34'=>[0,0,[]],
+            'villa-panorama-d34'=>[6,3,[]],
             'villa-valley-a1-by-n2k'=>[5,2,['Private Pool','Karaoke']],
-            'villa-j-two-by-n2k'=>[0,0,['Private Pool','Wi-Fi','Parkir Luas']],
-            'villa-bromo-a4-by-n2k'=>[0,0,['Private Pool']],
-            'villa-batu-indah-c8-by-n2k'=>[0,0,['Private Pool','Wi-Fi']],
-            'villa-harmony-by-n2k'=>[0,0,['Private Pool','Wi-Fi']],
-            'villa-tiara-batu-by-n2k'=>[0,0,['Wi-Fi']],
+            'villa-j-two-by-n2k'=>[4,2,['Private Pool','Wi-Fi','Parkir Luas']],
+            'villa-bromo-a4-by-n2k'=>[6,3,['Private Pool']],
+            'villa-batu-indah-c8-by-n2k'=>[4,2,['Private Pool','Wi-Fi']],
+            'villa-harmony-by-n2k'=>[8,4,['Private Pool','Wi-Fi']],
+            'villa-tiara-batu-by-n2k'=>[10,0,['Wi-Fi']],
             'villa-ratimaya-b4-by-n2k'=>[8,4,['Wi-Fi','Karaoke','Dapur Lengkap']],
-            'villa-alma-by-n2k'=>[0,2,['Private Pool','Karaoke','Wi-Fi']],
+            'villa-alma-by-n2k'=>[4,2,['Private Pool','Karaoke','Wi-Fi']],
             'n2k-one'=>[8,0,['Private Pool','Karaoke']],
-            'villa-kayana-c3-by-n2k'=>[0,2,[]],
-            'villa-emerald-b11-by-n2k'=>[0,0,['Wi-Fi']],
-            'puri-bidadari-6-by-n2k'=>[0,0,['Private Pool','Wi-Fi','Karaoke']],
-            'villa-tio-by-n2k'=>[0,0,['Private Pool','Wi-Fi','Karaoke']],
-            'villa-tio-3-by-n2k'=>[0,0,['Private Pool']],
-            'villa-emerald-f3-by-n2k'=>[0,0,['Wi-Fi']],
-            'villa-emerald-a9-by-n2k'=>[0,0,['Private Pool']],
+            'villa-kayana-c3-by-n2k'=>[4,2,[]],
+            'villa-emerald-b11-by-n2k'=>[4,0,['Wi-Fi']],
+            'villa-emerald-g7-by-n2k'=>[6,2,[]],
+            'puri-bidadari-6-by-n2k'=>[4,0,['Private Pool','Wi-Fi','Karaoke']],
+            'villa-tio-by-n2k'=>[20,0,['Private Pool','Wi-Fi','Karaoke']],
+            'villa-tio-3-by-n2k'=>[6,0,['Private Pool']],
+            'villa-emerald-f3-by-n2k'=>[6,2,['Wi-Fi']],
+            'villa-emerald-a9-by-n2k'=>[8,4,['Private Pool']],
         ];
         $demoAdmins = DB::table('users')->whereIn('email',['owner@n2k.test','rina@n2k.test','budi@n2k.test'])
             ->whereIn('role',['owner','admin'])->where('is_active',1)->whereNull('deleted_at')->orderBy('id')->pluck('id')->all();
         foreach ($villas as $index => [$name,$slug,$address,$district,$village,$latitude,$longitude,$ota]) {
-            [$capacity,$bedrooms,$facilities] = $details[$slug] ?? [0,0,[]];
+            [$capacity,$bedrooms,$facilities] = $details[$slug];
+            $capacityIsEstimate = in_array($slug,$estimatedCapacities,true);
+            $capacityNote = $capacityIsEstimate ? ' Kapasitas awal merupakan estimasi demo; konfirmasikan kepada admin N2K.' : '';
             if ($latitude === null || $longitude === null) {
                 [$latitude,$longitude] = $specificArea[$slug] ?? $areas[$village] ?? [null,null];
             }
             $existing = DB::table('villas')->where('slug',$slug)->orWhere('name',$name)->first();
             if ($existing && ($existing->status !== 'draft' || $existing->deleted_at !== null ||
                 $existing->short_description !== 'Data katalog awal. Kelengkapan unit menunggu verifikasi admin.')) {
+                if ($existing->status === 'active' && $existing->deleted_at === null) {
+                    $repair = [];
+                    if ((int)$existing->capacity < 1) {
+                        $repair['capacity'] = $capacity;
+                        if ($capacityIsEstimate) {
+                            $repair['description'] = trim(($existing->description ?? '').$capacityNote);
+                            $repair['short_description'] = mb_substr('Kapasitas estimasi. '.($existing->short_description ?: 'Villa di '.$address.'.'),0,300);
+                        }
+                    }
+                    if ((int)$existing->bedrooms < 1 && $bedrooms > 0) $repair['bedrooms'] = $bedrooms;
+                    if ($existing->latitude === null || $existing->longitude === null) {
+                        $repair['latitude'] = $latitude; $repair['longitude'] = $longitude;
+                        $repair['location_verified'] = 0;
+                    }
+                    if ($repair) DB::table('villas')->where('id',$existing->id)->update($repair+['updated_at'=>now()]);
+                    if ($demoAdmins && !DB::table('villa_admins')->join('users','users.id','=','villa_admins.user_id')->where('villa_id',$existing->id)->where('users.is_active',1)->whereNull('users.deleted_at')->whereIn('users.role',['owner','admin'])->exists()) {
+                        DB::table('villa_admins')->insertOrIgnore(['villa_id'=>$existing->id,'user_id'=>$demoAdmins[$index % count($demoAdmins)],'sort_order'=>0,'created_at'=>now()]);
+                    }
+                }
                 continue;
             }
 
@@ -138,8 +165,8 @@ class DatabaseSeeder extends Seeder
                 'capacity'=>$capacity,'bedrooms'=>$bedrooms,'bathrooms'=>$bathrooms,
                 'latitude'=>$existing->latitude ?? $latitude,'longitude'=>$existing->longitude ?? $longitude,
                 'status'=>'active',
-                'short_description'=>'Villa di '.$address.'.',
-                'description'=>'Foto dan alamat bersumber dari listing reservasi N2K. Tarif merupakan estimasi demo; konfirmasikan harga dan rincian menginap kepada admin.',
+                'short_description'=>($capacityIsEstimate ? 'Kapasitas estimasi. ' : '').'Villa di '.$address.'.',
+                'description'=>'Foto dan alamat bersumber dari listing reservasi N2K. Tarif merupakan estimasi demo; konfirmasikan harga dan rincian menginap kepada admin.'.$capacityNote,
                 'updated_at'=>now(),
             ];
 

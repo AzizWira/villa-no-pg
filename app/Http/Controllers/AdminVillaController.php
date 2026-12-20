@@ -47,49 +47,53 @@ final class AdminVillaController
         $id = $id ? (int)$id : null;
         $before = $id ? db()->first('SELECT * FROM villas WHERE id=? AND deleted_at IS NULL',[$id]) : null;
         if ($id && !$before) abort(404);
-        $name = trim($_POST['name']??'');
-        if ($name==='') { flash('error','Nama unit wajib diisi.'); return redirect($id?'/admin/villa/'.$id.'/edit':'/admin/villa/tambah'); }
+        $requestedStatus = $_POST['status'] ?? 'inactive';
+        $isActive = $requestedStatus === 'active';
+        $validator = \Illuminate\Support\Facades\Validator::make($_POST, [
+            'name'=>'required|string|max:180','capacity'=>'required|integer|min:'.($isActive ? 1 : 0),'bedrooms'=>'nullable|integer|min:0','bathrooms'=>'nullable|integer|min:0',
+            'latitude'=>'nullable|required_if:status,active|required_with:longitude|numeric|between:-90,90','longitude'=>'nullable|required_if:status,active|required_with:latitude|numeric|between:-180,180',
+            'status'=>'required|in:draft,active,inactive,review,archived','ownership_type'=>'required|in:n2k,partner',
+            'partner_id'=>'nullable|required_if:ownership_type,partner|integer',
+            'facilities'=>'nullable|array','facilities.*'=>'integer|exists:facilities,id','categories'=>'nullable|array','categories.*'=>'integer|exists:categories,id',
+            'admins'=>$isActive?'required|array|min:1':'nullable|array','admins.*'=>'integer|exists:users,id','is_connection'=>'sometimes|in:1','connections'=>'nullable|array','connections.*'=>'integer|exists:villas,id',
+        ], [
+            'name.required'=>'Nama unit wajib diisi.', 'capacity.required'=>'Kapasitas wajib diisi.', 'capacity.min'=>'Unit aktif wajib memiliki kapasitas minimal 1 tamu.',
+            'latitude.required_if'=>'Latitude wajib diisi untuk unit aktif.', 'longitude.required_if'=>'Longitude wajib diisi untuk unit aktif.',
+            'latitude.required_with'=>'Latitude wajib diisi bersama longitude.', 'longitude.required_with'=>'Longitude wajib diisi bersama latitude.',
+            'latitude.numeric'=>'Latitude harus berupa angka.', 'longitude.numeric'=>'Longitude harus berupa angka.',
+            'latitude.between'=>'Latitude harus antara -90 dan 90.', 'longitude.between'=>'Longitude harus antara -180 dan 180.',
+            'partner_id.required_if'=>'Pilih mitra pemilik untuk unit mitra.', 'admins.required'=>'Pilih minimal satu admin penanggung jawab aktif.', 'admins.min'=>'Pilih minimal satu admin penanggung jawab aktif.',
+        ]);
+        $hasExistingPrimary = $id && db()->scalar("SELECT COUNT(*) FROM villa_media WHERE villa_id=? AND media_type='primary' AND is_active=1",[$id]) > 0;
+        $hasNewPrimary = !empty($_FILES['primary_image']['name']);
+        $validator->after(function ($validator) use ($isActive,$hasExistingPrimary,$hasNewPrimary) {
+            if ($isActive && !$hasExistingPrimary && !$hasNewPrimary) $validator->errors()->add('primary_image','Unggah minimal satu foto display untuk unit aktif.');
+        });
+        if ($validator->fails()) { flash('error','Periksa kembali field yang ditandai.'); return back()->withErrors($validator)->withInput($_POST); }
+        $name = trim($_POST['name']);
         $slug = slugify(trim($_POST['slug']??$name));
         $duplicate = db()->first('SELECT id FROM villas WHERE slug=? AND id<>?',[$slug,$id??0]);
         if ($duplicate) $slug .= '-' . substr(bin2hex(random_bytes(3)),0,6);
         $partnerId = ($_POST['ownership_type']??'n2k')==='partner' ? (int)($_POST['partner_id']??0) : null;
-        if (($_POST['ownership_type']??'n2k')==='partner' && !$partnerId) { flash('error','Pilih mitra pemilik untuk unit mitra.'); return redirect($id?'/admin/villa/'.$id.'/edit':'/admin/villa/tambah'); }
-        $requestedStatus=$_POST['status']??'inactive';
-        $validator = \Illuminate\Support\Facades\Validator::make($_POST, [
-            'name'=>'required|string|max:180','capacity'=>'required|integer|min:0','bedrooms'=>'nullable|integer|min:0','bathrooms'=>'nullable|integer|min:0',
-            'latitude'=>'nullable|required_with:longitude|numeric|between:-90,90','longitude'=>'nullable|required_with:latitude|numeric|between:-180,180',
-            'status'=>'required|in:draft,active,inactive,review,archived','ownership_type'=>'required|in:n2k,partner',
-            'facilities'=>'nullable|array','facilities.*'=>'integer|exists:facilities,id','categories'=>'nullable|array','categories.*'=>'integer|exists:categories,id',
-            'admins'=>'nullable|array','admins.*'=>'integer|exists:users,id','is_connection'=>'sometimes|in:1','connections'=>'nullable|array','connections.*'=>'integer|exists:villas,id',
-        ]);
-        if ($validator->fails()) { flash('error',$validator->errors()->first()); return back()->withInput(); }
         $connectionEnabled = isset($_POST['is_connection']);
         $connections = array_values(array_unique(array_map('intval', $_POST['connections'] ?? [])));
-        if (!$connectionEnabled && $connections) {
-            flash('error','Aktifkan Unit dapat connection sebelum memilih relasi.'); return back()->withInput();
-        }
+        $fieldErrors = [];
+        if (!$connectionEnabled && $connections) $fieldErrors['connections']='Aktifkan Unit dapat connection sebelum memilih relasi.';
         foreach ($connections as $connectedId) {
-            if ($connectedId === $id || !db()->first('SELECT id FROM villas WHERE id=? AND deleted_at IS NULL', [$connectedId])) {
-                flash('error','Unit connection tidak valid.'); return back()->withInput();
-            }
+            if ($connectedId === $id || !db()->first('SELECT id FROM villas WHERE id=? AND deleted_at IS NULL', [$connectedId])) $fieldErrors['connections']='Unit connection tidak valid.';
         }
         $connectionNotes = $connectionEnabled ? trim($_POST['connection_notes'] ?? '') : '';
-        if ($partnerId && !db()->first("SELECT id FROM users WHERE id=? AND role='partner' AND is_active=1 AND deleted_at IS NULL",[$partnerId])) {
-            flash('error','Mitra tidak valid.'); return back()->withInput();
-        }
+        if ($partnerId && !db()->first("SELECT id FROM users WHERE id=? AND role='partner' AND is_active=1 AND deleted_at IS NULL",[$partnerId])) $fieldErrors['partner_id']='Mitra tidak valid.';
         foreach ($_POST['admins'] ?? [] as $adminId) {
-            if (!db()->first("SELECT id FROM users WHERE id=? AND role IN ('owner','admin') AND is_active=1 AND deleted_at IS NULL",[$adminId])) {
-                flash('error','Admin penanggung jawab tidak aktif.'); return back()->withInput();
-            }
+            if (!db()->first("SELECT id FROM users WHERE id=? AND role IN ('owner','admin') AND is_active=1 AND deleted_at IS NULL",[$adminId])) $fieldErrors['admins']='Admin penanggung jawab tidak aktif.';
         }
-        if($requestedStatus==='active'){
-            $hasExistingPrimary=$id?(int)db()->scalar("SELECT COUNT(*) FROM villa_media WHERE villa_id=? AND media_type='primary' AND is_active=1",[$id])>0:false;
-            $hasNewPrimary=!empty($_FILES['primary_image']['name']);
-            if((int)($_POST['capacity']??0)<1||trim($_POST['latitude']??'')===''||trim($_POST['longitude']??'')===''||empty($_POST['admins'])||(!$hasExistingPrimary&&!$hasNewPrimary)){
-                flash('error','Unit aktif wajib memiliki kapasitas, titik peta, foto display, dan minimal satu admin penanggung jawab.');
-                return redirect($id?'/admin/villa/'.$id.'/edit':'/admin/villa/tambah');
-            }
-        }
+        $photoValidator = \Illuminate\Support\Facades\Validator::make(request()->allFiles(), [
+            'primary_image'=>'nullable|file|mimes:jpg,jpeg,png,webp|max:5120',
+            'banner_image'=>'nullable|file|mimes:jpg,jpeg,png,webp|max:5120',
+            'gallery'=>'nullable|array', 'gallery.*'=>'file|mimes:jpg,jpeg,png,webp|max:5120',
+        ], ['*.mimes'=>'Foto harus berformat JPG, PNG, atau WebP.', '*.max'=>'Ukuran foto maksimal 5 MB.']);
+        foreach ($photoValidator->errors()->getMessages() as $field=>$messages) $fieldErrors[$field]=$messages[0];
+        if ($fieldErrors) { flash('error','Periksa kembali field yang ditandai.'); return back()->withErrors($fieldErrors)->withInput($_POST); }
         $data = [
             $name,$slug,trim($_POST['short_description']??''),trim($_POST['description']??''),(int)($_POST['capacity']??0),(int)($_POST['bedrooms']??0),(int)($_POST['bathrooms']??0),
             trim($_POST['address']??''),trim($_POST['province']??'Jawa Timur'),trim($_POST['city']??'Kota Batu'),trim($_POST['district']??''),trim($_POST['village']??''),

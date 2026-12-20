@@ -231,6 +231,26 @@ final class PortalRegressionTest extends TestCase
         }
     }
 
+    public function test_active_seed_units_have_required_data_and_form_errors_are_specific(): void
+    {
+        $owner = User::where('role','owner')->where('is_active',1)->firstOrFail();
+        $villa = DB::table('villas')->where('slug','villa-panorama-d34')->first();
+        $this->assertEquals(6,$villa->capacity);
+        foreach (DB::table('villas')->where('status','active')->whereNull('deleted_at')->get() as $unit) {
+            $this->assertGreaterThan(0,$unit->capacity,$unit->slug);
+            $this->assertNotNull($unit->latitude,$unit->slug);
+            $this->assertNotNull($unit->longitude,$unit->slug);
+            $this->assertTrue(DB::table('villa_media')->where('villa_id',$unit->id)->where('media_type','primary')->where('is_active',1)->exists(),$unit->slug);
+            $this->assertTrue(DB::table('villa_admins')->join('users','users.id','=','villa_admins.user_id')->where('villa_id',$unit->id)->where('users.is_active',1)->whereNull('users.deleted_at')->whereIn('users.role',['owner','admin'])->exists(),$unit->slug);
+        }
+        $originalPost = $_POST;
+        try {
+            $_POST = ['name'=>'Test incomplete villa','capacity'=>0,'status'=>'active','ownership_type'=>'n2k'];
+            $this->actingAs($owner)->from('/admin/villa/tambah')->post('/admin/villa/tambah',$_POST)
+                ->assertRedirect('/admin/villa/tambah')->assertSessionHasErrors(['capacity','latitude','longitude','admins','primary_image']);
+        } finally { $_POST=$originalPost; }
+    }
+
     public function test_reseeding_preserves_existing_credentials_and_counts(): void
     {
         DB::beginTransaction();
