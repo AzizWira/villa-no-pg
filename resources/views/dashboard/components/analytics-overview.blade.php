@@ -61,7 +61,7 @@
             @endforeach
         </div>
         @if($peak > 0)
-        <svg class="analytics-line-chart" viewBox="0 0 526 212" role="img" aria-label="Grafik kunjungan villa, pengunjung unik, dan klik WhatsApp per periode">
+        <svg class="analytics-line-chart" data-analytics-line viewBox="0 0 526 212" role="group" aria-label="Grafik kunjungan villa, pengunjung unik, dan klik WhatsApp per periode">
             @for($i=0;$i<=4;$i++)
                 @php $tick=$step*$i; $tickY=$y($tick); @endphp
                 <line x1="42" x2="510" y1="{{ $tickY }}" y2="{{ $tickY }}" class="chart-gridline"/>
@@ -80,6 +80,16 @@
                     </circle>
                 @endforeach
             @endforeach
+            @foreach($trend as $index=>$row)
+                @php
+                    $left = $index === 0 ? 42 : ($x($index-1)+$x($index))/2;
+                    $right = $index === count($trend)-1 ? 510 : ($x($index)+$x($index+1))/2;
+                    $details = [$row['label']];
+                    foreach ($series as $item) $details[] = $item['label'].': '.number_format($row[$item['key']],0,',','.');
+                @endphp
+                <rect x="{{ $left }}" y="20" width="{{ $right-$left }}" height="159" class="analytics-chart-hit" tabindex="0" role="button" aria-label="{{ implode(', ',$details) }}" data-chart-tooltip="{{ implode("\n",$details) }}" data-chart-x="{{ $x($index) }}"/>
+            @endforeach
+            <line class="analytics-chart-guide" x1="0" x2="0" y1="20" y2="174" visibility="hidden"/>
         </svg>
         @else
             <div class="analytics-empty analytics-trend-empty">Belum ada kunjungan atau klik WhatsApp pada periode ini.</div>
@@ -91,12 +101,12 @@
             <h3>Komposisi interaksi</h3>
             <p>Aktivitas minat pelanggan dalam periode terpilih.</p>
         </div>
-        <div class="analytics-donut" style="background:{{ $donut }}" role="img" aria-label="Total {{ $interactionTotal }} interaksi">
+        <div class="analytics-donut" style="background:{{ $donut }}" data-analytics-donut="{{ json_encode($interactions) }}" role="img" aria-label="Total {{ $interactionTotal }} interaksi">
             <div><strong>{{ number_format($interactionTotal,0,',','.') }}</strong><span>Total interaksi</span></div>
         </div>
         <div class="analytics-donut-legend">
             @foreach($interactions as $item)
-                <div><span><i style="background:{{ $item['color'] }}"></i>{{ $item['label'] }}</span><strong>{{ number_format($item['count'],0,',','.') }}</strong></div>
+                <div tabindex="0" role="button" data-chart-tooltip="{{ $item['label'] }}: {{ number_format($item['count'],0,',','.') }} · {{ $interactionTotal ? number_format($item['count']*100/$interactionTotal,1,',','.') : '0' }}%" aria-label="{{ $item['label'] }}, {{ $item['count'] }} interaksi"><span><i style="background:{{ $item['color'] }}"></i>{{ $item['label'] }}</span><strong>{{ number_format($item['count'],0,',','.') }}</strong></div>
             @endforeach
         </div>
     </section>

@@ -11,7 +11,7 @@
     @if($values->isNotEmpty())
         <div class="analytics-bars">
             @foreach($values as $row)
-                <div class="analytics-bar-row">
+                <div class="analytics-bar-row" tabindex="0" role="button" data-chart-tooltip="{{ $row['label'] }}: {{ number_format((int)$row['value'],0,',','.') }}" aria-label="{{ $row['label'] }}, {{ $row['value'] }}">
                     <span class="analytics-bar-label">{{ $row['label'] }}</span>
                     <strong>{{ number_format((int)$row['value'], 0, ',', '.') }}</strong>
                     <div class="analytics-bar-track" aria-hidden="true">

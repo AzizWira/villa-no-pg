@@ -918,3 +918,11 @@ html[data-theme=dark] .flatpickr-day.selected{color:#fff;}.flatpickr-day.prevMon
 @keyframes chat-processing{50%{opacity:.25}}
 @media(max-width:767px){.hero-image-wrap{aspect-ratio:16/9}}
 @media(prefers-reduced-motion:reduce){.hero-image-wrap .hero-slide-enter{transition:none}.chat-typing-dots{animation:none}}
+
+.analytics-chart-hit{fill:transparent;cursor:crosshair;outline:none}
+.analytics-chart-hit:focus-visible{fill:color-mix(in srgb,var(--chart-blue) 10%,transparent)}
+.analytics-chart-guide{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3;pointer-events:none}
+.analytics-bar-row[data-chart-tooltip],.analytics-donut-legend [data-chart-tooltip],.analytics-donut[data-analytics-donut]{cursor:pointer}
+.analytics-bar-row[data-chart-tooltip]:hover .analytics-bar-value,.analytics-bar-row[data-chart-tooltip]:focus-visible .analytics-bar-value{filter:brightness(1.18)}
+.analytics-tooltip{position:fixed;z-index:500;max-width:min(280px,calc(100vw - 16px));padding:10px 12px;border-radius:9px;background:var(--navy);color:#fff;border:1px solid rgba(255,255,255,.18);box-shadow:0 5px 20px rgba(0,0,0,.22);font-size:.78rem;line-height:1.55;white-space:pre-line;pointer-events:none;overflow-wrap:anywhere}
+.analytics-tooltip[hidden]{display:none}

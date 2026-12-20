@@ -183,3 +183,80 @@
 
 
 })();
+
+
+;(() => {
+  const targets = document.querySelectorAll('[data-chart-tooltip]');
+  const donuts = document.querySelectorAll('[data-analytics-donut]');
+  if (!targets.length && !donuts.length) return;
+  const tooltip = document.createElement('div');
+  tooltip.className = 'analytics-tooltip';
+  tooltip.setAttribute('role', 'tooltip');
+  tooltip.hidden = true;
+  document.body.appendChild(tooltip);
+  let active;
+  function hide() {
+    tooltip.hidden = true;
+    active?.closest('[data-analytics-line]')?.querySelector('.analytics-chart-guide')?.setAttribute('visibility','hidden');
+    active = null;
+  }
+  function show(target, content, x, y) {
+    if (active !== target) hide();
+    active = target;
+    tooltip.textContent = content;
+    tooltip.hidden = false;
+    const bounds = tooltip.getBoundingClientRect();
+    const left = Math.max(8, Math.min(x + 12, innerWidth - bounds.width - 8));
+    const top = Math.max(8, y - bounds.height - 12);
+    tooltip.style.left = left + 'px';
+    tooltip.style.top = top + 'px';
+    const guide = target.closest('[data-analytics-line]')?.querySelector('.analytics-chart-guide');
+    if (guide && target.dataset.chartX) {
+      guide.setAttribute('x1',target.dataset.chartX);
+      guide.setAttribute('x2',target.dataset.chartX);
+      guide.setAttribute('visibility','visible');
+    }
+  }
+  for (const target of targets) {
+    const atTarget = () => {
+      const rect = target.getBoundingClientRect();
+      show(target,target.dataset.chartTooltip,rect.left + rect.width / 2,rect.top + rect.height / 2);
+    };
+    target.addEventListener('pointerenter', e => show(target,target.dataset.chartTooltip,e.clientX,e.clientY));
+    target.addEventListener('pointermove', e => show(target,target.dataset.chartTooltip,e.clientX,e.clientY));
+    target.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(); });
+    target.addEventListener('click',atTarget);
+    target.addEventListener('focus',atTarget);
+    target.addEventListener('blur',hide);
+    target.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); atTarget(); } });
+  }
+  for (const donut of donuts) {
+    const items = JSON.parse(donut.dataset.analyticsDonut);
+    const total = items.reduce((sum,item) => sum + Number(item.count),0);
+    function atSegment(e) {
+      if (!total) return;
+      const rect = donut.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width/2;
+      const y = e.clientY - rect.top - rect.height/2;
+      const radius = Math.hypot(x,y);
+      if (radius < rect.width*.365 || radius > rect.width/2) { hide(); return; }
+      const angle = (Math.atan2(x,-y)*180/Math.PI+360)%360;
+      let cursor = 0;
+      for (const item of items) {
+        cursor += Number(item.count)/total*360;
+        if (angle < cursor) {
+          const count = Number(item.count);
+          show(donut,item.label + ': ' + count.toLocaleString('id-ID') + ' · ' + (count/total*100).toLocaleString('id-ID',{maximumFractionDigits:1}) + '%',e.clientX,e.clientY);
+          break;
+        }
+      }
+    }
+    donut.addEventListener('pointermove',atSegment);
+    donut.addEventListener('click',atSegment);
+    donut.addEventListener('pointerleave',e => { if (e.pointerType === 'mouse') hide(); });
+  }
+  document.addEventListener('pointerdown',e => { if (!e.target.closest('[data-chart-tooltip],[data-analytics-donut]')) hide(); });
+  document.addEventListener('keydown',e => { if (e.key === 'Escape') hide(); });
+  window.addEventListener('scroll',hide,{passive:true});
+  window.addEventListener('resize',hide);
+})();
