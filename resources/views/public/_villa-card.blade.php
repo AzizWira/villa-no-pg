@@ -5,7 +5,7 @@
 
 <article class="villa-card {{ $cardAvailable ? '' : 'is-unavailable' }}" data-villa-card="{{ (int) $villa['id'] }}">
     <a class="villa-image" href="{{ url('/villa/' . $villa['slug']) }}">
-        <img loading="lazy" decoding="async" src="{{ upload_url($villa['primary_image'] ?? null) }}" alt="{{ ($illustrated ? 'Foto ilustrasi - ' : '') . $villa['name'] }}">
+        <img data-n2k-image loading="lazy" decoding="async" src="{{ upload_url($villa['primary_image'] ?? null) }}" alt="{{ ($illustrated ? 'Foto ilustrasi - ' : '') . $villa['name'] }}">
         @if($illustrated)<span class="label-photo-illustration">Foto ilustrasi</span>@endif
 
         @unless($cardAvailable)

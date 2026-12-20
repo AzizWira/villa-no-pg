@@ -3,6 +3,9 @@
     if (!dialog) return;
     const toggle = document.querySelector('[data-gallery-toggle]');
     const extra = document.querySelector('#gallery-extra');
+    function activateImages(container) {
+        container.querySelectorAll('img[data-src]').forEach(photo => window.N2KLoading.image(photo, photo.dataset.src));
+    }
     if (toggle && extra) {
         toggle.addEventListener('click', () => {
             const expanded = toggle.getAttribute('aria-expanded') === 'true';
@@ -10,6 +13,7 @@
             extra.setAttribute('aria-hidden', String(expanded));
             extra.inert = expanded;
             extra.classList.toggle('is-expanded', !expanded);
+            if (!expanded) activateImages(extra);
             toggle.querySelector('[data-gallery-toggle-label]').textContent = expanded ? toggle.dataset.moreLabel : 'Tampilkan lebih sedikit';
         });
     }
@@ -18,7 +22,6 @@
     const image = dialog.querySelector('[data-gallery-image]');
     const caption = dialog.querySelector('[data-gallery-caption]');
     const count = dialog.querySelector('[data-gallery-count]');
-    const source = dialog.querySelector('[data-gallery-source]');
     const previous = dialog.querySelector('[data-gallery-prev]');
     const next = dialog.querySelector('[data-gallery-next]');
     let index = 0;
@@ -28,12 +31,9 @@
         index = (position + previews.length) % previews.length;
         const selected = previews[index];
         const photo = selected.querySelector('img');
-        image.src = photo.src;
+        window.N2KLoading.image(image, photo.dataset.src || photo.src);
         image.alt = photo.alt;
         caption.textContent = photo.alt;
-        source.hidden = !selected.dataset.source;
-        if (selected.dataset.source) source.href = selected.dataset.source;
-        else source.removeAttribute('href');
         count.textContent = (index + 1) + ' / ' + previews.length;
         for (const preview of previews) {
             preview.setAttribute('aria-pressed', String(preview === selected));
@@ -44,6 +44,7 @@
     triggers.forEach((button, position) => button.addEventListener('click', () => {
         opener = button;
         dialog.showModal();
+        activateImages(dialog);
         show(position);
     }));
     previews.forEach((button, position) => button.addEventListener('click', () => show(position)));

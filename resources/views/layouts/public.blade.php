@@ -9,6 +9,8 @@ $isMap = request()->is('peta');
 $isFavorite = request()->is('favorit');
 $isCompare = request()->is('bandingkan');
 $isPlan = request()->is('rencana-menginap');
+$usesMap = $isMap || request()->is('villa/*');
+$usesDatePicker = $isVilla || $isPlan;
 ?>
 <!doctype html>
 <html lang="id">
@@ -20,15 +22,16 @@ $isPlan = request()->is('rencana-menginap');
   <title><?= e($pageTitle) ?></title>
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('n2k_theme')||'light'}catch{document.documentElement.dataset.theme='light'}</script>
   <link rel="icon" href="<?= asset('n2k-logo.jpg') ?>">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <script src="<?= versioned_asset('js/loading.js') ?>"></script>
+@if($usesMap)<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">@endif
+  @if($usesDatePicker)<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">@endif
   <link rel="stylesheet" href="<?= versioned_asset('css/app.css') ?>">
 </head>
 <body>
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="<?= url('/') ?>" aria-label="N2K Villa & Interior">
-      <img src="<?= asset('n2k-logo.jpg') ?>" alt="Logo N2K Villa & Interior">
+      <img data-n2k-image src="<?= asset('n2k-logo.jpg') ?>" alt="Logo N2K Villa & Interior">
       <span><strong>N2K</strong><small>Villa & Interior</small></span>
     </a>
     <nav class="main-nav" data-main-nav>
@@ -56,12 +59,12 @@ $isPlan = request()->is('rencana-menginap');
 </div>
 <?php endif; ?>
 
-<main>@yield('content')</main>
+<main data-page-content>@yield('content')</main>
 
 <footer class="site-footer">
   <div class="container footer-grid">
     <div>
-      <div class="brand footer-brand"><img src="<?= asset('n2k-logo.jpg') ?>" alt="Logo N2K"><span><strong>N2K</strong><small>Villa & Interior</small></span></div>
+      <div class="brand footer-brand"><img data-n2k-image src="<?= asset('n2k-logo.jpg') ?>" alt="Logo N2K"><span><strong>N2K</strong><small>Villa & Interior</small></span></div>
       <p>Portal resmi untuk menemukan unit, memeriksa harga dan ketersediaan, serta terhubung dengan admin N2K.</p>
     </div>
     <div><h4>Navigasi</h4><a href="<?= url('/villa') ?>">Katalog Villa</a><a href="<?= url('/peta') ?>">Peta Unit</a><a href="<?= url('/favorit') ?>">Villa Favorit</a><a href="<?= url('/rencana-menginap') ?>">Rencana Menginap</a></div>
@@ -112,9 +115,9 @@ $isPlan = request()->is('rencana-menginap');
 <script>
 window.N2K={baseUrl:<?= json_encode(rtrim(config('app.url'),'/')) ?>,csrf:<?= json_encode(csrf_token()) ?>};
 </script>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/id.js"></script>
+@if($usesMap)<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>@endif
+@if($usesDatePicker)<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/id.js"></script>@endif
 <script src="<?= versioned_asset('js/select.js') ?>"></script><script src="<?= versioned_asset('js/app.js') ?>"></script>
 </body>
 </html>

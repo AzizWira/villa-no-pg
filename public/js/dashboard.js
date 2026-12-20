@@ -29,7 +29,7 @@
     };
     const point=readPoint()||[-7.8724,112.5250];
     const map=L.map(mapEl).setView(point,14);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+    window.N2KLoading.mapTiles(map,L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors'}));
     const marker=L.marker(point,{draggable:true}).addTo(map);
     const clearVerification=()=>{if(verification)verification.checked=false;};
     const sync=ll=>{latInput.value=ll.lat.toFixed(7);lngInput.value=ll.lng.toFixed(7);clearVerification();};
@@ -45,6 +45,8 @@
     map.on('click',e=>{marker.setLatLng(e.latlng);sync(e.latlng);});
   }
 
+  if(mapEl&&!window.L){mapEl.classList.remove('map-loading');mapEl.innerHTML='<div class="empty-state">Peta gagal dimuat. Isi koordinat secara manual.</div>';}
+
   $$('[data-map-link-field]').forEach(field=>{
     const form=field.closest('form');
     const latInput=$('[name="latitude"]',form),lngInput=$('[name="longitude"]',form);
@@ -59,9 +61,9 @@
     async function convert(){
       if(!urlInput.value.trim()){feedback('Tempel tautan Google Maps terlebih dahulu.',true);urlInput.focus();return;}
       button.disabled=true;
-      feedback('Mencari koordinat...');
+      status.hidden=false;window.N2KLoading.busy(status,'Mencari koordinat',1);
       try{
-        const response=await fetch(base+'/api/maps/coordinates',{
+        const response=await window.N2KLoading.fetch(base+'/api/maps/coordinates',{
           method:'POST',
           headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-TOKEN':window.N2K.csrf},
           body:JSON.stringify({url:urlInput.value.trim()})
@@ -77,7 +79,7 @@
         feedback('Koordinat berhasil diisi. Periksa titik lokasi sebelum menyimpan.');
       }catch(error){
         feedback(error.message||'Gagal membaca tautan. Coba lagi.',true);
-      }finally{button.disabled=false;}
+      }finally{button.disabled=false;window.N2KLoading.ready(status);}
     }
     button.addEventListener('click',convert);
     urlInput.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();if(!button.disabled)convert();}});
@@ -88,10 +90,12 @@
   async function loadRegion(type,parent,select){
     if(!select || !select.isConnected)return;
     select.disabled=true;
+    const group=select.closest('.form-group');
+    group?.classList.add('region-loading');group?.setAttribute('aria-busy','true');
     const old=select.dataset.current||select.value||'';
     try{
       const params=new URLSearchParams({type}); if(parent)params.set('parent_id',parent);
-      const response=await fetch(`${base}/api/wilayah?${params}`),json=await response.json();
+      const response=await window.N2KLoading.fetch(`${base}/api/wilayah?${params}`),json=await response.json();
       if(!json.ok || !Array.isArray(json.data))throw new Error('Data wilayah tidak tersedia');
       select.replaceChildren(new Option('Pilih',''));
       json.data.forEach(row=>{const option=new Option(String(row.name),String(row.name),false,row.name===old);option.dataset.id=String(row.id);select.add(option);});
@@ -108,7 +112,7 @@
         window.N2KSelect?.remove(field);
         field.replaceWith(input);
       }
-    }finally{if(select.isConnected)select.disabled=false;}
+    }finally{if(select.isConnected)select.disabled=false;group?.classList.remove('region-loading');group?.removeAttribute('aria-busy');}
   }
   if(province){loadRegion('provinsi','',province);province.addEventListener('change',()=>loadRegion('kabupaten',province.selectedOptions[0]?.dataset.id,city));city?.addEventListener('change',()=>loadRegion('kecamatan',city.selectedOptions[0]?.dataset.id,district));district?.addEventListener('change',()=>loadRegion('kelurahan',district.selectedOptions[0]?.dataset.id,village));}
 

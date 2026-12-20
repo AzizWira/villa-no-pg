@@ -8,7 +8,7 @@ $gallery=array_values(array_filter($villa['media'],fn($m)=>$m['media_type']==='g
 $isAvailable=$villa['status']==='active';
 $isIllustration=fn($path)=>str_starts_with($path??'', 'villas/illustration/') || str_starts_with($path??'', 'villas/gallery-');
 ?>
-<section class="detail-hero"><img src="<?= upload_url($banner) ?>" alt="<?= e(($isIllustration($banner)?'Foto ilustrasi - ':'').$villa['name']) ?>"><div class="container detail-hero-content"><span class="eyebrow">Villa N2K Kota Batu</span><?php if($isIllustration($banner)): ?><span class="hero-photo-illustration">Foto ilustrasi</span><?php endif; ?><h1><?= e($villa['name']) ?></h1><p><?= e($villa['short_description']) ?></p><div class="villa-meta"><span><?= (int)$villa['capacity'] ? (int)$villa['capacity'].' tamu' : 'Konfirmasi admin' ?></span><span><?= (int)$villa['bedrooms'] ? (int)$villa['bedrooms'].' kamar' : 'Konfirmasi admin' ?></span><span><?= (int)$villa['bathrooms'] ? (int)$villa['bathrooms'].' kamar mandi' : 'Konfirmasi admin' ?></span><span>★ <?= number_format((float)$villa['rating_avg'],1) ?> (<?= (int)$villa['rating_count'] ?> ulasan)</span></div></div></section>
+<section class="detail-hero"><img data-n2k-image fetchpriority="high" decoding="async" src="<?= upload_url($banner) ?>" alt="<?= e(($isIllustration($banner)?'Foto ilustrasi - ':'').$villa['name']) ?>"><div class="container detail-hero-content"><span class="eyebrow">Villa N2K Kota Batu</span><?php if($isIllustration($banner)): ?><span class="hero-photo-illustration">Foto ilustrasi</span><?php endif; ?><h1><?= e($villa['name']) ?></h1><p><?= e($villa['short_description']) ?></p><div class="villa-meta"><span><?= (int)$villa['capacity'] ? (int)$villa['capacity'].' tamu' : 'Konfirmasi admin' ?></span><span><?= (int)$villa['bedrooms'] ? (int)$villa['bedrooms'].' kamar' : 'Konfirmasi admin' ?></span><span><?= (int)$villa['bathrooms'] ? (int)$villa['bathrooms'].' kamar mandi' : 'Konfirmasi admin' ?></span><span>★ <?= number_format((float)$villa['rating_avg'],1) ?> (<?= (int)$villa['rating_count'] ?> ulasan)</span></div></div></section>
 <section class="section-sm"><div class="container detail-grid">
   <div class="detail-main">
     <?php if(!$isAvailable): ?><div class="alert warning"><strong>Sementara Tidak Tersedia.</strong> Unit sedang melalui proses peninjauan dan tidak dapat ditambahkan ke Rencana Menginap.</div><?php endif; ?>
@@ -38,13 +38,6 @@ $isIllustration=fn($path)=>str_starts_with($path??'', 'villas/illustration/') ||
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
         @endif
-        <?php
-        $gallerySources=[];
-        foreach(array_filter(array_column($gallery,'source_url')) as $source){
-            $provider=str_contains($source,'tiket.com')?'tiket.com':(str_contains($source,'pexels.com')?'Pexels':'Traveloka');
-            $gallerySources[$provider]??=$source;
-        }
-        if($gallerySources): ?><div class="gallery-source-list"><?php foreach($gallerySources as $provider=>$source): ?><a href="<?= e($source) ?>" target="_blank" rel="noopener">Sumber foto: <?= e($provider) ?></a><?php endforeach; ?></div><?php endif; ?>
       </div>
       <dialog class="gallery-dialog" id="villa-gallery" aria-labelledby="gallery-title">
         <div class="gallery-dialog-header">
@@ -53,15 +46,15 @@ $isIllustration=fn($path)=>str_starts_with($path??'', 'villas/illustration/') ||
         </div>
         <div class="gallery-previews" aria-label="Pratinjau foto">
           <?php foreach($gallery as $index=>$media): ?>
-            <button type="button" class="gallery-preview" data-gallery-preview="<?= $index ?>" data-source="<?= e($media['source_url'] ?? '') ?>" aria-label="Tampilkan foto <?= $index+1 ?>" aria-pressed="false"><img loading="lazy" decoding="async" src="<?= upload_url($media['path']) ?>" alt="<?= e($media['alt_text'] ?: 'Galeri '.$villa['name']) ?>"></button>
+            <button type="button" class="gallery-preview" data-gallery-preview="<?= $index ?>" aria-label="Tampilkan foto <?= $index+1 ?>" aria-pressed="false"><img data-n2k-image loading="lazy" decoding="async" data-src="<?= upload_url($media['path']) ?>" alt="<?= e($media['alt_text'] ?: 'Galeri '.$villa['name']) ?>"></button>
           <?php endforeach; ?>
         </div>
         <div class="gallery-stage">
-          <img data-gallery-image alt="">
+          <img data-n2k-image data-gallery-image alt="">
           <button type="button" class="gallery-arrow gallery-prev" data-gallery-prev aria-label="Foto sebelumnya"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
           <button type="button" class="gallery-arrow gallery-next" data-gallery-next aria-label="Foto berikutnya"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
         </div>
-        <p class="gallery-caption" data-gallery-caption></p><a class="gallery-source" data-gallery-source target="_blank" rel="noopener" hidden>Lihat sumber foto</a>
+        <p class="gallery-caption" data-gallery-caption></p>
       </dialog>
     <?php endif; ?>
     <div class="panel">
@@ -81,7 +74,7 @@ $isIllustration=fn($path)=>str_starts_with($path??'', 'villas/illustration/') ||
           <?php endif; ?>
         </div>
       </div>
-      <div id="detail-map" style="height:360px"></div>
+      <div id="detail-map" class="map-loading" style="height:360px"></div>
       <p id="detail-location-status" class="muted map-location-status" role="status" aria-live="polite" hidden></p>
       <div class="map-legend compact"><span><i class="legend-dot villa"></i> Villa</span><span><i class="legend-dot tourism"></i> Destinasi wisata</span><span><i class="legend-dot landmark"></i> Lokasi penting lain</span></div>
       <?php if(empty($villa['location_verified'])): ?><p class="muted">Titik lokasi masih berupa perkiraan. Konfirmasi alamat dan pin bangunan kepada admin.</p><?php endif; ?>
@@ -89,7 +82,7 @@ $isIllustration=fn($path)=>str_starts_with($path??'', 'villas/illustration/') ||
       <div class="distance-list" style="margin-top:14px"><?php foreach($villa['destinations'] as $destination): ?><div class="distance-row"><span><?= e($destination['name']) ?></span><strong><?= number_format((float)$destination['distance_km'],1) ?> km</strong></div><?php endforeach; ?></div>
       <?php if($villa['video_route_url']): ?><div class="action-group" style="margin-top:14px"><a class="btn btn-outline" target="_blank" rel="noopener" data-track-external data-event="video_route_click" data-villa-id="<?= $villa['id'] ?>" href="<?= e($villa['video_route_url']) ?>">Video Menuju Unit</a></div><?php endif; ?>
     </div>
-    <?php if($villa['reviews']): ?><div class="panel"><h2>Ulasan Customer</h2><div class="review-grid" style="grid-template-columns:repeat(2,1fr)"><?php foreach($villa['reviews'] as $review): ?><article class="review-card"><?php if($review['photo']): ?><img loading="lazy" decoding="async" src="<?= upload_url($review['photo'],'reviews/placeholder.svg') ?>" alt="Foto ulasan" style="width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:12px"><?php endif; ?><div class="stars"><?= str_repeat('★',(int)$review['rating']) ?></div><blockquote>“<?= e($review['review_text']) ?>”</blockquote><footer><?= $review['is_anonymous']?'Anonim':e($review['reviewer_name']) ?> · <?= date_id($review['created_at']) ?></footer></article><?php endforeach; ?></div></div><?php endif; ?>
+    <?php if($villa['reviews']): ?><div class="panel"><h2>Ulasan Customer</h2><div class="review-grid" style="grid-template-columns:repeat(2,1fr)"><?php foreach($villa['reviews'] as $review): ?><article class="review-card"><?php if($review['photo']): ?><img data-n2k-image loading="lazy" decoding="async" src="<?= upload_url($review['photo'],'reviews/placeholder.svg') ?>" alt="Foto ulasan" style="width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:12px"><?php endif; ?><div class="stars"><?= str_repeat('★',(int)$review['rating']) ?></div><blockquote>“<?= e($review['review_text']) ?>”</blockquote><footer><?= $review['is_anonymous']?'Anonim':e($review['reviewer_name']) ?> · <?= date_id($review['created_at']) ?></footer></article><?php endforeach; ?></div></div><?php endif; ?>
     @if($similar)
       <div>
         <div class="section-head"><div><h2>Unit serupa</h2></div></div>
@@ -104,9 +97,9 @@ $isIllustration=fn($path)=>str_starts_with($path??'', 'villas/illustration/') ||
   <aside class="detail-side">
     <div class="panel">
       <span class="eyebrow">Periksa tanggal</span><h3 style="font-size:1.5rem;margin-bottom:5px">Harga & Ketersediaan</h3><p class="muted">Harga tanggal mewakili satu malam, check-in 14.00 hingga check-out 12.00 hari berikutnya.</p>
-      <div class="form-grid"><div class="form-group"><label>Check-in</label><input id="villa-checkin" class="form-control" placeholder="Pilih tanggal" <?= $isAvailable?'':'disabled' ?>></div><div class="form-group"><label>Check-out</label><input id="villa-checkout" class="form-control" placeholder="Pilih tanggal" <?= $isAvailable?'':'disabled' ?>></div></div>
+      <div class="form-grid"><div class="form-group"><label>Check-in</label><input id="villa-checkin" class="form-control" placeholder="Pilih tanggal" disabled></div><div class="form-group"><label>Check-out</label><input id="villa-checkout" class="form-control" placeholder="Pilih tanggal" disabled></div></div>
       <div class="form-group"><label>Alokasi tamu</label><input id="villa-guests" class="form-control" type="number" min="1" <?= $villa['capacity']>0?'max="'.(int)$villa['capacity'].'"':'' ?> value="1"></div>
-      <div class="quote-result" id="quote-result"><div class="status-note">Pilih tanggal untuk melihat estimasi harga.</div></div>
+      <div class="quote-result" id="quote-result"><?php if($isAvailable): ?><div class="status-note" role="status"><span class="skeleton-line"></span><span class="skeleton-line short"></span><span class="sr-only">Memuat kalender unit</span></div><?php else: ?><div class="status-note">Unit sementara tidak tersedia.</div><?php endif; ?></div>
       <div class="action-group" style="margin-top:15px"><button id="add-plan" class="btn btn-primary w-full" type="button" <?= $isAvailable?'':'disabled' ?>>Tambah ke Rencana Menginap</button><button class="btn btn-outline" type="button" data-favorite-id="<?= $villa['id'] ?>">♡</button><button class="btn btn-outline" type="button" data-compare-id="<?= $villa['id'] ?>">⇄</button></div>
       <button id="unit-whatsapp" class="btn btn-success w-full" style="margin-top:9px" type="button" <?= $isAvailable?'':'disabled' ?>><?= $isAvailable?'Tanyakan di WhatsApp':'Unit Sementara Tidak Tersedia' ?></button>
       <div class="status-note" style="margin-top:12px">Ketersediaan terakhir diperbarui <?= date_id($villa['updated_at'],true) ?>. Konfirmasi akhir tetap dilakukan melalui admin N2K.</div>
@@ -127,7 +120,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
  const fmtDate=value=>new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric'}).format(new Date(value+'T00:00:00'));
  if(window.L&&Number.isFinite(lat)&&Number.isFinite(lng)){
    const map=L.map('detail-map').setView([lat,lng],15);
-   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+   window.N2KLoading.mapTiles(map,L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors'}));
    const bounds=[[lat,lng]];
    const villaMarker=L.marker([lat,lng],{icon:window.N2KMapPin(isAvailable?'#f21f2d':'#b36b00','villa'),title:name,alt:name}).addTo(map).bindPopup(`<strong>${window.N2KEscape(name)}</strong><br>Villa N2K`,{autoPan:false}).openPopup();
    nearbyDestinations.forEach(d=>{
@@ -181,16 +174,19 @@ document.addEventListener('DOMContentLoaded',async()=>{
  } else {
    document.querySelector('#detail-locate').disabled=true;
    document.querySelector('#detail-map-reset').disabled=true;
+   document.querySelector('#detail-map').classList.remove('map-loading');
    document.querySelector('#detail-map').innerHTML='<div class="empty-state">Peta lokasi belum tersedia.</div>';
  }
  if(!isAvailable)return;
  const from=dateIso(new Date()),to=dateIso(new Date(Date.now()+366*86400000));let days={};
- try{days=(await (await fetch(`${base}/api/villas/${villaId}/calendar?from=${from}&to=${to}`)).json()).data||{};}catch{}
+ const box=document.querySelector('#quote-result');window.N2KLoading.busy(box,'Memuat kalender unit');
+ try{const response=await window.N2KLoading.fetch(`${base}/api/villas/${villaId}/calendar?from=${from}&to=${to}`);if(!response.ok)throw new Error();days=(await response.json()).data||{};box.innerHTML='<div class="status-note">Pilih tanggal untuk melihat estimasi harga.</div>';}catch{box.innerHTML='<div class="status-note status-unavailable">Kalender gagal dimuat. Tanggal tetap diperiksa saat meminta harga.</div>';}finally{window.N2KLoading.ready(box);}
  const invalid=Object.values(days).filter(d=>!d.can_check_in).map(d=>d.date);let checkIn='',checkOut='',quote=null;
  const ciInput=document.querySelector('#villa-checkin'),coInput=document.querySelector('#villa-checkout');
- let ci=null,co=null;
+ ciInput.disabled=coInput.disabled=false;
+ let ci=null,co=null,quoteRequest=0;
  function configureCheckout(){
-   checkOut='';quote=null;document.querySelector('#quote-result').innerHTML='<div class="status-note">Pilih tanggal untuk melihat estimasi harga.</div>';
+   quoteRequest++;checkOut='';quote=null;window.N2KLoading.ready(box);box.innerHTML='<div class="status-note">Pilih tanggal untuk melihat estimasi harga.</div>';
    if(!checkIn)return;
    const start=new Date(checkIn+'T00:00:00');let max=new Date(start.getTime()+366*86400000);
    for(let i=1;i<366;i++){const d=dateIso(new Date(start.getTime()+i*86400000));if(days[d]&&!days[d].can_check_in){max=new Date(d+'T00:00:00');break;}}
@@ -199,12 +195,12 @@ document.addEventListener('DOMContentLoaded',async()=>{
  }
  async function getQuote(){
    if(!checkIn||!checkOut)return;
-   const box=document.querySelector('#quote-result');box.innerHTML='<div class="status-note"><span class="skeleton-line"></span><span class="skeleton-line short"></span><span class="sr-only">Memeriksa harga dan jadwal</span></div>';
+   const request=++quoteRequest;quote=null;window.N2KLoading.busy(box,'Memeriksa harga dan jadwal',3);
    try{
-     const response=await fetch(`${base}/api/villas/${villaId}/quote?check_in=${encodeURIComponent(checkIn)}&check_out=${encodeURIComponent(checkOut)}`),j=await response.json();quote=j.data||null;
+     const response=await window.N2KLoading.fetch(`${base}/api/villas/${villaId}/quote?check_in=${encodeURIComponent(checkIn)}&check_out=${encodeURIComponent(checkOut)}`),j=await response.json();if(request!==quoteRequest)return;quote=j.data||null;
      if(!quote?.valid){box.innerHTML=`<div class="status-note status-unavailable">${window.N2KEscape(quote?.message||j.message||'Tanggal tidak tersedia.')}</div>`;return;}
      box.innerHTML=quote.nights.map(n=>`<div class="night-row"><span>${fmtDate(n.date)}</span><strong>Rp${Number(n.price).toLocaleString('id-ID')}</strong></div>`).join('')+`<div class="quote-total"><span>${quote.duration} malam</span><strong>Rp${Number(quote.total).toLocaleString('id-ID')}</strong></div>`;
-   }catch{quote=null;box.innerHTML='<div class="status-note status-unavailable">Harga dan jadwal gagal diperiksa. Coba kembali.</div>';}
+   }catch{if(request!==quoteRequest)return;quote=null;box.innerHTML='<div class="status-note status-unavailable">Harga dan jadwal gagal diperiksa. Coba kembali.</div>';}finally{if(request===quoteRequest)window.N2KLoading.ready(box);}
  }
  if(window.flatpickr){
    ci=flatpickr(ciInput,{locale:'id',dateFormat:'Y-m-d',altInput:true,altFormat:'j F Y',minDate:'today',disable:invalid,onChange:dates=>{checkIn=dates[0]?dateIso(dates[0]):'';configureCheckout();}});

@@ -4,7 +4,7 @@
 <section class="login-page">
   <form class="login-card" method="post" action="<?= url('/login') ?>">
     <?= csrf_field() ?>
-    <div class="brand"><img src="<?= asset('n2k-logo.jpg') ?>" alt="Logo N2K"><span><strong>N2K</strong><small>Dashboard Portal</small></span></div>
+    <div class="brand"><img data-n2k-image src="<?= asset('n2k-logo.jpg') ?>" alt="Logo N2K"><span><strong>N2K</strong><small>Dashboard Portal</small></span></div>
     <h1>Masuk Dashboard</h1>
     <p>Akses khusus owner, admin, dan mitra N2K.</p>
     <?php if($msg=flash('error')):?><div class="alert danger"><?= e($msg) ?></div><?php endif; ?>
