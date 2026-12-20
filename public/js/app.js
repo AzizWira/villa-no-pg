@@ -395,7 +395,7 @@
   if (photos.length < 2) return;
   const control = document.querySelector('[data-hero-pause]');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = motion.matches, visible = true, index = 0, timer;
+  let paused = motion.matches, visible = true, index = 0, timer, prepared;
   function syncControl() {
     if (!control) return;
     control.textContent = paused ? '▶' : 'Ⅱ';
@@ -404,16 +404,22 @@
   }
   function schedule() {
     clearTimeout(timer);
-    if (!paused && visible && !document.hidden) timer = setTimeout(advance, 2000);
-  }
-  async function advance() {
-    const nextIndex = (index + 1) % photos.length;
-    const photo = new Image();
-    photo.alt = photos[nextIndex].alt;
-    photo.decoding = 'async';
-    photo.src = photos[nextIndex].url;
-    try { await photo.decode(); } catch { index = nextIndex; schedule(); return; }
     if (paused || !visible || document.hidden) return;
+    const nextIndex = (index + 1) % photos.length;
+    if (prepared?.index !== nextIndex) {
+      const photo = new Image();
+      photo.alt = photos[nextIndex].alt;
+      photo.decoding = 'async';
+      photo.src = photos[nextIndex].url;
+      prepared = {index:nextIndex, photo, ready:photo.decode().then(() => true, () => false)};
+    }
+    timer = setTimeout(() => advance(prepared), 2000);
+  }
+  async function advance(next) {
+    const ready = await next.ready;
+    if (next !== prepared || paused || !visible || document.hidden) return;
+    const {index:nextIndex, photo} = next;
+    if (!ready) { index = nextIndex; schedule(); return; }
     const previous = carousel.querySelector('img:last-child');
     photo.className = 'hero-slide-enter';
     carousel.appendChild(photo);
