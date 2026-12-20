@@ -22,7 +22,7 @@ $isPlan = request()->is('rencana-menginap');
   <link rel="icon" href="<?= asset('n2k-logo.jpg') ?>">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-  <link rel="stylesheet" href="<?= asset('css/app.css') ?>">
+  <link rel="stylesheet" href="<?= versioned_asset('css/app.css') ?>">
 </head>
 <body>
 <header class="site-header">
@@ -115,6 +115,6 @@ window.N2K={baseUrl:<?= json_encode(rtrim(config('app.url'),'/')) ?>,csrf:<?= js
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/id.js"></script>
-<script src="<?= asset('js/app.js') ?>"></script>
+<script src="<?= versioned_asset('js/app.js') ?>"></script>
 </body>
 </html>

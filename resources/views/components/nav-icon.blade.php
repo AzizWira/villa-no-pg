@@ -22,4 +22,4 @@
         'logout'=>'<path d="M10 4H4v16h6M10 12h11m-4-4 4 4-4 4"/>',
     ];
 @endphp
-<svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $paths[$icon] ?? $paths['home'] !!}</svg>
+<svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $paths[$icon] ?? $paths['home'] !!}</svg>

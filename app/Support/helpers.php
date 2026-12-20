@@ -16,3 +16,14 @@ if(!function_exists('client_token')){ function client_token(): string { $token=r
 if(!function_exists('analytics')){ function analytics(string $event,?int $villaId=null,array $meta=[]): void { try{ DB::table('analytics_events')->insert(['event_name'=>$event,'villa_id'=>$villaId,'visitor_token'=>client_token(),'metadata_json'=>json_encode($meta,JSON_UNESCAPED_UNICODE),'created_at'=>now()]); }catch(Throwable $e){ report($e); } } }
 
 if(!function_exists('strict_date')){ function strict_date(string $value): DateTimeImmutable { $date=DateTimeImmutable::createFromFormat('!Y-m-d',$value); if(!$date || $date->format('Y-m-d')!==$value) throw new InvalidArgumentException('Format tanggal tidak valid.'); return $date; } }
+
+
+if (!function_exists('versioned_asset')) {
+    function versioned_asset(string $path): string
+    {
+        $file = public_path($path);
+        $version = is_file($file) ? hash_file('sha256', $file) : false;
+
+        return asset($path).($version ? '?v='.substr($version, 0, 16) : '');
+    }
+}
